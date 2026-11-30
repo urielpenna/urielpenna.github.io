@@ -206,7 +206,7 @@ footer img{height:20px;width:auto;opacity:.8}
 
 .slate{width:1em;height:1em;vertical-align:-0.15em;margin-right:.55em;color:var(--accent);}
 .sec-head{position:relative;will-change:transform}.sec-head.reveal.in{transition-property:opacity}
-.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;pointer-events:none}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform;background:var(--accent);z-index:100;pointer-events:none}
 
 .hero-scope{position:absolute;right:5%;bottom:8%;width:300px;opacity:.15;pointer-events:none;animation:scopeSpin 46s linear infinite}
 @keyframes scopeSpin{to{transform:rotate(360deg)}}
@@ -219,8 +219,8 @@ footer img{height:20px;width:auto;opacity:.8}
 .scroll-cue{position:absolute;left:50%;bottom:1.1rem;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.55rem;text-decoration:none;font-family:var(--mono);font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);transition:color .25s}
 .scroll-cue:hover{color:var(--accent-hi)}
 .scroll-cue i{width:1px;height:34px;background:var(--accent);display:block;overflow:hidden;position:relative}
-.scroll-cue i::after{content:"";position:absolute;left:0;top:-100%;width:100%;height:100%;background:var(--accent-hi);animation:cueDrop 2.1s cubic-bezier(.65,0,.35,1) infinite}
-@keyframes cueDrop{0%{top:-100%}55%{top:0}100%{top:100%}}
+.scroll-cue i::after{content:"";position:absolute;left:0;top:0;will-change:transform;width:100%;height:100%;background:var(--accent-hi);animation:cueDrop 2.1s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes cueDrop{0%{transform:translate3d(0,-100%,0)}55%{transform:translate3d(0,0,0)}100%{transform:translate3d(0,100%,0)}}
 </style>
 <style>.hero-bg,.hero::after{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 100%);mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 100%)}</style><style>figure.video{position:relative}figcaption.vo{width:max-content;max-width:calc(100% - 1.2rem);right:auto;position:absolute;left:1rem;bottom:1rem;margin:0;background:var(--accent);padding:.55rem 1.1rem .65rem;border-radius:8px;z-index:3;box-shadow:0 6px 24px rgba(0,0,0,.35);display:block}figcaption.vo .m{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:baseline;column-gap:.55rem;color:var(--beige);white-space:normal}figcaption.vo .m b{font-size:clamp(1.5rem,3.2vw,2.3rem);color:#fff;margin:0;letter-spacing:0;line-height:1.1}figcaption.vo .m .vw{font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff}figcaption.vo .m .lt{grid-column:1/-1;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;opacity:.85}@media(max-width:720px){figcaption.vo{left:.6rem;bottom:.6rem;padding:.35rem .7rem .4rem}figcaption.vo .m b{font-size:1.25rem}figcaption.vo .m .vw{font-size:.66rem}figcaption.vo .m .lt{font-size:.54rem}}</style><style>
 :root{--print:#EADFCB;--printglow:rgba(232,190,140,.42)}
@@ -324,6 +324,33 @@ html[lang="es"] footer .wrap::before{content:"▸ FIN DEL ROLLO   ▸   5219   �
 .cta-strip p{font-family:var(--serif);font-weight:600;font-size:clamp(1.3rem,2.8vw,1.85rem);line-height:1.25;max-width:32ch;margin:0}
 </style>
 <style>@media(max-width:720px){.cta-strip{margin-right:17px}.hero h1 em{display:block;width:var(--hero-line1-width,100%);margin-left:auto;margin-right:calc(100% - var(--hero-line1-width,100%));visibility:hidden}.hero p[data-i18n-html="hero.sub"]{width:var(--hero-line1-width,100%);max-width:none;visibility:hidden}}</style>
+<style id="scroll-vars-noinherit">
+/* variaveis escritas a cada frame de scroll nao herdam: o navegador deixa de recalcular o estilo da pagina inteira */
+@property --ly{syntax:"<length>";inherits:false;initial-value:0px}
+@property --la{syntax:"<number>";inherits:false;initial-value:.4}
+@property --lc{syntax:"<number>";inherits:false;initial-value:.4}
+</style>
+<style id="logo-scroll-composited">
+/* Logo/header encolhe com o scroll sem layout: so transform/scale/translate, guiados por scroll-timeline (compositor). Tamanhos finais iguais aos de antes. */
+@supports (animation-timeline: scroll()){
+  header{--hs:.53125;--ht:-12px;--hb:.7736;--hx:-32.3px;background:none;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+  header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(11,9,9,.86);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transform-origin:50% 0;will-change:transform}
+  .nav{height:106px;transition:none}
+  .brand img{height:64px;transition:none;transform-origin:0 50%;will-change:transform}
+  @media(max-width:720px){header{--hs:.53125;--ht:-5px;--hb:.8864}.nav{height:88px}.nav-links{top:88px}}
+  @keyframes hdrBg{to{transform:scaleY(var(--hb))}}
+  @keyframes hdrLogo{to{scale:var(--hs)}}
+  @keyframes hdrItem{to{translate:0 var(--ht)}}
+  @keyframes hdrMid{to{translate:var(--hx) var(--ht)}}
+  header::before{animation:hdrBg linear both;animation-timeline:scroll(root block);animation-range:0 240px}
+  .brand img{animation:hdrLogo linear both;animation-timeline:scroll(root block);animation-range:0 240px}
+  .brand,.langs{animation:hdrItem linear both;animation-timeline:scroll(root block);animation-range:0 240px}
+  .menu-btn{animation:hdrMid linear both;animation-timeline:scroll(root block);animation-range:0 240px}
+  .nav-links{animation:hdrItem linear both;animation-timeline:scroll(root block);animation-range:0 240px}
+  @media(min-width:721px){.nav-links{animation-name:hdrMid}}
+  @media(prefers-reduced-motion:reduce){header::before,.brand img,.brand,.menu-btn,.langs,.nav-links{animation:none}header::before{transform:scaleY(var(--hb))}.brand img{scale:var(--hs)}.brand,.langs{translate:0 var(--ht)}.menu-btn,.nav-links{translate:var(--hx) var(--ht)}}
+}
+</style>
 <style id="hero-rhythm">@media(max-width:720px){.hero{min-height:0!important;padding-top:7.9rem!important;padding-bottom:6.5rem!important}.hero h1{margin:0 0 2.1rem!important;line-height:1.12!important}.hero h1 em{margin-top:.5rem!important}.hero .cta-row{margin-top:2.4rem!important;margin-bottom:0!important;gap:1.1rem!important}.hero .scroll-cue{bottom:1.2rem!important}}</style>
 </head>
 <body>
@@ -1098,19 +1125,13 @@ var amp = reduced ? 0.4 : 1;
     tick = false;
     var h = document.documentElement;
     var p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
-    if (bar) bar.style.width = (p*100).toFixed(2) + '%';
+    if (bar) bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
     if (mark) mark.style.transform = 'translateY(calc(-50% + ' + (h.scrollTop*0.26*amp) + 'px))';
     var vh = h.clientHeight;
-    parades.forEach(function(el){
-      var pr = el.getBoundingClientRect();
-      var poff = (pr.top + pr.height/2 - vh/2) * 0.22 * amp;
-      el.style.transform = 'translateY(' + poff.toFixed(1) + 'px)';
-    });
-    heads.forEach(function(el){
-      var r = el.getBoundingClientRect();
-      var off = (r.top + r.height/2 - vh/2) * -0.14 * amp;
-      el.style.transform = 'translateY(' + off.toFixed(1) + 'px)';
-    });
+    var pl = Array.prototype.map.call(parades, function(el){ var r = el.getBoundingClientRect(); return (r.top + r.height/2 - vh/2) * 0.22 * amp; });
+    var hl = Array.prototype.map.call(heads, function(el){ var r = el.getBoundingClientRect(); return (r.top + r.height/2 - vh/2) * -0.14 * amp; });
+    parades.forEach(function(el,i){ el.style.transform = 'translateY(' + pl[i].toFixed(1) + 'px)'; });
+    heads.forEach(function(el,i){ el.style.transform = 'translateY(' + hl[i].toFixed(1) + 'px)'; });
   }
   upd();
 }
@@ -1163,11 +1184,12 @@ var amp = reduced ? 0.4 : 1;
 </script>
 <script>(function(){var L=document.querySelectorAll('.stats,.clients'),t=false;function chk(){t=false;var y=innerHeight*.5,l=false;L.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<=y&&r.bottom>=y)l=true});document.documentElement.classList.toggle('edge-light',l)}
 addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(chk)}},{passive:true});addEventListener('load',chk);chk()})()</script><script>(function(){var d=document.documentElement,A=document.querySelector('section.about'),P=document.getElementById('aboutPhoto'),m=matchMedia('(max-width:720px)'),r=matchMedia('(prefers-reduced-motion: reduce)'),t=false;
+var B=document.body,HD=document.querySelector('header'),CT=window.CSS&&CSS.supports&&CSS.supports('animation-timeline','scroll()');
 function S(x,f,ph){return .5+.5*Math.sin(6.2832*(x*f+ph))}
 function u(){t=false;var h=Math.max(1,d.scrollHeight-innerHeight),x=Math.min(1,Math.max(0,scrollY/h)),k=m.matches?.85:1;
-d.style.setProperty('--hp',(r.matches?1:Math.min(1,Math.max(0,scrollY/240))).toFixed(3));var hk=1-.4*(r.matches?0:(1-Math.min(1,Math.max(0,scrollY/240))));d.style.setProperty('--ly',(r.matches?0:Math.sin(6.2832*x*1.5)*5).toFixed(2)+'vh');d.style.setProperty('--la',((.16+.165*S(x,2,0))*k*hk).toFixed(3));
+if(HD&&!CT)HD.style.setProperty('--hp',(r.matches?1:Math.min(1,Math.max(0,scrollY/240))).toFixed(3));var hk=1-.4*(r.matches?0:(1-Math.min(1,Math.max(0,scrollY/240))));B.style.setProperty('--ly',(r.matches?0:Math.sin(6.2832*x*1.5)*5).toFixed(2)+'vh');B.style.setProperty('--la',((.16+.165*S(x,2,0))*k*hk).toFixed(3));
 d.style.setProperty('--lc',((.14+.40*S(x,2.5,.35))*k*hk).toFixed(3));
-if(A&&P&&!r.matches){var b=A.getBoundingClientRect(),p=(b.top+b.height/2-innerHeight/2)/(innerHeight/2+b.height/2);p=Math.max(-1,Math.min(1,p));d.style.setProperty('--py',(p*-14).toFixed(2)+'%')}}
+if(A&&P&&!r.matches){var b=A.getBoundingClientRect(),p=(b.top+b.height/2-innerHeight/2)/(innerHeight/2+b.height/2);p=Math.max(-1,Math.min(1,p));P.style.setProperty('--py',(p*-14).toFixed(2)+'%')}}
 addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',u);addEventListener('load',u);u()})()</script><script>(function(){var h=document.querySelector('section.lka .sec-title'),v=document.querySelector('section.lka .videos'),n=document.querySelector('section.lka .sec-num');if(!h||!v)return;function a(){if(innerWidth<=820){v.style.marginLeft='';v.style.marginRight='';return}v.style.marginLeft='0px';v.style.marginRight='0px';var d=h.getBoundingClientRect().left-v.getBoundingClientRect().left;v.style.marginLeft=Math.max(0,d)+'px';v.style.marginRight=Math.max(0,d)+'px'}a();addEventListener('resize',a);addEventListener('load',a);if(window.ResizeObserver&&n)new ResizeObserver(a).observe(n);new MutationObserver(a).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})()</script>
 <script>/* wa-cta-visibility-v1: avoid duplicate WhatsApp CTAs in the viewport */
 (function(){
@@ -1188,4 +1210,4 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
 })();</script>
 <script>(()=>{const h=document.querySelector('.hero h1'),em=h?.querySelector('em'),p=h?.parentElement.querySelector('p[data-i18n-html="hero.sub"]');if(!h||!em||!p)return;let done=false;const measure=()=>{const n=h.firstChild;if(!n||n.nodeType!==3)return;const r=document.createRange();r.setStart(n,0);r.setEnd(n,n.textContent.trimEnd().length);const w=r.getBoundingClientRect().width;if(!w)return;h.style.setProperty('--hero-line1-width',w+'px');if(matchMedia('(max-width:720px)').matches){em.style.removeProperty('font-size');const er=document.createRange();er.selectNodeContents(em);const ew=er.getBoundingClientRect().width,efs=parseFloat(getComputedStyle(em).fontSize);if(ew>0&&Math.abs(ew-w)>1)em.style.setProperty('font-size',(efs*w/ew)+'px','important');p.style.setProperty('width',w+'px','important')}else{em.style.removeProperty('font-size');p.style.removeProperty('width')}em.style.visibility='visible';p.style.visibility='visible';done=true};const run=()=>{if(document.fonts?.ready)document.fonts.ready.then(measure);else measure()};run();window.addEventListener('resize',run,{passive:true});document.documentElement.addEventListener('langchange',run)})();</script>
 </body>
-                                                      </html>
+          </html>
