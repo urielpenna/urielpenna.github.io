@@ -54,9 +54,9 @@ html{scrollbar-color:#8E2434 #0B0909}
 .wrap{width:min(1240px,100% - 2.5rem);margin-inline:auto}
 header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(11,9,9,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:calc(82px + 24px*(1 - var(--hp,1)));transition:height .24s cubic-bezier(.22,.61,.36,1)}
-@media(max-width:720px){.brand img{height:calc(34px + 16px*(1 - var(--hp,1)))}.nav{height:calc(78px + 10px*(1 - var(--hp,1)))}}
+@media(max-width:720px){.brand img{height:calc(20.4px + 29.6px*(1 - var(--hp,1)))}.nav{height:calc(78px + 10px*(1 - var(--hp,1)))}}
 .brand{display:flex;align-items:center;gap:.7rem;font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
-.brand img{height:calc(34px + 30px*(1 - var(--hp,1)));width:auto;display:block;transition:height .24s cubic-bezier(.22,.61,.36,1)}
+.brand img{height:calc(20.4px + 43.6px*(1 - var(--hp,1)));width:auto;display:block;transition:height .24s cubic-bezier(.22,.61,.36,1)}
 .nav-links{display:flex;gap:1.8rem;font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
 .nav-links a{color:var(--muted);transition:color .2s}
 .nav-links a:hover{color:var(--accent-hi)}
@@ -361,8 +361,8 @@ body.lb-open{overflow:hidden}
   header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(11,9,9,.86);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transform-origin:50% 0;will-change:transform}
   .nav{height:106px;transition:none}
   .brand img{height:64px;transition:none;transform-origin:0 50%;will-change:transform}
-  @media(min-width:721px){.brand img{height:76px}header{--hs:.4474}}
-  @media(max-width:720px){header{--hs:.53125;--ht:-5px;--hb:.8864}.nav{height:88px}.nav-links{top:88px}}
+  @media(min-width:721px){.brand img{height:76px}header{--hs:.2684}}
+  @media(max-width:720px){header{--hs:.31875;--ht:-5px;--hb:.8864}.nav{height:88px}.nav-links{top:88px}}
   @keyframes hdrBg{to{transform:scaleY(var(--hb))}}
   @keyframes hdrLogo{to{scale:var(--hs)}}
   @keyframes hdrItem{to{translate:0 var(--ht)}}
