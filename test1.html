@@ -430,15 +430,28 @@ body.lb-open{overflow:hidden}
 .mr,.mr .dup{gap:6rem}.mr{padding-right:6rem}
 .ml{animation:mql 50s linear infinite}.mr{animation:mqr 60s linear infinite}
 @keyframes mql{to{transform:translateX(-50%)}}@keyframes mqr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-.client-rows:hover .mt{animation-play-state:paused}
 @media(max-width:720px){.mt,.mt .dup{gap:3.4rem}.mt{padding-right:3.4rem}.client-rows{gap:3rem}.mt img{zoom:.78}.clients .sub{margin-bottom:3.4rem}}
 @media(prefers-reduced-motion:reduce){.mt{animation:none!important;width:auto;flex-wrap:wrap;justify-content:center;padding:0 1rem;gap:2rem 3rem}.mt .dup{display:none}.mq{-webkit-mask-image:none;mask-image:none}}
 </style>
 
 <style id="test1-gate">
-.gate{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5rem 0 3rem;position:relative}
-#gateBg{position:fixed;left:0;top:0;width:100%;height:100svh;background:var(--bg);z-index:44;pointer-events:none}
+.gate{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc((100svh - 6.4rem - 96px)/2 - 100px) 0 3rem;position:relative}
+#gateBg{position:fixed;left:0;top:0;width:100%;height:135svh;background:var(--bg);border-bottom:1px solid var(--line);z-index:44;pointer-events:none;display:none}
 .gate{z-index:45}
+header.gating{border-bottom-color:transparent}
+header.gating::before{border-bottom-color:transparent}
+.nav-links{animation:none!important}
+.gate-tag{position:fixed;z-index:45;left:50%;transform:translateX(-50%);top:calc((100svh - 6.4rem - 96px)/2 + 100px + 1.15rem);margin:0;pointer-events:none;font-family:var(--mono);font-size:.82rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+.gate-tag::after{content:"EDITOR DE VÍDEO & MOTION DESIGNER"}
+html[lang="en"] .gate-tag::after{content:"VIDEO EDITOR & MOTION DESIGNER"}
+html[lang="es"] .gate-tag::after{content:"EDITOR DE VIDEO & MOTION DESIGNER"}
+@supports (animation-timeline: scroll()){
+  #gateBg{animation:gateLift linear both;animation-timeline:scroll(root block);animation-range:0 calc(100svh - 82px)}
+  @media (max-width:720px){#gateBg{animation-name:gateLiftM;animation-range:0 calc(100svh - 78px)}}
+}
+@keyframes gateLift{from{height:135svh}to{height:82px}}
+@keyframes gateLiftM{from{height:135svh}to{height:78px}}
+@media (prefers-reduced-motion: reduce){#gateBg{animation:none}}
 .gate-logo{height:200px;width:auto;display:block}
 .gate .loop-rail{position:absolute;left:50%;transform:translateX(-50%);bottom:6.4rem}
 .gate .gate-cue{position:absolute;bottom:1.1rem;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:.5rem}
@@ -448,7 +461,7 @@ body.lb-open{overflow:hidden}
 .loop-rail .tile{width:170px;height:96px;flex:none;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#000}
 .loop-rail .tile video{width:100%;height:100%;object-fit:cover;display:block}
 @keyframes railx{to{transform:translateX(-50%)}}
-@media(max-width:720px){.gate-logo{height:120px}.loop-rail .tile{width:120px;height:68px}}
+@media(max-width:720px){.gate-logo{height:120px}.loop-rail .tile{width:120px;height:68px}.gate{padding-top:calc((100svh - 6.4rem - 68px)/2 - 60px)}.gate-tag{font-size:.68rem;letter-spacing:.22em;top:calc((100svh - 6.4rem - 68px)/2 + 60px + 1.15rem)}}
 </style>
 </head>
 <body>
@@ -477,7 +490,7 @@ body.lb-open{overflow:hidden}
   </div>
 </header>
   <div id="gateBg" aria-hidden="true"></div>
-  <section class="gate" aria-label="Abertura"><img class="gate-logo" src="logo-full-white.png" alt="Uriel Penna"><div class="loop-rail" aria-hidden="true"><div class="track"><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="6-yt-comecar.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="3-ig-honk.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="2-yt-madre.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="2-sc-bicho2.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="4-ig-jazz.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="7-v-loop7.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="1-sc-cald3.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="3-sc-acsp3.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="4-sc-madre2.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="2-ig-yem-b.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="10-3-yt-dejagu.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="5-yt-insta.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="6-yt-comecar.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="3-ig-honk.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="2-yt-madre.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="2-sc-bicho2.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="4-ig-jazz.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="7-v-loop7.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="1-sc-cald3.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="3-sc-acsp3.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="4-sc-madre2.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="2-ig-yem-b.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="10-3-yt-dejagu.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="5-yt-insta.mp4" type="video/mp4"></video></div></div></div><a class="gate-cue" href="#trabalhos"><span data-i18n="hero.scroll">Role</span><i></i></a></section>
+  <section class="gate" aria-label="Abertura"><img class="gate-logo" src="logo-full-white.png" alt="Uriel Penna"><p class="gate-tag"></p><div class="loop-rail" aria-hidden="true"><div class="track"><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="6-yt-comecar.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="3-ig-honk.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="2-yt-madre.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="2-sc-bicho2.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="4-ig-jazz.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="7-v-loop7.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="1-sc-cald3.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="3-sc-acsp3.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="4-sc-madre2.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="2-ig-yem-b.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="10-3-yt-dejagu.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="5-yt-insta.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="6-yt-comecar.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="3-ig-honk.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="2-yt-madre.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="2-sc-bicho2.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="4-ig-jazz.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="7-v-loop7.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="1-sc-cald3.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="3-sc-acsp3.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="4-sc-madre2.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="2-ig-yem-b.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="10-3-yt-dejagu.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="5-yt-insta.mp4" type="video/mp4"></video></div></div></div><a class="gate-cue" href="#trabalhos"><span data-i18n="hero.scroll">Role</span><i></i></a></section>
 <main id="top">
   <section class="hero">
     <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="14-hero-montage-poster.jpg" aria-hidden="true" tabindex="-1"><source src="13-hero-montage.mp4" type="video/mp4"></video>
@@ -1375,15 +1388,22 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   gl.style.visibility='hidden';spot.style.visibility='hidden';
   var curtain=document.getElementById('gateBg');
+  var header=document.querySelector('header'),nav=document.querySelector('.nav'),navLinks=document.querySelector('.nav-links');
+  var tag=document.querySelector('.gate-tag');
+  var mqDesk=matchMedia('(min-width:721px)');
+  var useCSS=window.CSS&&CSS.supports&&CSS.supports('animation-timeline: scroll()');
   var logo=document.createElement('img');
   logo.src=gl.currentSrc||gl.src;logo.alt='';logo.id='travelLogo';logo.setAttribute('aria-hidden','true');
   logo.style.cssText='position:fixed;z-index:60;pointer-events:none;margin:0;left:0;top:0';
   document.body.appendChild(logo);
-  var a0={left:0,top:0,width:0,height:0},range=1;
+  var a0={left:0,top:0,width:0,height:0},range=1,headerH=82,gateH=1;
   function measure(){
     var r=gl.getBoundingClientRect(),sy=window.scrollY;
     a0={left:r.left,top:r.top+sy,width:r.width,height:r.height};
-    range=Math.max(1,gate.offsetHeight*0.8);
+    gateH=gate.offsetHeight;
+    var hb=parseFloat(getComputedStyle(header).getPropertyValue('--hb'));
+    headerH=(nav&&hb)?nav.offsetHeight*hb:header.offsetHeight;
+    range=Math.max(1,gateH-headerH);
   }
   var tick=false;
   function place(){
@@ -1393,7 +1413,16 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
     var e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
     if(curtain){
       if(p>=1){curtain.style.display='none';}
-      else{curtain.style.display='block';curtain.style.height=((1-e)*window.innerHeight+e*88)+'px';}
+      else{
+        curtain.style.display='block';
+        if(!useCSS)curtain.style.height=((1-p)*(gateH*1.35)+p*headerH)+'px';
+      }
+    }
+    if(header)header.classList.toggle('gating',p<1);
+    if(tag)tag.style.opacity=1-Math.min(1,p/0.45);
+    if(navLinks){
+      if(mqDesk.matches){navLinks.style.opacity=e;navLinks.style.pointerEvents=p>=1?'':'none';}
+      else{navLinks.style.opacity='';navLinks.style.pointerEvents='';}
     }
     logo.style.left=(a0.left+(b.left-a0.left)*e)+'px';
     logo.style.top=(a0.top+(b.top-a0.top)*e)+'px';
@@ -1403,6 +1432,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
   addEventListener('resize',function(){measure();place()},{passive:true});
   addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(place)}},{passive:true});
   addEventListener('load',function(){measure();place()});
+  if(mqDesk.addEventListener)mqDesk.addEventListener('change',place);
   measure();place();
 })();
 </script>
