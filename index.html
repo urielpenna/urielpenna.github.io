@@ -352,6 +352,46 @@ html[lang="es"] footer .wrap::before{content:"▸ FIN DEL ROLLO   ▸   5219   �
 }
 </style>
 <style id="hero-rhythm">@media(max-width:720px){.hero{min-height:0!important;padding-top:7.9rem!important;padding-bottom:6.5rem!important}.hero h1{margin:0 0 2.1rem!important;line-height:1.12!important}.hero h1 em{margin-top:.5rem!important}.hero .cta-row{margin-top:2.4rem!important;margin-bottom:0!important;gap:1.1rem!important}.hero .scroll-cue{bottom:1.2rem!important}}</style>
+<style id="hybrid-sections">
+.services .reel-head{margin-bottom:0}
+.sheet{margin-top:2.4rem;display:grid;grid-template-columns:1.5fr 1fr 1fr;grid-template-rows:330px 330px;gap:1.1rem}
+.fr{position:relative;border-radius:14px;overflow:hidden;background:#000;display:flex;align-items:flex-end}
+.fr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05)}
+.fr::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,9,9,.97) 10%,rgba(11,9,9,.78) 55%,rgba(11,9,9,.12) 100%)}
+.fr .in{position:relative;z-index:2;padding:1.5rem 1.6rem;width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:.7rem}
+.fr .tcd{position:absolute;z-index:2;top:1rem;left:1.2rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;color:rgba(242,239,232,.8)}
+.fr .rec{position:absolute;z-index:2;top:1rem;right:1.2rem;width:8px;height:8px;border-radius:50%;background:var(--accent-hi)}
+.fr h3{font-family:var(--serif);font-weight:400;font-size:1.75rem;line-height:1.08}
+.fr ul{list-style:none;display:flex;flex-direction:column;gap:.35rem;color:rgba(242,239,232,.82);font-size:.92rem;line-height:1.4;margin:0}
+.fr ul li{padding-left:1.1rem;position:relative}
+.fr ul li::before{content:"";position:absolute;left:0;top:.7em;width:.45rem;height:1px;background:var(--accent-hi)}
+.fr .btn{margin-top:.3rem}
+.f1{grid-row:1/3}.f4{grid-column:2/4}.f1 h3{font-size:2.4rem}
+.f2 li:nth-child(n+2),.f3 li:nth-child(n+2),.f4 li:nth-child(3){display:none}
+@media(max-width:980px){.sheet{grid-template-columns:1fr 1fr;grid-template-rows:auto}.f1{grid-row:auto;grid-column:1/3;min-height:380px}.f4{grid-column:1/3}.fr{min-height:300px}}
+@media(max-width:620px){.sheet{grid-template-columns:1fr}.f1,.f4{grid-column:auto}.fr h3,.f1 h3{font-size:1.6rem}.f2 li:nth-child(n+2),.f3 li:nth-child(n+2),.f4 li:nth-child(3){display:list-item}}
+.how{background:var(--bg2);border-top:1px solid var(--line)}
+.sq{position:relative;margin-top:3.2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.sq::before{content:"";position:absolute;left:0;top:15px;width:66.67%;height:2px;background:var(--accent-hi)}
+.sq .step{position:relative;border-top:0;padding:3.2rem 2rem 0 0}
+.sq .step::before{content:"";position:absolute;left:0;top:6px;width:18px;height:18px;background:var(--accent-hi);border:2px solid var(--accent-hi);transform:rotate(45deg)}
+.sq .step:nth-child(4)::before{background:var(--bg2)}
+.sq .step b.n{font-size:.75rem;letter-spacing:.14em}
+.sq .step h3{font-family:var(--serif);font-weight:400;font-size:1.65rem;line-height:1.1;margin:.4rem 0 .5rem}
+.sq .step p{font-size:1rem;line-height:1.55}
+@media(max-width:900px){.sq{grid-template-columns:1fr;gap:1.6rem;padding-left:2.2rem}.sq::before{left:8px;top:12px;width:2px;height:calc(75% - 20px)}.sq .step{padding:0 0 0 .6rem}.sq .step::before{left:-2.2rem;top:.3rem}}
+.client-rows{display:flex;flex-direction:column;gap:3.2rem;margin-top:.6rem}
+.mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mt{display:flex;align-items:center;gap:7rem;width:max-content;padding-right:7rem}
+.mt .dup{display:flex;align-items:center;gap:7rem;padding-right:0}
+.mt img{width:auto;flex:none;opacity:.9}
+.mr,.mr .dup{gap:6rem}.mr{padding-right:6rem}
+.ml{animation:mql 50s linear infinite}.mr{animation:mqr 60s linear infinite}
+@keyframes mql{to{transform:translateX(-50%)}}@keyframes mqr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.client-rows:hover .mt{animation-play-state:paused}
+@media(max-width:720px){.mt,.mt .dup{gap:3.4rem}.mt{padding-right:3.4rem}.client-rows{gap:2.2rem}.mt img{zoom:.78}}
+@media(prefers-reduced-motion:reduce){.mt{animation:none!important;width:auto;flex-wrap:wrap;justify-content:center;padding:0 1rem;gap:2rem 3rem}.mt .dup{display:none}.mq{-webkit-mask-image:none;mask-image:none}}
+</style>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -418,43 +458,39 @@ html[lang="es"] footer .wrap::before{content:"▸ FIN DEL ROLLO   ▸   5219   �
         <span class="sec-num" data-i18n="svc.k">O que você pode contratar</span>
         <h2 class="sec-title" data-i18n="svc.t">Quatro formas de a gente trabalhar junto.</h2>
       </div>
-      <div class="svc-grid">
-        <article class="svc reveal">
-          <h3 data-i18n="svc.1t">Edição para canais & YouTube</h3>
+      <div class="sheet">
+        <article class="fr f1 reveal"><img src="svc-1.jpg" alt="" loading="lazy" decoding="async"><span class="tcd">V1</span><i class="rec"></i><div class="in"><h3 data-i18n="svc.1t">Edição para canais & YouTube</h3>
           <ul>
             <li data-i18n="svc.1b1">Edição recorrente ou avulsa para o seu canal</li>
             <li data-i18n="svc.1b2">Ritmo, retenção e cortes pensados para a plataforma</li>
             <li data-i18n="svc.1b3">O mesmo trabalho por trás de vídeos com mais de 1 milhão de views</li>
           </ul>
-          <a class="btn" data-wa="svc1" href="https://wa.me/5511953124277" target="_blank" rel="noopener"><span data-i18n="svc.cta1">Orçar edição de canal</span></a>
-        </article>
-        <article class="svc reveal">
-          <h3 data-i18n="svc.2t">Vídeos curtos para redes</h3>
+          <a class="btn ghost" data-wa="svc1" href="https://wa.me/5511953124277" target="_blank" rel="noopener"><span data-i18n="svc.cta1">Orçar edição de canal</span></a>
+        </div></article>
+        <article class="fr f2 reveal"><img src="svc-2.jpg" alt="" loading="lazy" decoding="async"><span class="tcd">V2</span><i class="rec"></i><div class="in"><h3 data-i18n="svc.2t">Vídeos curtos para redes</h3>
           <ul>
             <li data-i18n="svc.2b1">Reels, TikTok e Shorts que seguram atenção</li>
             <li data-i18n="svc.2b2">Cortes e versões a partir do seu material</li>
             <li data-i18n="svc.2b3">Legendas, ritmo e gancho nos primeiros segundos</li>
           </ul>
-          <a class="btn" data-wa="svc2" href="https://wa.me/5511953124277" target="_blank" rel="noopener"><span data-i18n="svc.cta2">Orçar vídeos para redes</span></a>
-        </article>
-        <article class="svc reveal">
-          <h3 data-i18n="svc.3t">Motion design & vinhetas</h3>
+          <a class="btn ghost" data-wa="svc2" href="https://wa.me/5511953124277" target="_blank" rel="noopener"><span data-i18n="svc.cta2">Orçar vídeos para redes</span></a>
+        </div></article>
+        <article class="fr f3 reveal"><img src="svc-3.jpg" alt="" loading="lazy" decoding="async"><span class="tcd">V3</span><i class="rec"></i><div class="in"><h3 data-i18n="svc.3t">Motion design & vinhetas</h3>
           <ul>
             <li data-i18n="svc.3b1">Vinhetas e animações para marcas e instituições</li>
             <li data-i18n="svc.3b2">Aberturas, encartes e identidade em movimento</li>
             <li data-i18n="svc.3b3">Cases: Bradesco Seguros, FGV EMAp e Colégio Batista</li>
           </ul>
-          <a class="btn" data-wa="svc3" href="https://wa.me/5511953124277" target="_blank" rel="noopener"><span data-i18n="svc.cta3">Orçar motion / vinheta</span></a>
-        </article>
-        <article class="svc reveal">
-          <h3 data-i18n="svc.4t">Direção & captação autoral</h3>
+          <a class="btn ghost" data-wa="svc3" href="https://wa.me/5511953124277" target="_blank" rel="noopener"><span data-i18n="svc.cta3">Orçar motion / vinheta</span></a>
+        </div></article>
+        <article class="fr f4 reveal"><img src="svc-4.jpg" alt="" loading="lazy" decoding="async"><span class="tcd">A1</span><i class="rec"></i><div class="in"><h3 data-i18n="svc.4t">Direção & captação autoral</h3>
           <ul>
             <li data-i18n="svc.4b1">Videoclipes, fashion films e vídeo-dança</li>
             <li data-i18n="svc.4b2">Institucionais, eventos e imobiliário</li>
             <li data-i18n="svc.4b3">Direção, captação e edição nas mesmas mãos</li>
           </ul>
-          <a class="btn" data-wa="svc4" href="https://wa.me/5511953124277" target="_blank" rel="noopener"><span data-i18n="svc.cta4">Conversar sobre um vídeo</span></a>
-        </article>
+          <a class="btn ghost" data-wa="svc4" href="https://wa.me/5511953124277" target="_blank" rel="noopener"><span data-i18n="svc.cta4">Conversar sobre um vídeo</span></a>
+        </div></article>
       </div>
     </div>
   </section>
@@ -752,33 +788,7 @@ html[lang="es"] footer .wrap::before{content:"▸ FIN DEL ROLLO   ▸   5219   �
     <div class="wrap reveal">
       <p class="label" data-i18n="clients.label">Quem já passou pela mesa de edição</p>
       <p class="sub" data-i18n="clients.sub">Canais, marcas, instituições e produtoras que já editaram, animaram e filmaram comigo.</p>
-      <div class="client-grid">
-        <div class="crow">
-          <img src="client-bradesco.png" alt="Bradesco Seguros" style="height:36px">
-          <img src="9-client-santander.png" alt="Santander" style="height:34px">
-          <img src="6-client-multishow.png" alt="Multishow" style="height:46px">
-          <img src="7-client-gnt.png" alt="GNT" style="height:40px">
-          <img src="8-client-globosat.png" alt="GloboSat" style="height:32px">
-        </div>
-        <div class="crow">
-          <img src="client-enp.png" alt="Ecommerce na Prática" style="height:46px">
-          <img src="5-client-gsk.png" alt="GSK" style="height:38px">
-          <img src="3-client-fgvemap.png" alt="FGV EMAp" style="height:40px">
-          <img src="10-client-cimed.png" alt="CIMED" style="height:38px">
-        </div>
-        <div class="crow">
-          <img src="client-vudoo.png" alt="Vudoo Filmes" style="height:42px">
-          <img src="client-caldeiras.png" alt="Casa das Caldeiras" style="height:62px">
-          <img src="client-acsp.png" alt="Associação Comercial de São Paulo" style="height:58px">
-          <img src="18-client-batista.png" alt="Colégio Batista Brasil" style="height:54px">
-        </div>
-        <div class="crow">
-          <img src="1-client-banana.png" alt="Banana Filmes" style="height:64px">
-          <img src="2-client-paralax.png" alt="Estúdio Paralax" style="height:30px">
-          <img src="1-client-costazul.png" alt="Costazul Supermercados" style="height:44px">
-          <img src="2-client-sushirao.png" alt="Sushi Rão" style="height:48px">
-        </div>
-      </div>
+      <div class="client-rows"><div class="mq"><div class="mt ml"><img src="6-client-multishow.png" alt="Multishow" style="height:58px"><img src="7-client-gnt.png" alt="GNT" style="height:50px"><img src="8-client-globosat.png" alt="GloboSat" style="height:40px"><img src="client-bradesco.png" alt="Bradesco Seguros" style="height:45px"><img src="9-client-santander.png" alt="Santander" style="height:42px"><img src="client-tim-mono.png" alt="TIM" style="height:42px"><span class="dup" aria-hidden="true"><img src="6-client-multishow.png" alt="" aria-hidden="true" style="height:58px"><img src="7-client-gnt.png" alt="" aria-hidden="true" style="height:50px"><img src="8-client-globosat.png" alt="" aria-hidden="true" style="height:40px"><img src="client-bradesco.png" alt="" aria-hidden="true" style="height:45px"><img src="9-client-santander.png" alt="" aria-hidden="true" style="height:42px"><img src="client-tim-mono.png" alt="" aria-hidden="true" style="height:42px"></span></div></div><div class="mq"><div class="mt mr"><img src="client-enp.png" alt="Ecommerce na Prática" style="height:46px"><img src="3-client-fgvemap.png" alt="FGV EMAp" style="height:40px"><img src="18-client-batista.png" alt="Colégio Batista Brasil" style="height:54px"><img src="client-acsp.png" alt="Associação Comercial de São Paulo" style="height:58px"><img src="client-caldeiras.png" alt="Casa das Caldeiras" style="height:62px"><img src="5-client-gsk.png" alt="GSK" style="height:38px"><img src="10-client-cimed.png" alt="CIMED" style="height:38px"><img src="client-vudoo.png" alt="Vudoo Filmes" style="height:42px"><img src="1-client-banana.png" alt="Banana Filmes" style="height:64px"><img src="2-client-paralax.png" alt="Estúdio Paralax" style="height:30px"><img src="1-client-costazul.png" alt="Costazul Supermercados" style="height:44px"><img src="2-client-sushirao.png" alt="Sushi Rão" style="height:48px"><span class="dup" aria-hidden="true"><img src="client-enp.png" alt="" aria-hidden="true" style="height:46px"><img src="3-client-fgvemap.png" alt="" aria-hidden="true" style="height:40px"><img src="18-client-batista.png" alt="" aria-hidden="true" style="height:54px"><img src="client-acsp.png" alt="" aria-hidden="true" style="height:58px"><img src="client-caldeiras.png" alt="" aria-hidden="true" style="height:62px"><img src="5-client-gsk.png" alt="" aria-hidden="true" style="height:38px"><img src="10-client-cimed.png" alt="" aria-hidden="true" style="height:38px"><img src="client-vudoo.png" alt="" aria-hidden="true" style="height:42px"><img src="1-client-banana.png" alt="" aria-hidden="true" style="height:64px"><img src="2-client-paralax.png" alt="" aria-hidden="true" style="height:30px"><img src="1-client-costazul.png" alt="" aria-hidden="true" style="height:44px"><img src="2-client-sushirao.png" alt="" aria-hidden="true" style="height:48px"></span></div></div></div>
     </div>
   </section>
   <section class="how" aria-label="Como funciona">
@@ -787,11 +797,11 @@ html[lang="es"] footer .wrap::before{content:"▸ FIN DEL ROLLO   ▸   5219   �
         <span class="sec-num" data-i18n="how.k">Como funciona</span>
         <h2 class="sec-title" data-i18n="how.t">Do briefing ao corte final, sem mistério.</h2>
       </div>
-      <div class="steps">
-        <div class="step reveal"><b class="n">01</b><h3 data-i18n="how.1t">Você conta o projeto</h3><p data-i18n="how.1d">Uma mensagem no WhatsApp já basta: o que precisa, para onde vai e para quando.</p></div>
-        <div class="step reveal"><b class="n">02</b><h3 data-i18n="how.2t">Proposta fechada</h3><p data-i18n="how.2d">Escopo, prazo e valor definidos antes de começar. Sem surpresa, sem compromisso.</p></div>
-        <div class="step reveal"><b class="n">03</b><h3 data-i18n="how.3t">Primeira versão</h3><p data-i18n="how.3d">Eu edito e entrego a primeira versão no prazo combinado.</p></div>
-        <div class="step reveal"><b class="n">04</b><h3 data-i18n="how.4t">Revisões até fechar</h3><p data-i18n="how.4d">Ajustamos juntos até o vídeo ficar como você imaginou. Ou melhor.</p></div>
+      <div class="sq">
+        <div class="step reveal"><b class="n">00:00:00</b><h3 data-i18n="how.1t">Você conta o projeto</h3><p data-i18n="how.1d">Uma mensagem no WhatsApp já basta: o que precisa, para onde vai e para quando.</p></div>
+        <div class="step reveal"><b class="n">00:00:01</b><h3 data-i18n="how.2t">Proposta fechada</h3><p data-i18n="how.2d">Escopo, prazo e valor definidos antes de começar. Sem surpresa, sem compromisso.</p></div>
+        <div class="step reveal"><b class="n">00:00:02</b><h3 data-i18n="how.3t">Primeira versão</h3><p data-i18n="how.3d">Eu edito e entrego a primeira versão no prazo combinado.</p></div>
+        <div class="step reveal"><b class="n">00:00:04</b><h3 data-i18n="how.4t">Revisões até fechar</h3><p data-i18n="how.4d">Ajustamos juntos até o vídeo ficar como você imaginou. Ou melhor.</p></div>
       </div>
       <p class="avail reveal"><i></i><span data-i18n="how.avail">Agenda aberta para novos projetos · resposta direta no WhatsApp</span></p>
     </div>
