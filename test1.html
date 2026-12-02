@@ -19,7 +19,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Uriel Penna","jobTitle":"Editor de Vídeo & Motion Designer","description":"Edição e motion design para canais, marcas e artistas.","address":{"@type":"PostalAddress","addressLocality":"Paraty","addressRegion":"RJ","addressCountry":"BR"},"url":"https://urielpenna.github.io/"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0B0909;
@@ -117,9 +117,9 @@ section.work,section.about{position:relative;overflow:hidden}
 /* light leaks: overlays fotográficos de tela (screen), ancorados nas seções, sem linhas */
 /* fundo único: vazamentos de luz e grão ficam fixos na viewport, todas as seções passam por cima do mesmo material */
 body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
-body::before{mix-blend-mode:screen;opacity:var(--la,.4);inset:-10% 0;background:url("1-leak-a.webp") left top/100% 100% no-repeat;transform:translate3d(0,var(--ly,0px),0);will-change:transform,opacity;-webkit-mask-image:radial-gradient(ellipse 96% 90% at 0% 0%,rgba(0,0,0,1) 0,rgba(0,0,0,.93) 8%,rgba(0,0,0,.8) 18%,rgba(0,0,0,.62) 30%,rgba(0,0,0,.44) 42%,rgba(0,0,0,.28) 54%,rgba(0,0,0,.16) 65%,rgba(0,0,0,.08) 76%,rgba(0,0,0,.03) 88%,rgba(0,0,0,0) 100%);mask-image:radial-gradient(ellipse 96% 90% at 0% 0%,rgba(0,0,0,1) 0,rgba(0,0,0,.93) 8%,rgba(0,0,0,.8) 18%,rgba(0,0,0,.62) 30%,rgba(0,0,0,.44) 42%,rgba(0,0,0,.28) 54%,rgba(0,0,0,.16) 65%,rgba(0,0,0,.08) 76%,rgba(0,0,0,.03) 88%,rgba(0,0,0,0) 100%)}
-html::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;mix-blend-mode:screen;background-repeat:no-repeat}
-html::before{opacity:var(--lc,.4);background-image:url("1-leak-c2.webp");background-position:right center;background-size:auto 100%}
+body::before{opacity:var(--la,.4);inset:-10% 0;background:url("1-leak-a-baked.webp") left top/100% 100% no-repeat;transform:translate3d(0,var(--ly,0px),0);will-change:transform,opacity;-webkit-mask-image:radial-gradient(ellipse 96% 90% at 0% 0%,rgba(0,0,0,1) 0,rgba(0,0,0,.93) 8%,rgba(0,0,0,.8) 18%,rgba(0,0,0,.62) 30%,rgba(0,0,0,.44) 42%,rgba(0,0,0,.28) 54%,rgba(0,0,0,.16) 65%,rgba(0,0,0,.08) 76%,rgba(0,0,0,.03) 88%,rgba(0,0,0,0) 100%);mask-image:radial-gradient(ellipse 96% 90% at 0% 0%,rgba(0,0,0,1) 0,rgba(0,0,0,.93) 8%,rgba(0,0,0,.8) 18%,rgba(0,0,0,.62) 30%,rgba(0,0,0,.44) 42%,rgba(0,0,0,.28) 54%,rgba(0,0,0,.16) 65%,rgba(0,0,0,.08) 76%,rgba(0,0,0,.03) 88%,rgba(0,0,0,0) 100%)}
+html::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-repeat:no-repeat}
+html::before{opacity:var(--lc,.4);background-image:url("1-leak-c2-baked.webp");background-position:right center;background-size:auto 100%}
 body::after{opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @media(max-width:720px){body::before{background-size:150% 100%}html::before{background-size:auto 100%;background-position:right center}}
 section.work>.wrap,section.about>.wrap{position:relative;z-index:1}
@@ -461,6 +461,73 @@ html[lang="es"] .gate-tag::after{content:"EDITOR DE VIDEO ▸ MOTION DESIGNER �
 @keyframes railx{to{transform:translateX(-50%)}}
 @media(max-width:720px){.gate-logo{height:144px}.loop-rail .tile{width:120px;height:68px}.gate{padding-top:calc((100svh - 6.4rem - 68px)/2 - 72px)}.gate-tag{font-size:.62rem;letter-spacing:.16em;top:calc((100svh - 6.4rem - 68px)/2 + 72px + 1.4rem)}}
 </style>
+<style id="curtain-v2">
+/* curtain reveal: a sessao que sai fica fixa (sticky na chain), a que entra desliza por cima */
+.curtain{position:relative}
+#gateBg{display:none!important}
+.gate{position:sticky;top:0;z-index:1}
+.hero{position:sticky;top:min(0px,calc(100svh - 100%));z-index:2;background:var(--bg)}
+section.stats{position:relative;z-index:3;background:var(--bg)}
+section.work.curtain-base{position:sticky;top:min(0px,calc(100svh - 100%));z-index:3}
+section.clients{position:sticky;top:min(0px,calc(100svh - 100%));z-index:4}
+section.how{position:relative;z-index:5;background:var(--bg)}
+section.about,section.faq,section.contact{position:relative;z-index:5}
+/* copia do leak quente nas sessoes escuras que cobrem (mesma geometria do body::before) */
+section.stats::before,section.how::before{content:"";position:fixed;inset:-10% 0;pointer-events:none;z-index:-1;opacity:var(--la,.4);background:url("1-leak-a-baked.webp") left top/100% 100% no-repeat;transform:translate3d(0,var(--ly,0px),0);-webkit-mask-image:radial-gradient(ellipse 96% 90% at 0% 0%,rgba(0,0,0,1) 0,rgba(0,0,0,.93) 8%,rgba(0,0,0,.8) 18%,rgba(0,0,0,.62) 30%,rgba(0,0,0,.44) 42%,rgba(0,0,0,.28) 54%,rgba(0,0,0,.16) 65%,rgba(0,0,0,.08) 76%,rgba(0,0,0,.03) 88%,rgba(0,0,0,0) 100%);mask-image:radial-gradient(ellipse 96% 90% at 0% 0%,rgba(0,0,0,1) 0,rgba(0,0,0,.93) 8%,rgba(0,0,0,.8) 18%,rgba(0,0,0,.62) 30%,rgba(0,0,0,.44) 42%,rgba(0,0,0,.28) 54%,rgba(0,0,0,.16) 65%,rgba(0,0,0,.08) 76%,rgba(0,0,0,.03) 88%,rgba(0,0,0,0) 100%)}
+@media(max-width:720px){section.stats::before,section.how::before{background-size:150% 100%}}
+/* conteudo da sessao que cobre entra em velocidade propria (parallax de chegada) */
+.cov>.wrap{transform:translateY(var(--cov,0px));will-change:transform}
+</style>
+<style id="round3">
+/* tipografia aprovada: corpo 19,5px, secundarios piso 16px */
+body{font-size:19.5px}
+.about p{font-size:1.15rem}
+.step p{font-size:1rem}
+figcaption .m{font-size:.94rem}
+.stats .r em,.stats .r .sub{font-size:.94rem}
+/* pre-titulos maiores */
+.sec-num{font-size:1.05rem}
+.stats .l{font-size:1.1rem}
+/* fonte pequena do inicio: bold 700 + leve glow (aprovado) */
+.gate-tag,.hero .hero-name{font-weight:700;text-shadow:0 0 10px rgba(232,190,140,.11),0 0 2px rgba(232,190,140,.15)}
+</style>
+<style id="round3b">
+.gate-tag::after{content:""!important}
+.gate-tag .tri{font-size:1.55em;vertical-align:-0.06em}
+</style>
+<style id="neddev-effects">
+/* gradient text: títulos vermelho-itálico */
+.hero h1 em,.contact h2 em,footer .wrap em{color:transparent;background-image:linear-gradient(90deg,#C85A70,#E8783C,#D98A4A,#8E2434,#C85A70);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:grt-flow 6s linear infinite}
+@keyframes grt-flow{to{background-position:300% 0}}
+/* sublinhado desenhado à mão: "1 milhão de inscritos" */
+.stats h2 strong{position:relative}
+.stats h2 strong svg{position:absolute;left:-3%;bottom:-.22em;width:106%;height:.5em;overflow:visible}
+.stats h2 strong svg path{fill:none;stroke:var(--accent);stroke-width:3.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.stats h2 strong.drew svg path{animation:hto-draw 1.15s cubic-bezier(.55,.06,.35,1) .1s forwards}
+.stats h2 strong.drew:hover svg path{animation:hto-draw2 1.15s cubic-bezier(.55,.06,.35,1) forwards}
+@keyframes hto-draw{to{stroke-dashoffset:0}}
+@keyframes hto-draw2{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+/* shiny text: CTAs */
+.btn>span,.wa-float>span{color:transparent;background-image:linear-gradient(100deg,#F2EFE8 0%,#F2EFE8 40%,#FFFFFF 50%,#F2EFE8 60%,#F2EFE8 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;animation:shn-sweep 3.6s cubic-bezier(.5,0,.3,1) infinite}
+.btn.ghost>span{background-image:linear-gradient(100deg,var(--accent-hi) 0%,var(--accent-hi) 40%,#FFE4C8 50%,var(--accent-hi) 60%,var(--accent-hi) 100%)}
+.wa-float>span{background-image:linear-gradient(100deg,#F2EFE9 0%,#F2EFE9 40%,#FFFFFF 50%,#F2EFE9 60%,#F2EFE9 100%)}
+@media (prefers-reduced-motion: reduce){
+.hero h1 em,.contact h2 em,footer .wrap em,.btn>span,.wa-float>span{animation:none}
+.stats h2 strong svg path{stroke-dashoffset:0}}
+</style>
+<style id="tagline-a">
+.hero h1 em{text-shadow:0 0 2px rgba(255,170,90,.85),0 0 16px rgba(232,120,60,.5),0 0 44px rgba(142,36,52,.45)}
+</style>
+<style id="round4-reduced">
+@media (prefers-reduced-motion: reduce){
+  .gate,.hero,section.stats,section.about,section.clients,section.how,section.work.curtain-base{position:relative!important;top:auto!important}
+  .cov>.wrap{transform:none!important}
+  video.hero-bg{display:none!important}
+  .hero-bg-static{display:block!important}
+  .gate-tag{position:absolute!important}
+  .gate .loop-rail{display:none!important}
+}
+</style>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -490,7 +557,7 @@ html[lang="es"] .gate-tag::after{content:"EDITOR DE VIDEO ▸ MOTION DESIGNER �
   <div id="gateBg" aria-hidden="true"></div>
   <section class="gate" aria-label="Abertura"><img class="gate-logo" src="logo-full-white.png" alt="Uriel Penna"><p class="gate-tag"></p><div class="loop-rail" aria-hidden="true"><div class="track"><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="6-yt-comecar.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="3-ig-honk.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="2-yt-madre.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="2-sc-bicho2.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="4-ig-jazz.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="7-v-loop7.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="1-sc-cald3.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="3-sc-acsp3.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="4-sc-madre2.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="2-ig-yem-b.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="10-3-yt-dejagu.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="5-yt-insta.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="6-yt-comecar.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="3-ig-honk.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="2-yt-madre.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="2-sc-bicho2.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="4-ig-jazz.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="7-v-loop7.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="1-sc-cald3.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="3-sc-acsp3.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="4-sc-madre2.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="2-ig-yem-b.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="10-3-yt-dejagu.mp4" type="video/mp4"></video></div><div class="tile"><video muted loop playsinline autoplay preload="metadata"><source src="5-yt-insta.mp4" type="video/mp4"></video></div></div></div><a class="gate-cue" href="#trabalhos"><span data-i18n="hero.scroll">Role</span><i></i></a></section>
 <main id="top">
-  <section class="hero">
+  <div class="curtain"><section class="hero">
     <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="14-hero-montage-poster.jpg" aria-hidden="true" tabindex="-1"><source src="13-hero-montage.mp4" type="video/mp4"></video>
     <img class="hero-bg hero-bg-static" src="14-hero-montage-poster.jpg" alt="" aria-hidden="true">
     <svg class="hero-scope" viewBox="0 0 100 100" fill="none" aria-hidden="true">
@@ -515,11 +582,11 @@ html[lang="es"] .gate-tag::after{content:"EDITOR DE VIDEO ▸ MOTION DESIGNER �
       </div>
     </div>
   </section>
-  <section class="stats" aria-label="Números">
+  <section class="stats cov" aria-label="Números">
     <div class="wrap g">
       <div class="intro reveal" data-plx="-0.09">
         <span class="l" data-i18n="stats.k">Prova, não promessa</span>
-        <h2 data-i18n-html="stats.h">Canais em que trabalhei no YouTube foram de 120 mil a <strong>1&nbsp;milhão</strong> de inscritos enquanto eu estava na mesa de edição.</h2>
+        <h2 data-i18n-html="stats.h">Canais em que trabalhei no YouTube foram de 120 mil a <strong>1&nbsp;milhão<svg viewBox='0 0 120 14' preserveAspectRatio='none' aria-hidden='true'><path pathLength='1' d='M3 9.5c14-3.5 30-5 48-4.6 20 .4 34 1.6 47 .9 8-.4 14-1.6 19-3.2'/></svg></strong> de inscritos enquanto eu estava na mesa de edição.</h2>
       </div>
       <div class="r reveal" data-plx-var="-0.14">
         <div><b>1,49 <span class="sm">milhões</span></b><span><strong data-i18n-html="stats.b1">views no vídeo mais<br>assistido que editei</strong><em data-i18n="stats.b1s">Número público no YouTube.</em></span></div>
@@ -527,7 +594,7 @@ html[lang="es"] .gate-tag::after{content:"EDITOR DE VIDEO ▸ MOTION DESIGNER �
         <div><b data-i18n-html="stats.b3n"><span class="sm">desde</span> 2011</b><span><strong data-i18n-html="stats.b3">Editando para canais, TV,<br>marcas e videoclipes.</strong></span></div>
       </div>
     </div>
-  </section>
+  </section></div>
   <section class="services sp-t60 sp-b60" id="servicos" aria-label="Serviços">
     <div class="wrap">
       <div class="reel-head reveal">
@@ -841,7 +908,7 @@ html[lang="es"] .gate-tag::after{content:"EDITOR DE VIDEO ▸ MOTION DESIGNER �
       </div>
     </div>
   </section>
-  <section class="work lkd sp-b60">
+  <div class="curtain"><section class="work lkd sp-b60 curtain-base">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="sec-num"><svg class="slate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="1.5"/><path d="M4 8l16-4M7.5 7.3l2.4 2.2M12.2 6.1l2.4 2.2M17 4.9l2.4 2.2"/></svg><span data-i18n="s7.num">CENA 07</span></span>
@@ -868,14 +935,14 @@ html[lang="es"] .gate-tag::after{content:"EDITOR DE VIDEO ▸ MOTION DESIGNER �
       </div>
     </div>
   </section>
-  <section class="clients">
+  <section class="clients cov">
     <div class="wrap reveal">
       <p class="label" data-i18n="clients.label">Quem já passou pela mesa de edição</p>
       <p class="sub" data-i18n="clients.sub">Canais, marcas, instituições e produtoras que já editaram, animaram e filmaram comigo.</p>
       <div class="client-rows"><div class="mq"><div class="mt ml"><img src="6-client-multishow.png" alt="Multishow" style="height:58px"><img src="7-client-gnt.png" alt="GNT" style="height:50px"><img src="8-client-globosat.png" alt="GloboSat" style="height:40px"><img src="client-bradesco.png" alt="Bradesco Seguros" style="height:45px"><img src="9-client-santander.png" alt="Santander" style="height:42px"><img src="client-tim-mono.png" alt="TIM" style="height:42px"><span class="dup" aria-hidden="true"><img src="6-client-multishow.png" alt="" aria-hidden="true" style="height:58px"><img src="7-client-gnt.png" alt="" aria-hidden="true" style="height:50px"><img src="8-client-globosat.png" alt="" aria-hidden="true" style="height:40px"><img src="client-bradesco.png" alt="" aria-hidden="true" style="height:45px"><img src="9-client-santander.png" alt="" aria-hidden="true" style="height:42px"><img src="client-tim-mono.png" alt="" aria-hidden="true" style="height:42px"></span></div></div><div class="mq"><div class="mt mr"><img src="client-enp.png" alt="Ecommerce na Prática" style="height:46px"><img src="3-client-fgvemap.png" alt="FGV EMAp" style="height:40px"><img src="18-client-batista.png" alt="Colégio Batista Brasil" style="height:54px"><img src="client-acsp.png" alt="Associação Comercial de São Paulo" style="height:58px"><img src="client-caldeiras.png" alt="Casa das Caldeiras" style="height:62px"><img src="5-client-gsk.png" alt="GSK" style="height:38px"><img src="10-client-cimed.png" alt="CIMED" style="height:38px"><img src="client-vudoo.png" alt="Vudoo Filmes" style="height:42px"><img src="1-client-banana.png" alt="Banana Filmes" style="height:64px"><img src="2-client-paralax.png" alt="Estúdio Paralax" style="height:30px"><img src="1-client-costazul.png" alt="Costazul Supermercados" style="height:44px"><img src="2-client-sushirao.png" alt="Sushi Rão" style="height:48px"><span class="dup" aria-hidden="true"><img src="client-enp.png" alt="" aria-hidden="true" style="height:46px"><img src="3-client-fgvemap.png" alt="" aria-hidden="true" style="height:40px"><img src="18-client-batista.png" alt="" aria-hidden="true" style="height:54px"><img src="client-acsp.png" alt="" aria-hidden="true" style="height:58px"><img src="client-caldeiras.png" alt="" aria-hidden="true" style="height:62px"><img src="5-client-gsk.png" alt="" aria-hidden="true" style="height:38px"><img src="10-client-cimed.png" alt="" aria-hidden="true" style="height:38px"><img src="client-vudoo.png" alt="" aria-hidden="true" style="height:42px"><img src="1-client-banana.png" alt="" aria-hidden="true" style="height:64px"><img src="2-client-paralax.png" alt="" aria-hidden="true" style="height:30px"><img src="1-client-costazul.png" alt="" aria-hidden="true" style="height:44px"><img src="2-client-sushirao.png" alt="" aria-hidden="true" style="height:48px"></span></div></div></div>
     </div>
   </section>
-  <section class="how" aria-label="Como funciona">
+  <section class="how cov" aria-label="Como funciona">
     <div class="wrap">
       <div class="reel-head reveal">
         <span class="sec-num" data-i18n="how.k">Como funciona</span>
@@ -889,7 +956,7 @@ html[lang="es"] .gate-tag::after{content:"EDITOR DE VIDEO ▸ MOTION DESIGNER �
       </div>
       <p class="avail reveal"><i></i><span data-i18n="how.avail">Agenda aberta para novos projetos · resposta direta no WhatsApp</span></p>
     </div>
-  </section>
+  </section></div>
   <section class="about" id="sobre">
     <div class="wrap about-grid">
       <figure class="about-photo"><img id="aboutPhoto" src="1-about-original.jpg" width="653" height="1200" loading="lazy" alt="Retrato de Uriel Penna sorrindo, com cachos e bigode, de óculos escuros, com o mar ao fundo"></figure>
@@ -1029,7 +1096,7 @@ const I18N = {
     "hero.title":"Seu público compra <br class='hero-break-mobile'>de quem ele confia<br class='hero-break-desktop'><em>E eu edito essa sensação.</em>",
     "hero.sub":"Edição e motion design para canais, marcas e artistas. Da minha mesa de montagem saíram vídeos com <strong>mais de um milhão de views</strong>, trabalhos para <strong>Bradesco Seguros</strong>, <strong>Santander</strong>, <strong>Multishow</strong>, <strong>GNT</strong>, <strong>Globosat</strong> e <strong>TIM</strong>, e videoclipes para diversos e grandes artistas, como o <strong>Luã Yvys</strong> <span class=tri>▸</span> filho de Elba Ramalho.",
     "hero.cta":"Chamar no WhatsApp","hero.cta2":"Ver trabalhos","hero.scroll":"Role a página","ig.m":"reel no Instagram","reel.k":"Showreel","reel.t":"Vários trabalhos, um corte só.","reel.c":"Música: “Rollin at 5”, Kevin MacLeod (incompetech.com), licenciada sob <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>. Trecho editado para o reel.",
-    "stats.k":"Prova, não promessa","stats.h":"Canais em que trabalhei no YouTube foram de 120 mil a <strong>1&nbsp;milhão</strong> de inscritos enquanto eu estava na mesa de edição.","stats.b1":"views no vídeo mais<br>assistido que editei","stats.b1s":"Número público no YouTube.","stats.b2":"views nos cinco vídeos mais<br>vistos na minha época","stats.b2s":"Somados, no Ecommerce na Prática, em 2018.","stats.b3n":"<span class=\"sm\">desde</span> 2011","stats.b3":"Editando para canais, TV,<br>marcas e videoclipes.",
+    "stats.k":"Prova, não promessa","stats.h":"Canais em que trabalhei no YouTube foram de 120 mil a <strong>1&nbsp;milhão<svg viewBox='0 0 120 14' preserveAspectRatio='none' aria-hidden='true'><path pathLength='1' d='M3 9.5c14-3.5 30-5 48-4.6 20 .4 34 1.6 47 .9 8-.4 14-1.6 19-3.2'/></svg></strong> de inscritos enquanto eu estava na mesa de edição.","stats.b1":"views no vídeo mais<br>assistido que editei","stats.b1s":"Número público no YouTube.","stats.b2":"views nos cinco vídeos mais<br>vistos na minha época","stats.b2s":"Somados, no Ecommerce na Prática, em 2018.","stats.b3n":"<span class=\"sm\">desde</span> 2011","stats.b3":"Editando para canais, TV,<br>marcas e videoclipes.",
     "s1.desc":"Captação e edição para o maior canal de ecommerce do Brasil, hoje com <strong>2,2 milhões de inscritos</strong>. Os vídeos mais vistos que editei passam de <strong>1,2 milhão de views</strong> cada (total de cada vídeo).",
     "views":"views no YouTube","views.t":"total do vídeo, não só do meu período","s1.num":"CENA 01","s2.num":"CENA 02","s3.num":"CENA 03","s4.num":"CENA 04","s5.num":"CENA 05","s6.num":"CENA 06",
     "s2.desc":"Vinhetas e animações para marcas e instituições: três peças para <strong>Bradesco Seguros</strong>, abertura para a <strong>FGV EMAp</strong> e campanha para o <strong>Colégio Batista</strong>.",
@@ -1079,7 +1146,7 @@ const I18N = {
     "hero.title":"Your audience buys <br class='hero-break-mobile'>from who they trust<br class='hero-break-desktop'><em>And I edit that feeling.</em>",
     "hero.sub":"Editing and motion design for channels, brands and artists. My edit room has shipped videos with <strong>over a million views</strong>, work for <strong>Bradesco Seguros</strong>, <strong>Santander</strong>, <strong>Multishow</strong>, <strong>GNT</strong>, <strong>Globosat</strong> and <strong>TIM</strong>, and music videos for several major artists, such as <strong>Luã Yvys</strong> <span class=tri>▸</span> son of Elba Ramalho.",
     "hero.cta":"Message on WhatsApp","hero.cta2":"See the work","hero.scroll":"Scroll the page","ig.m":"Instagram reel","reel.k":"Showreel","reel.t":"A lot of work, one cut.","reel.c":"Music: “Rollin at 5” by Kevin MacLeod (incompetech.com), licensed under <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>. Edited excerpt for the reel.",
-    "stats.k":"Proof, not promises","stats.h":"YouTube channels I worked on went from 120 thousand to <strong>1&nbsp;million</strong> subscribers while I was at the edit table.","stats.b1":"views on the most-watched<br>video I edited","stats.b1s":"Public number on YouTube.","stats.b2":"views on the five most-watched<br>videos from my time there","stats.b2s":"Combined, at Ecommerce na Prática, in 2018.","stats.b3n":"<span class=\"sm\">since</span> 2011","stats.b3":"Editing for channels, TV,<br>brands and music videos.",
+    "stats.k":"Proof, not promises","stats.h":"YouTube channels I worked on went from 120 thousand to <strong>1&nbsp;million<svg viewBox='0 0 120 14' preserveAspectRatio='none' aria-hidden='true'><path pathLength='1' d='M3 9.5c14-3.5 30-5 48-4.6 20 .4 34 1.6 47 .9 8-.4 14-1.6 19-3.2'/></svg></strong> subscribers while I was at the edit table.","stats.b1":"views on the most-watched<br>video I edited","stats.b1s":"Public number on YouTube.","stats.b2":"views on the five most-watched<br>videos from my time there","stats.b2s":"Combined, at Ecommerce na Prática, in 2018.","stats.b3n":"<span class=\"sm\">since</span> 2011","stats.b3":"Editing for channels, TV,<br>brands and music videos.",
     "s1.desc":"Filming and editing for Brazil's biggest ecommerce channel, now with <strong>2.2 million subscribers</strong>. The most-watched videos I edited each passed <strong>1.2 million views</strong> (each video's total).",
     "views":"views on YouTube","views.t":"total views of the video, not only during my time",
     "s2.desc":"Idents and animation for brands and institutions: three pieces for <strong>Bradesco Seguros</strong>, an opening for <strong>FGV EMAp</strong> and a campaign for <strong>Colégio Batista</strong>.",
@@ -1129,7 +1196,7 @@ const I18N = {
     "hero.title":"Tu público compra <br class='hero-break-mobile'>de quien confía<br class='hero-break-desktop'><em>Y yo edito esa sensación.</em>",
     "hero.sub":"Edición y motion design para canales, marcas y artistas. De mi mesa de montaje salieron videos con <strong>más de un millón de vistas</strong>, trabajos para <strong>Bradesco Seguros</strong>, <strong>Santander</strong>, <strong>Multishow</strong>, <strong>GNT</strong>, <strong>Globosat</strong> y <strong>TIM</strong>, y videoclips para varios grandes artistas, como <strong>Luã Yvys</strong> <span class=tri>▸</span> hijo de Elba Ramalho.",
     "hero.cta":"Escribir por WhatsApp","hero.cta2":"Ver trabajos","hero.scroll":"Desliza la página","ig.m":"reel en Instagram","reel.k":"Showreel","reel.t":"Varios trabajos, un solo corte.","reel.c":"Música: “Rollin at 5”, Kevin MacLeod (incompetech.com), licenciada bajo <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>. Fragmento editado para el reel.",
-    "stats.k":"Prueba, no promesas","stats.h":"Canales de YouTube en los que trabajé pasaron de 120 mil a <strong>1&nbsp;millón</strong> de suscriptores cuando yo estaba en la mesa de edición.","stats.b1":"views en el video más<br>visto que edité","stats.b1s":"Número público en YouTube.","stats.b2":"views en los cinco videos más<br>vistos de mi época","stats.b2s":"Sumados, en Ecommerce na Prática, en 2018.","stats.b3n":"<span class=\"sm\">desde</span> 2011","stats.b3":"Editando para canales, TV,<br>marcas y videoclips.",
+    "stats.k":"Prueba, no promesas","stats.h":"Canales de YouTube en los que trabajé pasaron de 120 mil a <strong>1&nbsp;millón<svg viewBox='0 0 120 14' preserveAspectRatio='none' aria-hidden='true'><path pathLength='1' d='M3 9.5c14-3.5 30-5 48-4.6 20 .4 34 1.6 47 .9 8-.4 14-1.6 19-3.2'/></svg></strong> de suscriptores cuando yo estaba en la mesa de edición.","stats.b1":"views en el video más<br>visto que edité","stats.b1s":"Número público en YouTube.","stats.b2":"views en los cinco videos más<br>vistos de mi época","stats.b2s":"Sumados, en Ecommerce na Prática, en 2018.","stats.b3n":"<span class=\"sm\">desde</span> 2011","stats.b3":"Editando para canales, TV,<br>marcas y videoclips.",
     "s1.desc":"Captación y edición para el mayor canal de ecommerce de Brasil, hoy con <strong>2,2 millones de suscriptores</strong>. Los videos más vistos que edité superan <strong>1,2 millones de vistas</strong> cada uno (total de cada video).",
     "views":"vistas en YouTube","views.t":"total del video, no solo de mi período",
     "s2.desc":"Vinhetas y animaciones para marcas e instituciones: tres piezas para <strong>Bradesco Seguros</strong>, apertura para <strong>FGV EMAp</strong> y campaña para <strong>Colégio Batista</strong>.",
@@ -1154,14 +1221,34 @@ const I18N = {
 };
 function centerClients(){
   var sec=document.querySelector('section.clients');if(!sec)return;
-  var wrap=sec.querySelector('.wrap'),sub=sec.querySelector('.sub');
-  if(!wrap||!sub)return;
+  var wrap=sec.querySelector('.wrap'),sub=sec.querySelector('.sub'),rows=sec.querySelector('.client-rows');
+  var lbl=sec.querySelector('.label');
+  if(!wrap||!sub||!rows||!lbl)return;
+  if(!sec.dataset.base){sec.dataset.base='1';sec.dataset.secPad=parseFloat(getComputedStyle(sec).paddingTop)||0;sec.dataset.rowsMT=parseFloat(getComputedStyle(rows).marginTop)||0;sec.dataset.rowsPad=parseFloat(getComputedStyle(rows).paddingTop)||0;}
   wrap.style.paddingTop='0px';
-  var hd=document.querySelector('header');var headerH=hd?hd.offsetHeight:0;
-  var blockH=sub.getBoundingClientRect().bottom-wrap.getBoundingClientRect().top;
-  var padT=parseFloat(getComputedStyle(sec).paddingTop)||0;
-  var target=(window.innerHeight+headerH)/2;
-  wrap.style.paddingTop=Math.max(0,Math.round(target-padT-blockH/2))+'px';
+  sec.style.paddingTop=sec.dataset.secPad+'px';
+  rows.style.paddingTop=sec.dataset.rowsPad+'px';
+  var pad=0,secPad=parseFloat(sec.dataset.secPad),rowsPad=parseFloat(sec.dataset.rowsPad);
+  wrap.style.transform='none';
+  for(var i=0;i<4;i++){
+    var above=lbl.getBoundingClientRect().top-sec.getBoundingClientRect().top;
+    var rt=rows.firstElementChild?rows.firstElementChild.getBoundingClientRect().top:rows.getBoundingClientRect().top;
+    var below=rt-sub.getBoundingClientRect().bottom;
+    var d=Math.round((above-below)/2);
+    if(Math.abs(d)<1.5)break;
+    if(d>0){
+      var r=Math.min(d,pad+Math.max(0,secPad-48));
+      var fromPad=Math.min(pad,r);
+      pad-=fromPad;secPad-=(r-fromPad);rowsPad+=r;
+    }else{
+      var rr=Math.min(-d,rowsPad);
+      pad+=rr;rowsPad-=rr;
+    }
+    wrap.style.paddingTop=pad+'px';
+    sec.style.paddingTop=secPad+'px';
+    rows.style.paddingTop=rowsPad+'px';
+  }
+  wrap.style.transform='';
 }
 function fitClientsLabel(){
   var t=document.querySelector('.clients .label'),s=document.querySelector('.clients .sub');
@@ -1199,6 +1286,7 @@ function setLang(l){
     if (dict[k] !== undefined) el.innerHTML = dict[k];
   });
   fitClientsLabel();centerClients();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fitClientsLabel();centerClients();});
   (function(){var p=document.getElementById('aboutPhoto');if(p)p.alt=({pt:'Retrato de Uriel Penna sorrindo, com cachos e bigode, de óculos escuros, com o mar ao fundo',en:'Portrait of Uriel Penna smiling, curly hair and moustache, wearing sunglasses, with the sea behind',es:'Retrato de Uriel Penna sonriendo, con rizos y bigote, con gafas de sol, con el mar de fondo'})[l]||p.alt})();
   document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false'));
   try { localStorage.setItem('up-lang', l); } catch(e) {}
@@ -1271,6 +1359,8 @@ document.querySelectorAll('.frame[data-yt], .frame[data-vimeo]').forEach(f => {
 })();
 
 // reveal on scroll
+var statsStrong=document.querySelector('.stats h2 strong');
+if(statsStrong){new IntersectionObserver(function(es,ob){es.forEach(function(en){if(en.isIntersecting){statsStrong.classList.add('drew');ob.disconnect();}});},{threshold:.55}).observe(statsStrong);}
 const io = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
 }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
@@ -1282,12 +1372,13 @@ var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 var bar = document.getElementById('progress');
 var burn = document.getElementById('burn');
 if (burn && !reduced) burn.classList.add('go');
-var amp = reduced ? 0.4 : 1;
+var amp = reduced ? 0 : 1;
 {
   var mark = document.querySelector('video.hero-mark');
   var heads; function qHeads(){ heads = document.querySelectorAll('.sec-head,[data-plx],[data-plx-var]'); } qHeads(); document.documentElement.addEventListener('langchange', qHeads);
   var parades = document.querySelectorAll('.parade');
   var inners = document.querySelectorAll('.sec-inner');
+    var covs = document.querySelectorAll('.cov');
   var tick = false;
   addEventListener('scroll', function(){ if(!tick){ requestAnimationFrame(upd); tick = true; } }, {passive:true});
   function upd(){
@@ -1302,6 +1393,7 @@ var amp = reduced ? 0.4 : 1;
     var pl = Array.prototype.map.call(parades, function(el){ return (scrTop(el) + el.offsetHeight/2 - vh/2) * 0.22 * amp; });
     var hl = Array.prototype.map.call(heads, function(el){ var f = el.hasAttribute('data-plx') ? parseFloat(el.getAttribute('data-plx')) : (el.hasAttribute('data-plx-var') ? parseFloat(el.getAttribute('data-plx-var')) : -0.14); return (scrTop(el) + el.offsetHeight/2 - vh/2) * f * amp; });
     parades.forEach(function(el,i){ el.style.transform = 'translateY(' + pl[i].toFixed(1) + 'px)'; });
+    if(!reduced)covs.forEach(function(el){ var t = scrTop(el); var e = Math.min(1, Math.max(0, t / vh)); el.style.setProperty('--cov', (e * 44).toFixed(1) + 'px'); });
     heads.forEach(function(el,i){ if(el.hasAttribute('data-plx-var')){ el.style.setProperty('--plx', hl[i].toFixed(1) + 'px'); } else { el.style.transform = 'translateY(' + hl[i].toFixed(1) + 'px)'; } });
   }
   upd();
@@ -1311,6 +1403,11 @@ var amp = reduced ? 0.4 : 1;
 (function(){
   var loops = Array.from(document.querySelectorAll('video.loop'));
   var mark = document.querySelector('video.hero-mark');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches){
+    loops.concat(mark?[mark]:[]).forEach(function(v){ v.removeAttribute('autoplay'); v.pause(); });
+    document.querySelectorAll('.loop-rail video').forEach(function(v){ v.removeAttribute('autoplay'); v.pause(); });
+    return;
+  }
   function tryPlay(v){ if (v && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } }
   var targets = mark ? loops.concat([mark]) : loops;
   if ('IntersectionObserver' in window){
@@ -1402,6 +1499,10 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
 <script>
 (function(){
   var gate=document.querySelector('.gate'),spot=document.querySelector('.brand img'),gl=document.querySelector('.gate-logo');
+  var tag0=document.querySelector('.gate-tag');
+  var tagTexts={pt:'EDITOR DE VÍDEO ▸ MOTION DESIGNER ▸ FILMMAKER',en:'VIDEO EDITOR ▸ MOTION DESIGNER ▸ FILMMAKER',es:'EDITOR DE VIDEO ▸ MOTION DESIGNER ▸ FILMMAKER'};
+  function paintTag(){if(!tag0)return;var lang=(document.documentElement.lang||'pt').slice(0,2);var t=tagTexts[lang]||tagTexts.pt;tag0.innerHTML=t.split('▸').join('<span class="tri">▸</span>');}
+  paintTag();document.documentElement.addEventListener('langchange',paintTag);
   if(!gate||!spot||!gl)return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   gl.style.visibility='hidden';spot.style.visibility='hidden';
@@ -1466,13 +1567,9 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
     var pl=pDock>0?Math.min(1,p/pDock):1;
     var e=pl<.5?2*pl*pl:1-Math.pow(-2*pl+2,2)/2;
     var b=spotRect();
-    if(curtain){
-      if(p>=1){curtain.style.display='none';}
-      else{
-        curtain.style.display='block';
-        curtain.style.transform='translateY('+(-p*(H135-headerH))+'px)';
-      }
-    }
+    /* curtain-v2: gate fica sticky atras do hero; esconde e pausa videos quando coberto */
+    if(p>=1){gate.style.visibility='hidden';gate.querySelectorAll('video').forEach(function(v){if(!v.paused)v.pause();});}
+    else{gate.style.visibility='visible';gate.querySelectorAll('video').forEach(function(v){if(v.paused){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}});}
     if(header)header.classList.toggle('gating',p<1);
     if(tag)tag.style.opacity=1-Math.min(1,p/0.45);
     var q=Math.min(1,Math.max(0,(p-fadeStart)/(1-fadeStart)));
