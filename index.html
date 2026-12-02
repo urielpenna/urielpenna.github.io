@@ -102,6 +102,7 @@ video.hero-bg{transform:scale(1.4);transform-origin:50% 50%}
 .stats .r div{display:grid;grid-template-columns:minmax(130px,190px) 1fr;gap:1.5rem;align-items:start;padding:1.5rem 0}
 .stats .r div+div{border-top:1px solid rgba(22,20,18,.25)}
 .stats .r b{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,3vw,3rem);line-height:1;color:var(--accent);white-space:nowrap}
+.stats .r b .sm{font-size:.5em}
 .stats .r strong{display:block;font-family:var(--serif);font-weight:400;font-size:1.3rem;line-height:1.25;color:var(--beige-ink);margin-bottom:.3rem}
 .stats .r em,.stats .r .sub{display:block;font-style:italic;font-size:.88rem;line-height:1.45;color:rgba(22,20,18,.78)}
 .stats .r .sub{font-style:normal}
@@ -154,9 +155,9 @@ figcaption .m b{color:var(--accent-hi);font-weight:500}
 figcaption.vo{justify-content:flex-end}
 figcaption.vo .m{font-size:.8rem}
 figcaption.vo .m b{font-size:1.35rem;font-weight:700;color:var(--accent-hi);letter-spacing:.03em;margin-right:.4rem}
-.clients{background:var(--beige);color:var(--beige-ink);padding:4.5rem 0;margin-top:4rem}
-.clients .label{font-family:var(--mono);font-weight:500;font-size:clamp(1.5rem,4.4vw,2.6rem);letter-spacing:.14em;text-transform:uppercase;color:#6E1B29;margin:0 auto .5rem;text-align:center;text-wrap:balance;line-height:1.15}
-.clients .sub{font-family:var(--sans);font-weight:500;font-size:clamp(1.15rem,2.4vw,1.6rem);line-height:1.45;color:rgba(22,17,18,.92);margin:0 auto 3.4rem;max-width:44ch;text-align:center;text-wrap:balance}
+.clients{background:var(--beige);color:var(--beige-ink);padding:6.5rem 0;margin-top:4rem}
+.clients .label{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(2.3rem,5vw,3.4rem);letter-spacing:.02em;color:#6E1B29;margin:0 auto .5rem;text-align:center;text-wrap:balance;line-height:1.15}
+.clients .sub{font-family:var(--sans);font-weight:500;font-size:clamp(1.15rem,2.4vw,1.6rem);line-height:1.45;color:rgba(22,17,18,.92);margin:0 auto 4.8rem;max-width:none;text-align:center;text-wrap:balance}
 .client-grid{display:flex;flex-direction:column;align-items:center;gap:2.6rem;max-width:1240px;margin-inline:auto}
 .crow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2.6rem 3.4rem}
 @media(max-width:720px){.client-grid{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:2.2rem 2rem}.crow{display:contents}}
@@ -170,7 +171,7 @@ section.about{padding:7rem 0}
 .about h2{font-family:var(--sans);font-weight:600;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.18;letter-spacing:-.02em;margin-bottom:1.6rem;max-width:26ch;text-wrap:balance}
 .about p{color:var(--muted);max-width:62ch;font-size:1.08rem;margin-bottom:1.1rem;text-wrap:pretty;line-height:1.72}
 .hero p strong,.sec-desc strong,.about p strong{font-weight:600;color:var(--ink)}
-.about .sig{margin-top:2rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-hi)}
+.about .sig{margin-top:2rem;font-family:var(--mono);font-size:.9rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-hi)}
 @media(max-width:720px){.about-grid{grid-template-columns:1fr;gap:2rem}.about-grid img{width:120px}}
 .contact{padding:8rem 0;text-align:left}
 .contact h2{font-family:var(--sans);font-weight:600;font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.08;letter-spacing:-.025em;max-width:16ch;text-wrap:balance}
@@ -266,7 +267,7 @@ html[lang="en"] footer .wrap::before{content:"▸ END OF REEL   ▸   5219   ▸
 html[lang="es"] footer .wrap::before{content:"▸ FIN DEL ROLLO   ▸   5219   ▸   24 FPS"}
 </style><style>figcaption .t{font-weight:400}figcaption .t b{font-weight:700}</style><style>.about-grid{grid-template-columns:minmax(240px,340px) 1fr;gap:4.5rem}
 .about-photo{margin:0;position:sticky;top:6rem;overflow:hidden;border-radius:14px;border:1px solid var(--line);box-shadow:0 18px 40px -22px rgba(0,0,0,.7);aspect-ratio:4/5;background:#0B0909}
-.about-grid .about-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transform:translate3d(0,var(--py,0px),0) scale(1.32);will-change:transform}
+.about-grid .about-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% calc(50% - 10px);transform:translate3d(0,var(--py,0px),0) scale(1.04);will-change:transform}
 @media(max-width:720px){.about-grid{grid-template-columns:1fr;gap:2rem}.about-photo{position:static;max-width:300px}.about-grid .about-photo img{width:100%}}</style><style>/* marcadores de seção no lado direito */
 .work .sec-head::before,footer .wrap::before{text-align:right}
 /* H1: queima de borda no hero (sempre ligada) */
@@ -388,7 +389,7 @@ html[lang="es"] footer .wrap::before{content:"▸ FIN DEL ROLLO   ▸   5219   �
 .sq .step h3{font-family:var(--serif);font-weight:400;font-size:1.65rem;line-height:1.1;margin:.4rem 0 .5rem}
 .sq .step p{font-size:1rem;line-height:1.55}
 @media(max-width:900px){.sq{grid-template-columns:1fr;gap:1.6rem;padding-left:2.2rem}.sq::before{left:8px;top:12px;width:2px;height:calc(100% - 24px)}.sq::after{left:8px;top:12px;width:2px;height:calc(75% - 20px)}.sq .step{padding:0 0 0 .6rem}.sq .step::before{left:-2.2rem;top:.3rem}}
-.client-rows{display:flex;flex-direction:column;gap:3.2rem;margin-top:.6rem}
+.client-rows{display:flex;flex-direction:column;gap:4.8rem;margin-top:.6rem}
 .mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .mt{display:flex;align-items:center;gap:7rem;width:max-content;padding-right:7rem}
 .mt .dup{display:flex;align-items:center;gap:7rem;padding-right:0}
@@ -397,7 +398,7 @@ html[lang="es"] footer .wrap::before{content:"▸ FIN DEL ROLLO   ▸   5219   �
 .ml{animation:mql 50s linear infinite}.mr{animation:mqr 60s linear infinite}
 @keyframes mql{to{transform:translateX(-50%)}}@keyframes mqr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 .client-rows:hover .mt{animation-play-state:paused}
-@media(max-width:720px){.mt,.mt .dup{gap:3.4rem}.mt{padding-right:3.4rem}.client-rows{gap:2.2rem}.mt img{zoom:.78}}
+@media(max-width:720px){.mt,.mt .dup{gap:3.4rem}.mt{padding-right:3.4rem}.client-rows{gap:3rem}.mt img{zoom:.78}.clients .sub{margin-bottom:3.4rem}}
 @media(prefers-reduced-motion:reduce){.mt{animation:none!important;width:auto;flex-wrap:wrap;justify-content:center;padding:0 1rem;gap:2rem 3rem}.mt .dup{display:none}.mq{-webkit-mask-image:none;mask-image:none}}
 </style>
 </head>
@@ -462,7 +463,7 @@ html[lang="es"] footer .wrap::before{content:"▸ FIN DEL ROLLO   ▸   5219   �
       <div class="r reveal">
         <div><b>1,49 mi</b><span><strong data-i18n-html="stats.b1">views no vídeo mais<br>assistido que editei</strong><em data-i18n="stats.b1s">Número público no YouTube.</em></span></div>
         <div><b>6,6 mi</b><span><strong data-i18n-html="stats.b2">views nos cinco vídeos mais<br>vistos na minha época</strong><span class="sub" data-i18n="stats.b2s">Somados, no Ecommerce na Prática, em 2018.</span></span></div>
-        <div><b data-i18n="stats.b3n">desde 2011</b><span><strong data-i18n-html="stats.b3">Editando para canais, TV,<br>marcas e videoclipes.</strong></span></div>
+        <div><b data-i18n-html="stats.b3n"><span class="sm">desde</span> 2011</b><span><strong data-i18n-html="stats.b3">Editando para canais, TV,<br>marcas e videoclipes.</strong></span></div>
       </div>
     </div>
   </section>
@@ -822,13 +823,13 @@ html[lang="es"] footer .wrap::before{content:"▸ FIN DEL ROLLO   ▸   5219   �
   </section>
   <section class="about" id="sobre">
     <div class="wrap about-grid">
-      <figure class="about-photo"><img id="aboutPhoto" src="1-about-alt4.jpg" width="640" height="800" loading="lazy" alt="Retrato de Uriel Penna sorrindo, com cachos e bigode, de óculos escuros, com o mar ao fundo"></figure>
+      <figure class="about-photo"><img id="aboutPhoto" src="1-about-original.jpg" width="653" height="1200" loading="lazy" alt="Retrato de Uriel Penna sorrindo, com cachos e bigode, de óculos escuros, com o mar ao fundo"></figure>
       <div class="reveal">
         <h2 data-i18n="about.h2">Editor de vídeo, motion designer e artesão de experiências audiovisuais.</h2>
         <p data-i18n-html="about.p1">Moro em Paraty, entre a mata e o mar, e trabalho com clientes do Brasil inteiro. Venho do circo e das artes cênicas: foi lá que aprendi ritmo, tempo e presença — e é disso que um corte é feito. Até hoje é assim que eu perco a noção do tempo: ensinando, tocando música, dançando. É o mesmo estado que procuro em toda montagem.</p>
         <p data-i18n-html="about.p2">Nos últimos anos editei para o Ecommerce na Prática, animei vinhetas para o Bradesco Seguros e a FGV EMAp, e dirigi videoclipes e filmes de dança autorais. Na captação, meu lugar é perto das pessoas: escuta primeiro, câmera depois. A dança e o plano-sequência me ensinaram a filmar sem interromper o que está acontecendo.</p>
         <p data-i18n-html="about.p3">Gosto de ficha técnica curta e conversa verdadeira, sem julgamento: você explica o projeto, eu devolvo um vídeo que funciona — e que parece com você.</p>
-        <p class="sig" data-i18n="about.sig">— Uriel Penna</p>
+        <p class="sig" data-i18n="about.sig">▸ Uriel Penna</p>
       </div>
     </div>
   </section>
@@ -951,7 +952,7 @@ const I18N = {
     "hero.title":"Seu público compra <br class='hero-break-mobile'>de quem ele confia<br class='hero-break-desktop'><em>Eu edito essa sensação.</em>",
     "hero.sub":"Edição e motion design para canais, marcas e artistas. Da minha mesa de montagem saíram vídeos com <strong>mais de um milhão de views</strong>, trabalhos para <strong>Bradesco Seguros</strong>, <strong>Santander</strong>, <strong>Multishow</strong>, <strong>GNT</strong>, <strong>Globosat</strong> e <strong>TIM</strong>, e videoclipes para diversos e grandes artistas, como o <strong>Luã Yvys</strong> - filho de Elba Ramalho.",
     "hero.cta":"Chamar no WhatsApp","hero.cta2":"Ver trabalhos","hero.scroll":"Role","ig.m":"reel no Instagram","reel.k":"Showreel","reel.t":"Vários trabalhos, um corte só.","reel.c":"Música: “Rollin at 5”, Kevin MacLeod (incompetech.com), licenciada sob <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>. Trecho editado para o reel.",
-    "stats.k":"Prova, não promessa","stats.h":"O canal em que trabalhei foi de ~120 mil a <em>1 milhão</em> de inscritos. Eu estava na mesa de edição.","stats.b1":"views no vídeo mais<br>assistido que editei","stats.b1s":"Número público no YouTube.","stats.b2":"views nos cinco vídeos mais<br>vistos na minha época","stats.b2s":"Somados, no Ecommerce na Prática, em 2018.","stats.b3n":"desde 2011","stats.b3":"Editando para canais, TV,<br>marcas e videoclipes.",
+    "stats.k":"Prova, não promessa","stats.h":"O canal em que trabalhei foi de ~120 mil a <em>1 milhão</em> de inscritos. Eu estava na mesa de edição.","stats.b1":"views no vídeo mais<br>assistido que editei","stats.b1s":"Número público no YouTube.","stats.b2":"views nos cinco vídeos mais<br>vistos na minha época","stats.b2s":"Somados, no Ecommerce na Prática, em 2018.","stats.b3n":"<span class=\"sm\">desde</span> 2011","stats.b3":"Editando para canais, TV,<br>marcas e videoclipes.",
     "s1.desc":"Captação e edição para o maior canal de ecommerce do Brasil, hoje com <strong>2,2 milhões de inscritos</strong>. Os vídeos mais vistos que editei passam de <strong>1,2 milhão de views</strong> cada (total de cada vídeo).",
     "views":"views no YouTube","views.t":"total do vídeo, não só do meu período","s1.num":"CENA 01","s2.num":"CENA 02","s3.num":"CENA 03","s4.num":"CENA 04","s5.num":"CENA 05","s6.num":"CENA 06",
     "s2.desc":"Vinhetas e animações para marcas e instituições: três peças para <strong>Bradesco Seguros</strong>, abertura para a <strong>FGV EMAp</strong> e campanha para o <strong>Colégio Batista</strong>.",
@@ -966,7 +967,7 @@ const I18N = {
     "about.p1":"Moro em Paraty, entre a mata e o mar, e trabalho com clientes do Brasil inteiro. Venho do circo e das artes cênicas: foi lá que aprendi ritmo, tempo e presença — e é disso que um corte é feito. Até hoje é assim que eu <strong>perco a noção do tempo</strong>: ensinando, tocando música, dançando. É o mesmo estado que procuro em toda montagem.",
     "about.p2":"Nos últimos anos editei para o <strong>Ecommerce na Prática</strong>, animei vinhetas para o <strong>Bradesco Seguros</strong> e a <strong>FGV EMAp</strong>, e dirigi videoclipes e filmes de dança autorais. Na captação, meu lugar é perto das pessoas: <strong>escuta primeiro, câmera depois</strong>. A dança e o plano-sequência me ensinaram a filmar sem interromper o que está acontecendo.",
     "about.p3":"Gosto de ficha técnica curta e conversa verdadeira, sem julgamento: você explica o projeto, eu devolvo <strong>um vídeo que funciona — e que parece com você</strong>.",
-    "about.sig":"— Uriel Penna",
+    "about.sig":"▸ Uriel Penna",
     "contact.h2":"Tem um projeto <em>na mesa?</em>",
     "contact.p":"Me conta o que você precisa editar, animar ou filmar. Respondo no WhatsApp, sem formulário e sem intermediário.",
     "contact.cta":"Chamar no WhatsApp",
@@ -1000,7 +1001,7 @@ const I18N = {
     "hero.title":"Your audience buys <br class='hero-break-mobile'>from who they trust<br class='hero-break-desktop'><em>I edit that feeling.</em>",
     "hero.sub":"Editing and motion design for channels, brands and artists. My edit room has shipped videos with <strong>over a million views</strong>, work for <strong>Bradesco Seguros</strong>, <strong>Santander</strong>, <strong>Multishow</strong>, <strong>GNT</strong>, <strong>Globosat</strong> and <strong>TIM</strong>, and music videos for several major artists, such as <strong>Luã Yvys</strong> - son of Elba Ramalho.",
     "hero.cta":"Message on WhatsApp","hero.cta2":"See the work","hero.scroll":"Scroll","ig.m":"Instagram reel","reel.k":"Showreel","reel.t":"A lot of work, one cut.","reel.c":"Music: “Rollin at 5” by Kevin MacLeod (incompetech.com), licensed under <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>. Edited excerpt for the reel.",
-    "stats.k":"Proof, not promises","stats.h":"The channel I worked on grew from ~120 thousand to <em>1 million</em> subscribers. I was at the edit table.","stats.b1":"views on the most-watched<br>video I edited","stats.b1s":"Public number on YouTube.","stats.b2":"views on the five most-watched<br>videos from my time there","stats.b2s":"Combined, at Ecommerce na Prática, in 2018.","stats.b3n":"since 2011","stats.b3":"Editing for channels, TV,<br>brands and music videos.",
+    "stats.k":"Proof, not promises","stats.h":"The channel I worked on grew from ~120 thousand to <em>1 million</em> subscribers. I was at the edit table.","stats.b1":"views on the most-watched<br>video I edited","stats.b1s":"Public number on YouTube.","stats.b2":"views on the five most-watched<br>videos from my time there","stats.b2s":"Combined, at Ecommerce na Prática, in 2018.","stats.b3n":"<span class=\"sm\">since</span> 2011","stats.b3":"Editing for channels, TV,<br>brands and music videos.",
     "s1.desc":"Filming and editing for Brazil's biggest ecommerce channel, now with <strong>2.2 million subscribers</strong>. The most-watched videos I edited each passed <strong>1.2 million views</strong> (each video's total).",
     "views":"views on YouTube","views.t":"total views of the video, not only during my time",
     "s2.desc":"Idents and animation for brands and institutions: three pieces for <strong>Bradesco Seguros</strong>, an opening for <strong>FGV EMAp</strong> and a campaign for <strong>Colégio Batista</strong>.",
@@ -1015,7 +1016,7 @@ const I18N = {
     "about.p1":"I live in Paraty, between the forest and the sea, and work with clients across Brazil and abroad. I come from the circus and the performing arts: that is where I learned rhythm, timing and presence — the raw material of every cut. It is still how I <strong>lose track of time</strong>: teaching, playing music, dancing. The same state I look for in every edit.",
     "about.p2":"In recent years I edited for <strong>Ecommerce na Prática</strong>, animated idents for <strong>Bradesco Seguros</strong> and <strong>FGV EMAp</strong>, and directed independent music videos and dance films. When shooting, my place is close to people: <strong>listening first, camera second</strong>. Dance and the long take taught me to film without interrupting what is happening.",
     "about.p3":"I like short credit lists and honest conversation, without judgment: you explain the project, I hand back <strong>a video that works — and that feels like you</strong>.",
-    "about.sig":"— Uriel Penna",
+    "about.sig":"▸ Uriel Penna",
     "contact.h2":"Got a project <em>on the table?</em>",
     "contact.p":"Tell me what you need edited, animated or filmed. I answer on WhatsApp — no forms, no middlemen.",
     "contact.cta":"Message on WhatsApp",
@@ -1049,7 +1050,7 @@ const I18N = {
     "hero.title":"Tu público compra <br class='hero-break-mobile'>de quien confía<br class='hero-break-desktop'><em>Yo edito esa sensación.</em>",
     "hero.sub":"Edición y motion design para canales, marcas y artistas. De mi mesa de montaje salieron videos con <strong>más de un millón de vistas</strong>, trabajos para <strong>Bradesco Seguros</strong>, <strong>Santander</strong>, <strong>Multishow</strong>, <strong>GNT</strong>, <strong>Globosat</strong> y <strong>TIM</strong>, y videoclips para varios grandes artistas, como <strong>Luã Yvys</strong> - hijo de Elba Ramalho.",
     "hero.cta":"Escribir por WhatsApp","hero.cta2":"Ver trabajos","hero.scroll":"Desliza","ig.m":"reel en Instagram","reel.k":"Showreel","reel.t":"Varios trabajos, un solo corte.","reel.c":"Música: “Rollin at 5”, Kevin MacLeod (incompetech.com), licenciada bajo <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>. Fragmento editado para el reel.",
-    "stats.k":"Prueba, no promesas","stats.h":"El canal en el que trabajé pasó de ~120 mil a <em>1 millón</em> de suscriptores. Yo estaba en la mesa de edición.","stats.b1":"views en el video más<br>visto que edité","stats.b1s":"Número público en YouTube.","stats.b2":"views en los cinco videos más<br>vistos de mi época","stats.b2s":"Sumados, en Ecommerce na Prática, en 2018.","stats.b3n":"desde 2011","stats.b3":"Editando para canales, TV,<br>marcas y videoclips.",
+    "stats.k":"Prueba, no promesas","stats.h":"El canal en el que trabajé pasó de ~120 mil a <em>1 millón</em> de suscriptores. Yo estaba en la mesa de edición.","stats.b1":"views en el video más<br>visto que edité","stats.b1s":"Número público en YouTube.","stats.b2":"views en los cinco videos más<br>vistos de mi época","stats.b2s":"Sumados, en Ecommerce na Prática, en 2018.","stats.b3n":"<span class=\"sm\">desde</span> 2011","stats.b3":"Editando para canales, TV,<br>marcas y videoclips.",
     "s1.desc":"Captación y edición para el mayor canal de ecommerce de Brasil, hoy con <strong>2,2 millones de suscriptores</strong>. Los videos más vistos que edité superan <strong>1,2 millones de vistas</strong> cada uno (total de cada video).",
     "views":"vistas en YouTube","views.t":"total del video, no solo de mi período",
     "s2.desc":"Vinhetas y animaciones para marcas e instituciones: tres piezas para <strong>Bradesco Seguros</strong>, apertura para <strong>FGV EMAp</strong> y campaña para <strong>Colégio Batista</strong>.",
@@ -1064,7 +1065,7 @@ const I18N = {
     "about.p1":"Vivo en Paraty, entre la mata y el mar, y trabajo con clientes de todo Brasil y del exterior. Vengo del circo y de las artes escénicas: ahí aprendí ritmo, tiempo y presencia — la materia prima de cada corte. Hasta hoy es así que <strong>pierdo la noción del tiempo</strong>: enseñando, tocando música, bailando. El mismo estado que busco en cada montaje.",
     "about.p2":"En los últimos años edité para <strong>Ecommerce na Prática</strong>, animé vinhetas para <strong>Bradesco Seguros</strong> y <strong>FGV EMAp</strong>, y dirigí videoclips y films de danza autorais. En la captación, mi lugar es cerca de las personas: <strong>escucha primero, cámara después</strong>. La danza y el plano-secuencia me enseñaron a filmar sin interrumpir lo que está pasando.",
     "about.p3":"Me gustan las fichas técnicas cortas y la conversación verdadera, sin juicio: tú explicas el proyecto, yo devuelvo <strong>un video que funciona — y que se parece a ti</strong>",
-    "about.sig":"— Uriel Penna",
+    "about.sig":"▸ Uriel Penna",
     "contact.h2":"¿Tienes un proyecto <em>en la mesa?</em>",
     "contact.p":"Cuéntame qué necesitas editar, animar o filmar. Respondo por WhatsApp, sin formularios ni intermediarios.",
     "contact.cta":"Escribir por WhatsApp",
@@ -1072,6 +1073,17 @@ const I18N = {
     "footer.1":"© 2026 Uriel Penna — Paraty, Brasil","footer.2":"Hecho a mano, frame a frame."
   }
 };
+function fitClientsLabel(){
+  var t=document.querySelector('.clients .label'),s=document.querySelector('.clients .sub');
+  if(!t||!s)return;
+  var cs=getComputedStyle(s),c=document.createElement('canvas').getContext('2d');
+  c.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+  var sw=c.measureText(s.textContent).width;
+  var ct=getComputedStyle(t),fs=parseFloat(ct.fontSize);
+  c.font=ct.fontWeight+' '+fs+'px '+ct.fontFamily;
+  var tw=c.measureText(t.textContent).width;
+  if(tw>0)t.style.fontSize=(fs*sw/tw).toFixed(2)+'px';
+}
 function setLang(l){
   const dict = I18N[l] || I18N.pt;
   document.documentElement.lang = l === 'pt' ? 'pt-BR' : l;
@@ -1083,6 +1095,7 @@ function setLang(l){
     const k = el.getAttribute('data-i18n-html');
     if (dict[k] !== undefined) el.innerHTML = dict[k];
   });
+  fitClientsLabel();
   (function(){var p=document.getElementById('aboutPhoto');if(p)p.alt=({pt:'Retrato de Uriel Penna sorrindo, com cachos e bigode, de óculos escuros, com o mar ao fundo',en:'Portrait of Uriel Penna smiling, curly hair and moustache, wearing sunglasses, with the sea behind',es:'Retrato de Uriel Penna sonriendo, con rizos y bigote, con gafas de sol, con el mar de fondo'})[l]||p.alt})();
   document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false'));
   try { localStorage.setItem('up-lang', l); } catch(e) {}
@@ -1092,6 +1105,8 @@ document.querySelectorAll('.langs button').forEach(b => b.addEventListener('clic
 let saved = 'pt';
 try { saved = localStorage.getItem('up-lang') || 'pt'; } catch(e) {}
 setLang(saved);
+document.fonts.ready.then(fitClientsLabel);
+addEventListener('resize', fitClientsLabel);
 
 // viewfinder HUD decoration on every video frame
 document.querySelectorAll('.frame').forEach(f => {
