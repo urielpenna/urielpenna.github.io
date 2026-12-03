@@ -648,8 +648,8 @@ go();full()});</script>
 <style id="soc-gap-css">@media(max-width:720px){.contact .sign{margin-bottom:1.2rem}.soc{margin-top:.15rem}}</style>
 <style id="btn-shine-css">
 .btn:not(.ghost){position:relative;overflow:hidden}
-.btn:not(.ghost)::after{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;background:linear-gradient(100deg,transparent,rgba(255,240,230,.45),transparent);transform:translateX(-160%) skewX(-18deg);animation:btn-shine 3.4s cubic-bezier(.5,0,.2,1) infinite;pointer-events:none}
-@keyframes btn-shine{0%{transform:translateX(-160%) skewX(-18deg)}55%,100%{transform:translateX(330%) skewX(-18deg)}}
+.btn:not(.ghost):not(.no-shine)::after{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;background:linear-gradient(100deg,transparent,rgba(255,240,230,.45),transparent);transform:translateX(-160%) skewX(-18deg);animation:btn-shine 6s cubic-bezier(.5,0,.2,1) infinite;pointer-events:none}
+@keyframes btn-shine{0%{transform:translateX(-160%) skewX(-18deg)}31%,100%{transform:translateX(330%) skewX(-18deg)}}
 @media(prefers-reduced-motion:reduce){.btn:not(.ghost)::after{animation:none;display:none}}
 </style>
 <script id="about-reveal-js">document.addEventListener('DOMContentLoaded',function(){
@@ -708,7 +708,7 @@ addEventListener('resize',upd,{passive:true});addEventListener('load',upd);upd()
       <h1 data-i18n-html="hero.title">Seu público compra <br class="hero-break-mobile">de quem ele confia<br class="hero-break-desktop"><em>E eu edito essa sensação.</em></h1>
       <p data-i18n-html="hero.sub">Edição e motion design para canais, marcas e artistas. Da minha mesa de montagem saíram vídeos com <strong>mais de um milhão de views</strong>, trabalhos para <strong>Bradesco Seguros</strong>, <strong>Santander</strong>, <strong>Multishow</strong>, <strong>GNT</strong>, <strong>Globosat</strong> e <strong>TIM</strong>, e videoclipes para diversos e grandes artistas, como o <strong>Luã Yvys</strong> <span class=tri>▸</span> filho de Elba Ramalho.</p>
       <div class="cta-row">
-        <a class="btn" data-wa="hero" href="https://wa.me/5511953124277" target="_blank" rel="noopener">
+        <a class="btn no-shine" data-wa="hero" href="https://wa.me/5511953124277" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.07.81.82-3-.2-.31a8.06 8.06 0 0 1-1.24-4.31c0-4.47 3.64-8.1 8.12-8.1a8.07 8.07 0 0 1 8.1 8.1c0 4.48-3.64 8.12-8.1 8.12zm4.45-6.07c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.53.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.36-1.68-.14-.24-.01-.37.11-.5.11-.11.24-.28.37-.42.12-.14.16-.24.24-.4.08-.16.04-.31-.02-.43-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.24-.86.84-.86 2.05 0 1.21.88 2.37 1 2.53.12.16 1.72 2.63 4.18 3.69.58.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28z"/></svg>
           <span data-i18n="hero.cta">Chamar no WhatsApp</span>
         </a>
