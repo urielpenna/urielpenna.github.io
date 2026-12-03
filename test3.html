@@ -2074,37 +2074,5 @@ how.style.transform=L>0?('translateY('+(-L).toFixed(1)+'px)'):'';
 how.style.setProperty('--skirt',(E>0&&sy<tp(cw))?E.toFixed(1)+'px':'0px')}
 addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',u);addEventListener('load',u);u()})()</script>
 <script id="hn-gate-js">(function(){var d=document.documentElement,t=false;function u(){t=false;var r=window.__gateRange||Math.max(1,innerHeight-82);d.classList.toggle('hn-vis',scrollY>r*0.55)}addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',u);addEventListener('load',u);u()})()</script>
-<style id="cwh-css">
-@media(max-width:720px){
-.curtain{position:sticky;top:0;z-index:6;filter:drop-shadow(0 6px 14px rgba(0,0,0,var(--cwh-sh,0)))}
-.hero{clip-path:inset(0 0 var(--cwh-clip,0px) 0);will-change:clip-path}
-.hero .hero-bg{opacity:calc(.36*(1 - var(--cwhp,0)*.9))}
-.hero .hero-name,.hero .kicker,.hero .wrap>p[data-i18n-html="hero.sub"],.hero .wrap>a.btn,.hero .scroll-cue{opacity:calc(max(0,1 - var(--cwhp,0)*2.2))}
-.hero h1{transform:translateY(calc(-1*var(--cwh-dy,0px))) scale(var(--cwh-k,1));transform-origin:center center;will-change:transform}
-}
-</style>
-<script id="cwh-js">(function(){
-var hero=document.querySelector('.hero'),cur=document.querySelector('.curtain'),hdr=document.querySelector('header'),h1=document.querySelector('.hero h1');
-if(!hero||!cur||!h1)return;
-var mm=matchMedia('(max-width:720px)'),rm=matchMedia('(prefers-reduced-motion: reduce)');
-var H=0,HB=64,stick=0,dy=0,t=false;
-function meas(){H=hero.offsetHeight;HB=hdr?hdr.offsetHeight:64;stick=cur.getBoundingClientRect().top+scrollY;var n=h1,o=0;while(n&&n!==hero){o+=n.offsetTop;n=n.offsetParent}dy=o+h1.offsetHeight/2-(HB+28);}
-function upd(){t=false;
- if(!mm.matches||rm.matches){hero.style.clipPath='';return;}
- var s=scrollY,range=Math.max(1,H-HB-56);
- var p=Math.min(1,Math.max(0,(s-stick)/range));
- hero.style.setProperty('--cwhp',p.toFixed(4));
- hero.style.setProperty('--cwh-clip',((H-HB-56)*p).toFixed(1)+'px');
- hero.style.setProperty('--cwh-dy',(dy*p).toFixed(1)+'px');
- hero.style.setProperty('--cwh-k',(1-.48*p).toFixed(4));
- cur.style.setProperty('--cwh-sh',(Math.max(0,p-.9)*2.8).toFixed(3));
-}
-meas();
-addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(upd)}},{passive:true});
-addEventListener('resize',function(){meas();upd()},{passive:true});
-addEventListener('load',function(){meas();upd()});
-document.documentElement.addEventListener('langchange',function(){meas();upd()});
-upd();
-})()</script>
 </body>
           </html>
