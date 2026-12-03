@@ -775,7 +775,7 @@ addEventListener('resize',upd,{passive:true});addEventListener('load',upd);upd()
         (function(){var l=document.getElementById('reelloop'),v=document.getElementById('reelv'),b=document.getElementById('reelplay');if(!l||!v)return;
         function go(){l.remove();if(b)b.remove();v.play();}
         l.addEventListener('click',go);if(b)b.addEventListener('click',go);
-        if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(l.isConnected){e[0].isIntersecting?l.play().catch(function(){}):l.pause();}},{threshold:0,rootMargin:'64px 0px'}).observe(l);}})();
+        if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(l.isConnected){e[0].isIntersecting?l.play().catch(function(){}):l.pause();}},{threshold:0,rootMargin:'20px 0px'}).observe(l);}})();
         </script>
         <figcaption><span class="m" data-i18n-html="reel.c">Música: “Rollin at 5”, Kevin MacLeod (incompetech.com), licenciada sob <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Trecho editado para o reel.</span></figcaption>
       </figure>
@@ -1974,8 +1974,9 @@ html.v3 .clients .sub{width:calc(100% + .9rem);margin-inline:-.45rem;font-size:1
       allowed=new Set(arr.slice(0,MAX).map(function(x){return x.v;}));
       vs.forEach(function(v){if(allowed.has(v)){if(v.paused){var p=origPlay(v);if(p&&p.catch)p.catch(function(){});}}else if(!v.paused)v.pause();});
     }
-    var vio=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target);});apply();},{threshold:0,rootMargin:'64px 0px 64px 0px'});
-    vs.forEach(function(v){vio.observe(v);});var _t=0;    }addEventListener('scroll',function(){clearTimeout(_t);_t=setTimeout(apply,120);},{passive:true});
+    var vio=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target);});apply();},{threshold:0,rootMargin:'20px 0px 20px 0px'});
+    vs.forEach(function(v){vio.observe(v);});
+    var _t=0;addEventListener('scroll',function(){clearTimeout(_t);_t=setTimeout(apply,120);},{passive:true});
     window.__v3vid=function(){return {total:vs.length,playing:vs.filter(function(v){return !v.paused}).length,visible:vis.size};};
   }
   /* orbita: pausa a animacao fora da tela */
