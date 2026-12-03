@@ -1683,7 +1683,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
     if(!sq)return;
     var r=sq.getBoundingClientRect(),vh=window.innerHeight;
     if(r.top>vh)return;
-    var LEAD=150,Y0=.5*vh+LEAD,tcs=sqSteps.map(function(st){var n=st.querySelector('b.n'),p=st.querySelector('p');return st.offsetTop+(n.offsetTop+p.offsetTop+p.offsetHeight)/2}),len;
+    var LEAD=0,Y0=.5*vh+LEAD,tcs=sqSteps.map(function(st){var n=st.querySelector('b.n'),p=st.querySelector('p');return st.offsetTop+(n.offsetTop+p.offsetTop+p.offsetHeight)/2}),len;
     if(sq._vert){
       var d=0;for(var k=0;k<tcs.length;k++)d+=tcs[k]-sqOff[k];d/=tcs.length;
       len=Math.min(sq._dim,Math.max(0,Y0-d-r.top));
