@@ -1498,7 +1498,7 @@ document.querySelectorAll('.frame[data-yt], .frame[data-vimeo]').forEach(f => {
   if(!rows.length)return;
   var lines=rows.map(function(r,i){
     var dup=r.querySelector('.dup');
-    return {el:r,unit:dup?dup.offsetLeft:(r.scrollWidth/2),dir:i?1:-1,x:i?-260:0,bs:i?0.5:0.78};
+    return {el:r,unit:dup?dup.offsetLeft:(r.scrollWidth/2),dir:i?1:-1,x:i?-260:0,bs:i?0.5:0.85};
   });
   var visible=false,boost=0,dirSign=1,lastY=window.scrollY;
   if(window.IntersectionObserver)new IntersectionObserver(function(es){visible=es[0].isIntersecting;},{rootMargin:'200px'}).observe(document.querySelector('.client-rows'));
