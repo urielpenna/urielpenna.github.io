@@ -549,6 +549,7 @@ figcaption .m{font-size:.94rem}
 /* fonte pequena do inicio: bold 700 + leve glow (aprovado) */
 .gate-tag,.hero .hero-name{font-weight:700;text-shadow:0 0 10px rgba(232,190,140,.11),0 0 2px rgba(232,190,140,.15)}
 </style>
+<style id="how-pad">@media(max-width:900px){section.how{padding-top:max(56px,calc(50svh - 122px))}}</style>
 <style id="rotword">
 .gate-tag{--fs:2.45rem;--lw:519px;font-size:var(--fs)!important;letter-spacing:.12em!important;left:calc(50% - .1175 * var(--lw) - .6975 * var(--fs))!important;transform:none!important;display:inline-flex;align-items:center;gap:.35em}
 @media(max-width:720px){.gate-tag{--fs:1.12rem;--lw:311.4px;letter-spacing:.06em!important}}
@@ -1694,12 +1695,12 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
     sq._vert=vert;sq._dim=vert?sq.offsetHeight:sq.offsetWidth;sq._k=(sq._dim>0&&sqOff.length)?Math.min(1,sqOff[sqOff.length-1]/(0.92*sq._dim)):1;
   }
   function tcFmt(v){v=Math.floor(v);var m=Math.floor(v/1800),s2=Math.floor(v/30)%60,f=v%30,p=function(x){return (x<10?'0':'')+x};return p(m)+':'+p(s2)+':'+p(f)}
-  function tcGo(st,on){var n=st.querySelector('b.n');if(!n)return;var T=(+n.getAttribute('data-t')||0)/1000*30,goal=on?T:0;if(n._g===goal)return;n._g=goal;var from=n._v||0,t0=performance.now(),D=T?Math.max(300,Math.abs(goal-from)/T*1300):300;if(n._r)cancelAnimationFrame(n._r);(function f(now){var k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);n._v=from+(goal-from)*e;n.textContent=tcFmt(k>=1?goal:n._v);if(k<1)n._r=requestAnimationFrame(f)})(t0)}
+  function tcGo(st,on){var n=st.querySelector('b.n');if(!n)return;var T=(+n.getAttribute('data-t')||0)/1000*30,goal=on?T:0;if(n._g===goal)return;n._g=goal;var from=n._v||0,t0=performance.now(),D=Math.max(250,Math.abs(goal-from)/45*1000);if(n._r)cancelAnimationFrame(n._r);(function f(now){var k=Math.min(1,(now-t0)/D),e=k;n._v=from+(goal-from)*e;n.textContent=tcFmt(k>=1?goal:n._v);if(k<1)n._r=requestAnimationFrame(f)})(t0)}
   function updateSq(){
     if(!sq)return;
     var r=sq.getBoundingClientRect(),vh=window.innerHeight;
     if(r.top>vh)return;
-    var LEAD=0,Y0=.5*vh+LEAD,tcs=sqSteps.map(function(st){var n=st.querySelector('b.n'),p=st.querySelector('p');return st.offsetTop+(n.offsetTop+p.offsetTop+p.offsetHeight)/2}),head;
+    var LEAD=20,Y0=.5*vh+LEAD,tcs=sqSteps.map(function(st){var n=st.querySelector('b.n'),p=st.querySelector('p');return st.offsetTop+(n.offsetTop+p.offsetTop+p.offsetHeight)/2}),head;
     if(sq._vert){
       var d=0;for(var k=0;k<tcs.length;k++)d+=tcs[k]-sqOff[k];d/=tcs.length;
       head=Y0-d-r.top;
