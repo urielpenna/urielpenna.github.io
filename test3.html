@@ -1892,6 +1892,7 @@ html.v3.hdr-off .menu-btn,html.v3.hdr-off .langs{pointer-events:none;visibility:
 @media(min-width:721px){html.v3 .nav-links{opacity:var(--rv)!important;filter:blur(calc((1 - var(--rv,0)) * 6px))}html.v3.hdr-off .nav-links{pointer-events:none;visibility:hidden}}
 html.v3 header::before{opacity:var(--rb,0);will-change:opacity;background:rgba(11,9,9,calc(.2 + .8 * var(--rf,0)));-webkit-backdrop-filter:blur(calc((1 - var(--rf,0)) * 22px));backdrop-filter:blur(calc((1 - var(--rf,0)) * 22px))}
 @media(max-width:720px){html.v3 .menu-btn{position:relative;left:-24px}html.v3 header::before{height:78px}}
+html.v3 header::before,html.v3 header.gating::before{border-bottom-color:color-mix(in srgb,var(--line) calc(var(--rf,0) * 100%),transparent)}
 html.v3.noblur header::before{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0B0909}
 html.v3.noblur .menu-btn,html.v3.noblur .langs,html.v3.noblur .nav-links{filter:none}
 </style>
@@ -1919,7 +1920,7 @@ if(vids.length){
   vids.forEach(function(v){v.removeAttribute('autoplay');var o=HTMLMediaElement.prototype.play;v.__o=o;v.play=function(){return on.has(v)&&!red?o.call(v):Promise.resolve()}});
   function tick(){
     var hidden=!gate||gate.style.visibility==='hidden'||document.hidden;var g=gate?gate.getBoundingClientRect():null;
-    var rl=gate&&gate.querySelector('.loop-rail'),hh=document.querySelector('.hero'),cov=false;if(rl&&hh){var rr=rl.getBoundingClientRect();cov=hh.getBoundingClientRect().top<=rr.top}gate&&gate.classList.toggle('railcov',cov);var vOK=!hidden&&!cov&&g&&g.bottom>0&&g.top<innerHeight;var W=innerWidth;
+    var rl=gate&&gate.querySelector('.loop-rail'),hh=document.querySelector('.hero'),cov=false;if(rl&&hh){var rr=rl.getBoundingClientRect();cov=hh.getBoundingClientRect().top<=rr.top-80}gate&&gate.classList.toggle('railcov',cov);var vOK=!hidden&&!cov&&g&&g.bottom>0&&g.top<innerHeight;var W=innerWidth;
     vids.forEach(function(v){
       var r=v.getBoundingClientRect(),inX=r.right>-M&&r.left<W+M,near=r.right>-NEAR&&r.left<W+NEAR;
       if(vOK&&near&&v.preload==='none'&&!v.__ld){v.__ld=1;v.preload='auto';v.load()}
