@@ -1899,7 +1899,7 @@ html.lite .grain,html.lite .vig,html.lite #burn,html.lite .burn{display:none!imp
 @keyframes v3feather{0%,100%{scale:.90;filter:drop-shadow(0 0 10px rgba(217,167,81,.10))}50%{scale:1.04;filter:drop-shadow(0 0 20px rgba(217,167,81,.9))}}
 /* 1. overflow-x: o anel da orbita gira e seus caixas rotacionados vazam a largura da viewport (o Chrome Android amplia o layout) */
 html.v3 #servicos{overflow-x:clip}
-@media(max-width:720px){html.v3 #servicos{min-height:100svh;display:flex;flex-direction:column;justify-content:center}}
+@media(max-width:720px){html.v3 #servicos{min-height:calc(100svh + 40px);display:flex;flex-direction:column;justify-content:center;padding-bottom:calc(clamp(3.5rem,8vw,6rem) + 60px + 40px)}}
 @media(max-width:720px){#showreel .reel-head{gap:.5rem 0}#showreel .reel-head .sec-num{padding-bottom:0}}
 html.v3 .wa-float.v3-early{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px)}
 /* entrada com animacao garantida (a transicao de classe as vezes era pulada no scroll e o botao "entrava seco") */
