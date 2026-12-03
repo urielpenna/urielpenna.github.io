@@ -633,11 +633,14 @@ var sq=document.querySelector('.sq');
 var done=false,vis=false;
 var upd=function(){av.classList.toggle('glow',done&&vis)};
 /* botao aparece no MEIO do ultimo segmento da barra; glow so quando a barra conclui */
-var prog=function(){var t=av.getBoundingClientRect().top,vh2=window.innerHeight;
- done=t<=vh2*0.5+20;
- av.classList.toggle('on',t<=vh2*0.5+100);
+var prog=function(){if(!sq)return;
+ var vert=window.innerWidth<=900;
+ var off=vert?(last.offsetTop-7):(last.offsetLeft+5),dim=vert?sq.offsetHeight:sq.offsetWidth;
+ var mid=dim>0?((off/dim)+1)/2:1;
+ var p=parseFloat(sq.style.getPropertyValue('--sqp'))||0;
+ done=p>=0.999;
+ av.classList.toggle('on',p>=mid);
  upd()};
-addEventListener('scroll',prog,{passive:true});
 if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(en){vis=en.isIntersecting;upd()})},{threshold:.15}).observe(av);
 if(sq)new MutationObserver(prog).observe(sq,{attributes:true,attributeFilter:['style']});
 prog()});</script>
