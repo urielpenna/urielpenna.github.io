@@ -338,6 +338,8 @@ section.work.sp-b60{padding-bottom:calc(3rem + 60px)}
 .faq{padding:clamp(3.5rem,8vw,6rem) 0}
 .faq .wrap{max-width:950px;margin-inline:auto}
 .faq details{border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-top:.9rem;box-shadow:0 0 12px 1px rgba(232,120,60,0),0 0 30px 4px rgba(142,36,52,0);transition:border-color .45s ease,box-shadow .65s ease}
+/* o reveal (.reveal.in, especificidade maior) zerava a transicao da borda/glow: redeclarar junto */
+.faq details.reveal.in{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),border-color .45s ease,box-shadow .65s ease}
 .faq details:hover{border-color:rgba(232,120,60,.42);box-shadow:0 0 12px 1px rgba(232,120,60,.13),0 0 30px 4px rgba(142,36,52,.11)}
 .faq summary{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;padding:.84rem 1.3rem;font-family:"Fraunces",Georgia,serif;font-weight:300;font-size:1.616rem;text-wrap:balance;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .faq summary::-webkit-details-marker{display:none}
