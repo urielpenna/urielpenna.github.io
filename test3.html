@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>document.documentElement.classList.add("v3");</script>
+<script id="v3tiles">if(/[?&]tiles=10/.test(location.search)){document.documentElement.classList.add("tiles10");var _n=0;new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(el){if(el.nodeType===1&&el.classList&&el.classList.contains("tile")){var k=_n++%12;if([0,1,4,6,10].indexOf(k)<0)el.remove();}});});}).observe(document,{childList:true,subtree:true});}</script>
+<script>document.documentElement.classList.add("v3");if(/[?&]lite=1/.test(location.search))document.documentElement.classList.add("lite");</script>
 <title>Uriel Penna ▸ Editor de Vídeo & Motion Designer</title>
 <meta name="description" content="Edição e motion design para canais, marcas e artistas. Da mesa de montagem do Uriel Penna saíram vídeos com milhões de views, vinhetas para Bradesco Seguros e videoclipes autorais.">
 <meta property="og:title" content="Uriel Penna ▸ Editor de Vídeo & Motion Designer">
@@ -1053,7 +1054,7 @@ section.contact{background:var(--bg)}
 <footer>
   <div class="wrap">
     <img src="mark-white.png" alt="" aria-hidden="true">
-    <span data-i18n-html="footer.1">© 2026 Uriel Penna <span class=tri>▸</span> Paraty, Brasil</span>
+    <span data-i18n-html="footer.1">© 2027 Uriel Penna <span class=tri>▸</span> Paraty, Brasil</span>
     <span data-i18n="footer.2">Feito à mão, frame a frame.</span>
   </div>
 </footer>
@@ -1163,7 +1164,7 @@ const I18N = {
     "contact.p":"Me conta o que você precisa editar, animar ou filmar. Respondo no WhatsApp, sem formulário e sem intermediário.",
     "contact.cta":"Chamar no WhatsApp",
     "contact.sign":"<b>Uriel Penna</b><span class=\"dot\"> · </span>editor & motion designer",
-    "footer.1":"© 2026 Uriel Penna <span class=tri>▸</span> Paraty, Brasil","footer.2":"Feito à mão, frame a frame."
+    "footer.1":"© 2027 Uriel Penna <span class=tri>▸</span> Paraty, Brasil","footer.2":"Feito à mão, frame a frame."
   },
   en: {
     "nav.yt":"VIDEOS FOR YOUTUBE","nav.work":"Work","nav.about":"About","nav.contact":"Contact",
@@ -1213,7 +1214,7 @@ const I18N = {
     "contact.p":"Tell me what you need edited, animated or filmed. I answer on WhatsApp <span class=tri>▸</span> no forms, no middlemen.",
     "contact.cta":"Message on WhatsApp",
     "contact.sign":"<b>Uriel Penna</b><span class=\"dot\"> · </span>video editor & motion designer",
-    "footer.1":"© 2026 Uriel Penna <span class=tri>▸</span> Paraty, Brazil","footer.2":"Handmade, frame by frame."
+    "footer.1":"© 2027 Uriel Penna <span class=tri>▸</span> Paraty, Brazil","footer.2":"Handmade, frame by frame."
   },
   es: {
     "nav.yt":"VÍDEOS PARA YOUTUBE","nav.work":"Trabajos","nav.about":"Sobre mí","nav.contact":"Contacto",
@@ -1263,7 +1264,7 @@ const I18N = {
     "contact.p":"Cuéntame qué necesitas editar, animar o filmar. Respondo por WhatsApp, sin formularios ni intermediarios.",
     "contact.cta":"Escribir por WhatsApp",
     "contact.sign":"<b>Uriel Penna</b><span class=\"dot\"> · </span>editor & motion designer",
-    "footer.1":"© 2026 Uriel Penna <span class=tri>▸</span> Paraty, Brasil","footer.2":"Hecho a mano, frame a frame."
+    "footer.1":"© 2027 Uriel Penna <span class=tri>▸</span> Paraty, Brasil","footer.2":"Hecho a mano, frame a frame."
   }
 };
 function centerClients(){
@@ -1779,6 +1780,8 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
 <style>@media(max-width:720px){#servicos.orbiting .svc-orbit{width:min(290px,82vw)}#servicos.orbiting .orb-ring{scale:1}#servicos.orbiting .orb-pill{scale:1;max-width:11em;font-size:.56rem}}</style>
 <script>(function(){var sec=document.getElementById("servicos");if(sec&&!matchMedia("(prefers-reduced-motion: reduce)").matches)sec.classList.add("orbiting");})();</script>
 <style id="v3css">
+@media(max-width:720px){html.tiles10 .loop-rail .track{animation-duration:20s}}
+html.lite .grain,html.lite .vig,html.lite #burn,html.lite .burn{display:none!important}
 @property --ot{syntax:'<angle>';inherits:true;initial-value:0deg}
 @keyframes v3ot{to{--ot:360deg}}
 @keyframes v3feather{0%,100%{translate:0 0;rotate:-3deg;scale:1}25%{translate:3px -7px;rotate:2deg;scale:1.03}50%{translate:0 -3px;rotate:4deg;scale:1.045}75%{translate:-3px 5px;rotate:-1deg;scale:1.015}}
@@ -1799,7 +1802,8 @@ html.v3 #servicos.orbiting .orb-pill::before{margin-right:.3rem}
 html.v3 #servicos.orbiting .orb-core img{height:68px;animation:v3feather 4.6s ease-in-out infinite;transform-origin:50% 70%}
 html.v3 .menu-btn{animation-name:hdrItem}
 html.v3 footer .wrap{font-size:.75rem;letter-spacing:.08em;gap:.7rem 1rem}
-html.v3 footer .wrap>span:last-child{flex-basis:100%}
+html.v3 footer .wrap>span:last-child{flex-basis:100%;text-align:left;margin:0;padding:0}
+@media(max-width:720px){html.v3 footer .wrap{justify-content:flex-start}html.v3 footer .wrap>span:first-of-type{flex-basis:100%;text-align:left;margin:0;padding:0}}
 html.v3 .clients .label{font-size:clamp(1.6rem,8.6vw,2.1rem)!important;line-height:1.18}
 html.v3 .clients>.wrap{width:calc(100% - 2.5rem);margin-inline:auto}
 html.v3 .clients .sub{width:calc(100% + .9rem);margin-inline:-.45rem;font-size:1.03rem;line-height:1.5}
