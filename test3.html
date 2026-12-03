@@ -549,6 +549,13 @@ figcaption .m{font-size:.94rem}
 /* fonte pequena do inicio: bold 700 + leve glow (aprovado) */
 .gate-tag,.hero .hero-name{font-weight:700;text-shadow:0 0 10px rgba(232,190,140,.11),0 0 2px rgba(232,190,140,.15)}
 </style>
+<style id="rotword">
+.gate-tag{display:inline-flex;align-items:center;gap:.5em}
+.gate-tag .rw-box{position:relative;display:inline-block;height:1.5em;overflow:hidden;transition:width .55s cubic-bezier(.6,0,.2,1);vertical-align:middle}
+.gate-tag .rw-w{position:absolute;left:0;top:0;line-height:1.5em;white-space:nowrap;opacity:0;transform:translateY(100%);filter:blur(5px);transition:transform .6s cubic-bezier(.6,0,.2,1),opacity .45s ease,filter .6s ease}
+.gate-tag .rw-w.is-on{opacity:1;transform:none;filter:none}
+.gate-tag .rw-w.is-out{opacity:0;transform:translateY(-100%);filter:blur(5px)}
+</style>
 <style id="round3b">
 .gate-tag::after{content:""!important}
 .gate-tag .tri{font-size:1.55em;vertical-align:-0.06em}
@@ -1614,8 +1621,15 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
 (function(){
   var gate=document.querySelector('.gate'),spot=document.querySelector('.brand img'),gl=document.querySelector('.gate-logo');
   var tag0=document.querySelector('.gate-tag');
-  var tagTexts={pt:'EDITOR DE VÍDEO ▸ MOTION DESIGNER ▸ FILMMAKER',en:'VIDEO EDITOR ▸ MOTION DESIGNER ▸ FILMMAKER',es:'EDITOR DE VIDEO ▸ MOTION DESIGNER ▸ FILMMAKER'};
-  function paintTag(){if(!tag0)return;var lang=(document.documentElement.lang||'pt').slice(0,2);var t=tagTexts[lang]||tagTexts.pt;tag0.innerHTML=t.split('▸').join('<span class="tri">▸</span>');}
+  var tagTexts={pt:'EDITOR DE VÍDEO ▸ MOTION DESIGNER ▸ FILMMAKER',en:'VIDEO EDITOR ▸ MOTION DESIGNER ▸ FILMMAKER',es:'EDITOR DE VIDEO ▸ MOTION DESIGNER ▸ FILMMAKER'},rwT=null,rwReduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function paintTag(){if(!tag0)return;var lang=(document.documentElement.lang||'pt').slice(0,2);var t=tagTexts[lang]||tagTexts.pt;if(rwT){clearInterval(rwT);rwT=null}
+    if(rwReduce){tag0.innerHTML=t.split('▸').join('<span class="tri">▸</span>');return}
+    var ws=t.split('▸').map(function(x){return x.trim()});
+    tag0.innerHTML='<span class="tri">▸</span><span class="rw-box">'+ws.map(function(w,k){return '<span class="rw-w'+(k?'':' is-on')+'">'+w+'</span>'}).join('')+'</span>';
+    var box=tag0.querySelector('.rw-box'),els=[].slice.call(box.querySelectorAll('.rw-w')),i=0;
+    function fit(){box.style.width=els[i].offsetWidth+'px'}
+    fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+    rwT=setInterval(function(){if(document.hidden)return;var cur=els[i];cur.classList.remove('is-on');cur.classList.add('is-out');i=(i+1)%els.length;var nx=els[i];nx.classList.remove('is-out');nx.style.transition='none';nx.style.transform='translateY(100%)';void nx.offsetWidth;nx.style.transition='';nx.style.transform='';nx.classList.add('is-on');fit();setTimeout(function(){cur.classList.remove('is-out')},700)},2600)}
   paintTag();document.documentElement.addEventListener('langchange',paintTag);
   if(!gate||!spot||!gl)return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
