@@ -1648,7 +1648,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
     if(!sq)return;
     var r=sq.getBoundingClientRect(),vh=window.innerHeight;
     if(r.top>vh||r.bottom<0)return;
-    var prog=(vh-r.top)/(vh+r.height);
+    var prog=(vh-r.top)/(vh*0.6+r.height);
     prog=Math.min(1,Math.max(0,prog));
     var sqk=prog*(sq._k||1);
     sq.style.setProperty('--sqp',sqk.toFixed(4));
@@ -1727,8 +1727,8 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
   function fmt(it,v){var s=v.toFixed(it.dec);if(it.sep)s=s.replace('.',it.sep);return it.pre+s+it.post;}
   function upd(){
     var r=sec.getBoundingClientRect(),vh=window.innerHeight;
-    var p=(vh-r.top)/(vh*0.55);p=Math.min(1,Math.max(0,p));
-    var e=1-Math.pow(1-p,3);
+    var p=(vh-r.top)/(vh*0.5);p=Math.min(1,Math.max(0,p));
+    var e=p;
     items.forEach(function(it){
       var start=it.isYear?it.fin-40:0;
       it.node.data=fmt(it,p>=1?it.fin:start+(it.fin-start)*e);
@@ -1741,6 +1741,6 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
   document.documentElement.addEventListener('langchange',function(){init();upd();});
 })();
 </script>
-<script>(function(){if(new URLSearchParams(location.search).get("orbit")==="1"){var sec=document.getElementById("servicos");if(sec)sec.classList.add("orbiting");}})();</script>
+<script>(function(){var sec=document.getElementById("servicos");if(sec&&!matchMedia("(prefers-reduced-motion: reduce)").matches)sec.classList.add("orbiting");})();</script>
 </body>
           </html>
