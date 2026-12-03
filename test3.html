@@ -182,10 +182,10 @@ section.about{padding:7rem 0}
 .contact{padding:8rem 0;text-align:left}
 .contact h2{font-family:var(--sans);font-weight:600;font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.08;letter-spacing:-.025em;max-width:16ch;text-wrap:balance}
 .contact h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--accent-hi);display:inline-block;position:relative;z-index:2;will-change:transform}
-.contact .sign{margin-top:2.8rem;font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.55rem;color:var(--text);letter-spacing:-.01em}
+.contact .sign{margin-top:6.5rem;font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.55rem;color:var(--text);letter-spacing:-.01em}
 .contact .sign b{font-weight:400;color:var(--accent-hi)}
 .contact p{color:var(--muted);margin:1.6rem 0 2.4rem;max-width:48ch;font-size:1.13rem;text-wrap:pretty}
-.soc{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:1.15rem;align-items:center}
+.soc{margin-top:.8rem;display:flex;flex-wrap:wrap;gap:1.15rem;align-items:center}
 .soc a{color:var(--muted);display:inline-flex;padding:.3rem;transition:color .25s ease,transform .25s ease}
 .soc a:hover{color:var(--accent-hi);transform:translateY(-2px)}
 .soc svg{width:19px;height:19px;display:block;fill:currentColor}
@@ -551,7 +551,7 @@ figcaption .m{font-size:.94rem}
 /* fonte pequena do inicio: bold 700 + leve glow (aprovado) */
 .gate-tag,.hero .hero-name{font-weight:700;text-shadow:0 0 10px rgba(232,190,140,.11),0 0 2px rgba(232,190,140,.15)}
 </style>
-<style id="how-pad">@media(max-width:900px){section.how{padding-top:max(56px,calc(50svh - 122px));padding-bottom:max(10rem,46svh)}.avail{margin-top:calc(2.2rem + 50px)}section.how::after{content:"";position:absolute;top:100%;left:0;right:0;height:var(--skirt,0px);background:var(--bg);pointer-events:none}}</style>
+<style id="how-pad">@media(max-width:900px){section.how{padding-top:max(48px,calc(50svh - 244px));padding-bottom:max(10rem,46svh)}.avail{margin-top:calc(2.2rem + 50px)}section.how::after{content:"";position:absolute;top:100%;left:0;right:0;height:var(--skirt,0px);background:var(--bg);pointer-events:none}}</style>
 <style id="about-curtain">.curtain-about>section.about{background:var(--bg)}@media(max-width:900px) and (prefers-reduced-motion:no-preference){.curtain-about{position:relative;z-index:4;margin-top:-104svh}.curtain-about>section.about{position:sticky;top:0;z-index:4;overflow:clip}}</style>
 <style id="hero-soft-top">section.hero{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 46px);mask-image:linear-gradient(to bottom,transparent 0,#000 46px)}</style>
 <style id="burn-div-css">.curtain{overflow-x:clip}.burn-div{position:absolute;left:50%;top:13px;width:124vw;max-width:none;transform:translateX(-50%);height:66px;object-fit:fill;z-index:6;pointer-events:none;mix-blend-mode:screen}</style>
@@ -621,6 +621,12 @@ section.contact{background:var(--bg)}
 }
 </style>
 <style id="orb-clicks">.orb-pos{pointer-events:none}.orb-pill{pointer-events:auto}</style>
+<style id="avail-gate">.avail{opacity:0;transform:translateY(12px)}.avail.on{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .9s ease;box-shadow:0 0 26px rgba(76,175,125,.25)}</style>
+<script>document.addEventListener('DOMContentLoaded',function(){var av=document.querySelector('.avail');var steps=document.querySelectorAll('.sq .step');var last=steps.length?steps[steps.length-1]:null;if(!av)return;
+if(!last||matchMedia('(prefers-reduced-motion: reduce)').matches){av.classList.add('on');return}
+var go=function(){if(last.classList.contains('lit'))av.classList.add('on')};
+new MutationObserver(go).observe(last,{attributes:true,attributeFilter:['class']});go()});</script>
+<style id="footer-static">footer{position:relative!important;left:auto;right:auto;bottom:auto;visibility:visible!important}main#top{margin-bottom:0!important}footer .wrap{transform:none!important;flex-direction:column;align-items:flex-start;gap:.7rem}</style>
 </head>
 <body>
   <div id="curtainBg" aria-hidden="true"></div>
@@ -1030,7 +1036,7 @@ section.contact{background:var(--bg)}
         <div class="step reveal"><b class="n" data-t="2000">00:00:00</b><h3 data-i18n="how.3t">Primeira versão</h3><p data-i18n="how.3d">Eu edito e entrego a primeira versão no prazo combinado.</p></div>
         <div class="step reveal"><b class="n" data-t="3000">00:00:00</b><h3 data-i18n="how.4t">Revisões até fechar</h3><p data-i18n="how.4d">Ajustamos juntos até o vídeo ficar como você imaginou. Ou melhor.</p></div>
       </div>
-      <p class="avail reveal"><i></i><span data-i18n="how.avail">Agenda aberta para novos projetos · resposta direta no WhatsApp</span></p>
+      <p class="avail"><i></i><span data-i18n="how.avail">Agenda aberta para novos projetos · resposta direta no WhatsApp</span></p>
     </div>
   </section></div>
   <div class="curtain-about"><section class="about" id="sobre">
@@ -1997,7 +2003,7 @@ new MutationObserver(go).observe(document.getElementById('servicos'),{attributes
 <script id="how-lift">(function(){var how=document.querySelector('section.how');if(!how)return;var cw=document.querySelector('.curtain-about');var mq=matchMedia('(max-width:900px)'),rm=matchMedia('(prefers-reduced-motion: reduce)'),t=false;
 function tp(el){var y=0,n=el;while(n){y+=n.offsetTop;n=n.offsetParent}return y}
 function u(){t=false;if(!mq.matches||rm.matches){how.style.transform='';how.style.setProperty('--skirt','0px');return}var vh=innerHeight,ht=tp(how),eh=ht+how.offsetHeight,sy=scrollY;
-var s2=ht-vh,E=sy>s2?Math.min(1.25*(sy-s2),0.55*vh):0;
+var s2=ht-vh,E=sy>s2?Math.min(1.55*(sy-s2),0.55*vh):0;
 var L=E;
 how.style.transform=L>0?('translateY('+(-L).toFixed(1)+'px)'):'';
 how.style.setProperty('--skirt',(E>0&&sy<tp(cw))?E.toFixed(1)+'px':'0px')}
