@@ -1778,13 +1778,13 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
       var tc=tcs[tcs.length-1],endTop=Y0-tc,pr=(vh-r.top)/Math.max(1,vh-endTop),lastOff=Math.max(1,sqOff[sqOff.length-1]);
       head=pr*lastOff-(sq._vert?0:0);
     }
-    var now=performance.now(),on0=(Y0-15-r.top)>=0;
-    if(on0){if(sq._t0==null)sq._t0=now}else sq._t0=null;
-    var gate=on0?Math.min(1,Math.max(0,(now-sq._t0-800)/250)):0;
-    if(on0&&gate<1&&!sq._raf){sq._raf=requestAnimationFrame(function(){sq._raf=0;updateSq()})}
-    var len=Math.min(sq._dim,Math.max(0,head))*gate;
+    var now=performance.now(),onTxt=(Y0+15-r.top)>=0,lit0=head>=sqOff[0]+40;
+    if(lit0){if(sq._t0==null)sq._t0=now}else sq._t0=null;
+    var gate=lit0?Math.min(1,Math.max(0,(now-sq._t0-150)/250)):0;
+    if(lit0&&gate<1&&!sq._raf){sq._raf=requestAnimationFrame(function(){sq._raf=0;updateSq()})}
+    var len=lit0?Math.min(sq._dim,Math.max(0,head-sqOff[0]-40))*gate:0;
     sq.style.setProperty('--sqp',(sq._dim?len/sq._dim:0).toFixed(4));
-    for(var i=0;i<sqSteps.length;i++){var shown=i===0?on0:head>=sqOff[i];sqSteps[i].classList.toggle('on',shown);sqSteps[i].classList.toggle('lit',head>=sqOff[i]+(i===0?40:0));tcGo(sqSteps[i],shown)}
+    for(var i=0;i<sqSteps.length;i++){var shown=i===0?onTxt:head>=sqOff[i];sqSteps[i].classList.toggle('on',shown);sqSteps[i].classList.toggle('lit',i===0?lit0:head>=sqOff[i]);tcGo(sqSteps[i],shown)}
   }
   function spotRect(){
     if(!b0)return{left:0,top:0,width:1,height:1};
