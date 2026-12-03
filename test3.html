@@ -333,8 +333,8 @@ section.work.sp-b60{padding-bottom:calc(3rem + 60px)}
 .step b.n{font-family:var(--mono);font-weight:500;color:var(--accent-hi);font-size:.78rem;letter-spacing:.2em;display:block;margin-bottom:.55rem}
 .step h3{font-family:var(--serif);font-weight:600;font-size:1.2rem;margin-bottom:.4rem}
 .step p{color:var(--muted);font-size:.93rem}
-.avail{display:inline-flex;align-items:center;gap:.6rem;margin-top:2.2rem;border:1px solid var(--line);border-radius:999px;padding:.6rem 1.2rem;font-family:var(--mono);font-size:.73rem;letter-spacing:.12em;text-transform:uppercase;color:var(--beige)}
-.avail i{width:8px;height:8px;border-radius:50%;background:#4CAF7D;display:inline-block;box-shadow:0 0 10px rgba(76,175,125,.8)}
+.avail{text-decoration:none;display:inline-flex;align-items:center;gap:.6rem;margin-top:2.2rem;border:1px solid var(--line);border-radius:999px;padding:.6rem 1.2rem;font-family:var(--mono);font-size:.73rem;letter-spacing:.12em;text-transform:uppercase;color:var(--beige)}
+.avail i{width:8px;height:8px;flex:none;border-radius:50%;background:#4CAF7D;display:inline-block;box-shadow:0 0 14px rgba(76,175,125,.95)}
 .faq{padding:clamp(3.5rem,8vw,6rem) 0}
 .faq .wrap{max-width:950px;margin-inline:auto}
 .faq details{border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-top:.9rem;box-shadow:0 0 12px 1px rgba(232,120,60,0),0 0 30px 4px rgba(142,36,52,0);transition:border-color .45s ease,box-shadow .65s ease}
@@ -621,7 +621,7 @@ section.contact{background:var(--bg)}
 }
 </style>
 <style id="orb-clicks">.orb-pos{pointer-events:none}.orb-pill{pointer-events:auto}</style>
-<style id="avail-gate">.avail{opacity:0;transform:translateY(12px)}.avail.on{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.avail.glow{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .9s ease;box-shadow:0 0 26px rgba(76,175,125,.25)}.avail.on i{animation:availPulse 1.6s ease-in-out infinite}@keyframes availPulse{0%,100%{opacity:1;box-shadow:0 0 10px rgba(76,175,125,.8)}50%{opacity:.45;box-shadow:0 0 3px rgba(76,175,125,.25)}}</style>
+<style id="avail-gate">.avail{opacity:0;transform:translateY(12px)}.avail.on{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.avail.glow{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .9s ease;box-shadow:0 0 26px rgba(76,175,125,.25)}.avail.on i{animation:availPulse 1.6s ease-in-out infinite}@keyframes availPulse{0%,100%{opacity:1;box-shadow:0 0 14px rgba(76,175,125,.95)}50%{opacity:.78;box-shadow:0 0 7px rgba(76,175,125,.55)}}</style>
 <script>document.addEventListener('DOMContentLoaded',function(){var av=document.querySelector('.avail');var steps=document.querySelectorAll('.sq .step');var last=steps.length?steps[steps.length-1]:null;if(!av)return;
 var turnOn=function(){av.classList.add('on');av.classList.add('glow')};
 if(!last||matchMedia('(prefers-reduced-motion: reduce)').matches){turnOn();return}
@@ -1069,7 +1069,7 @@ addEventListener('resize',upd,{passive:true});addEventListener('load',upd);upd()
         <div class="step reveal"><b class="n" data-t="2000">00:00:00</b><h3 data-i18n="how.3t">Primeira versão</h3><p data-i18n="how.3d">Eu edito e entrego a primeira versão no prazo combinado.</p></div>
         <div class="step reveal"><b class="n" data-t="3000">00:00:00</b><h3 data-i18n="how.4t">Revisões até fechar</h3><p data-i18n="how.4d">Ajustamos juntos até o vídeo ficar como você imaginou. Ou melhor.</p></div>
       </div>
-      <p class="avail"><i></i><span data-i18n="how.avail">Agenda aberta para novos projetos · resposta direta no WhatsApp</span></p>
+      <a class="avail" data-wa="gen" href="https://wa.me/5511953124277" target="_blank" rel="noopener"><i></i><span data-i18n="how.avail">Agenda aberta para novos projetos · resposta direta no WhatsApp</span></a>
     </div>
   </section></div>
   <div class="curtain-about"><section class="about" id="sobre">
