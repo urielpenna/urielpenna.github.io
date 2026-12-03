@@ -1652,6 +1652,15 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
   var mobile=matchMedia('(max-width:720px)');
   floating.classList.add('is-hidden');
   floating.setAttribute('aria-hidden','true');
+  /* entrada garantida: replay explicito da animacao toda vez que sai do estado escondido (a transicao de classe podia ser pulada no meio da rolagem e o botao "entrava seco") */
+  var wasH=true;
+  new MutationObserver(function(){
+    var hid=floating.classList.contains('is-hidden')||floating.classList.contains('v3-early');
+    if(!hid&&wasH){wasH=false;
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches)floating.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:300,easing:'cubic-bezier(.2,.7,.2,1)'});
+    }
+    if(hid)wasH=true;
+  }).observe(floating,{attributes:true,attributeFilter:['class']});
   var visible=new Map();
   function setHidden(h){floating.classList.toggle('is-hidden',h);floating.setAttribute('aria-hidden',h?'true':'false');}
   function desktopCheck(){
