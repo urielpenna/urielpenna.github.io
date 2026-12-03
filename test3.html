@@ -513,7 +513,7 @@ html[lang="es"] .gate-tag::after{content:"EDITOR DE VIDEO â–¸ MOTION DESIGNER â–
 .loop-rail .tile{width:170px;height:96px;flex:none;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#000}
 .loop-rail .tile video{width:100%;height:100%;object-fit:cover;display:block}
 @keyframes railx{to{transform:translateX(-50%)}}
-.gate.scrolled .loop-rail .track{animation-play-state:paused}
+.gate.railcov .loop-rail .track{animation-play-state:paused}
 @media(max-width:720px){.gate-logo{height:144px}.loop-rail .tile{width:120px;height:68px}.gate{padding-top:calc((100svh - 6.4rem - 68px)/2 - 72px)}.gate-tag{font-size:.55rem;letter-spacing:.1em;top:calc((100svh - 6.4rem - 68px)/2 + 72px + 1.4rem)}}
 </style>
 <style id="curtain-v2">
@@ -1917,7 +1917,7 @@ if(vids.length){
   vids.forEach(function(v){v.removeAttribute('autoplay');var o=HTMLMediaElement.prototype.play;v.__o=o;v.play=function(){return on.has(v)&&!red?o.call(v):Promise.resolve()}});
   function tick(){
     var hidden=!gate||gate.style.visibility==='hidden'||document.hidden;var g=gate?gate.getBoundingClientRect():null;
-    var vOK=!hidden&&g&&g.bottom>0&&g.top<innerHeight;var W=innerWidth;
+    var rl=gate&&gate.querySelector('.loop-rail'),hh=document.querySelector('.hero'),cov=false;if(rl&&hh){var rr=rl.getBoundingClientRect();cov=hh.getBoundingClientRect().top<=rr.top}gate&&gate.classList.toggle('railcov',cov);var vOK=!hidden&&!cov&&g&&g.bottom>0&&g.top<innerHeight;var W=innerWidth;
     vids.forEach(function(v){
       var r=v.getBoundingClientRect(),inX=r.right>-M&&r.left<W+M,near=r.right>-NEAR&&r.left<W+NEAR;
       if(vOK&&near&&v.preload==='none'&&!v.__ld){v.__ld=1;v.preload='auto';v.load()}
