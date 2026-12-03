@@ -482,7 +482,7 @@ body.lb-open{overflow:hidden}
 .sq{isolation:isolate}
 .sq .step>b.n,.sq .step>h3,.sq .step>p{transition:opacity .6s cubic-bezier(.22,.61,.21,1),transform .6s cubic-bezier(.22,.61,.21,1)}
 .sq .step>h3{transition-delay:.06s}.sq .step>p{transition-delay:.12s}
-.sq .step:not(.lit):not(:first-child)>b.n,.sq .step:not(.lit):not(:first-child)>h3,.sq .step:not(.lit):not(:first-child)>p{opacity:0;transform:translateY(14px);transition-delay:0s}
+.sq .step:not(.on)>b.n,.sq .step:not(.on)>h3,.sq .step:not(.on)>p{opacity:0;transform:translateY(14px);transition-delay:0s}
 .sq::after{z-index:0;box-shadow:0 0 4px .5px rgba(232,120,60,.35),0 0 9px 1.5px rgba(200,90,112,.19)}
 .sq .step::before{z-index:1}
 .sq .step b.n{font-variant-numeric:tabular-nums;font-size:.75rem;letter-spacing:.14em}
@@ -1075,10 +1075,10 @@ addEventListener('resize',upd,{passive:true});addEventListener('load',upd);upd()
         <h2 class="sec-title" data-i18n="how.t">Do briefing ao corte final, sem mistério.</h2>
       </div>
       <div class="sq">
-        <div class="step reveal"><b class="n" data-t="0">00:00:00</b><h3 data-i18n="how.1t">Você conta o projeto</h3><p data-i18n="how.1d">Uma mensagem no WhatsApp já basta: o que precisa, para onde vai e para quando.</p></div>
-        <div class="step reveal"><b class="n" data-t="1000">00:00:00</b><h3 data-i18n="how.2t">Proposta fechada</h3><p data-i18n="how.2d">Escopo, prazo e valor definidos antes de começar. Sem surpresa, sem compromisso.</p></div>
-        <div class="step reveal"><b class="n" data-t="2000">00:00:00</b><h3 data-i18n="how.3t">Primeira versão</h3><p data-i18n="how.3d">Eu edito e entrego a primeira versão no prazo combinado.</p></div>
-        <div class="step reveal"><b class="n" data-t="3000">00:00:00</b><h3 data-i18n="how.4t">Revisões até fechar</h3><p data-i18n="how.4d">Ajustamos juntos até o vídeo ficar como você imaginou. Ou melhor.</p></div>
+        <div class="step"><b class="n" data-t="0">00:00:00</b><h3 data-i18n="how.1t">Você conta o projeto</h3><p data-i18n="how.1d">Uma mensagem no WhatsApp já basta: o que precisa, para onde vai e para quando.</p></div>
+        <div class="step"><b class="n" data-t="1000">00:00:00</b><h3 data-i18n="how.2t">Proposta fechada</h3><p data-i18n="how.2d">Escopo, prazo e valor definidos antes de começar. Sem surpresa, sem compromisso.</p></div>
+        <div class="step"><b class="n" data-t="2000">00:00:00</b><h3 data-i18n="how.3t">Primeira versão</h3><p data-i18n="how.3d">Eu edito e entrego a primeira versão no prazo combinado.</p></div>
+        <div class="step"><b class="n" data-t="3000">00:00:00</b><h3 data-i18n="how.4t">Revisões até fechar</h3><p data-i18n="how.4d">Ajustamos juntos até o vídeo ficar como você imaginou. Ou melhor.</p></div>
       </div>
       <a class="avail" data-wa="gen" href="https://wa.me/5511953124277" target="_blank" rel="noopener"><i></i><span data-i18n="how.avail">Agenda aberta para novos projetos · resposta direta no WhatsApp</span></a>
     </div>
@@ -1498,7 +1498,7 @@ document.querySelectorAll('.frame[data-yt], .frame[data-vimeo]').forEach(f => {
   if(!rows.length)return;
   var lines=rows.map(function(r,i){
     var dup=r.querySelector('.dup');
-    return {el:r,unit:dup?dup.offsetLeft:(r.scrollWidth/2),dir:i?1:-1,x:i?-260:0,bs:i?0.5:0.62};
+    return {el:r,unit:dup?dup.offsetLeft:(r.scrollWidth/2),dir:i?1:-1,x:i?-260:0,bs:i?0.5:0.78};
   });
   var visible=false,boost=0,dirSign=1,lastY=window.scrollY;
   if(window.IntersectionObserver)new IntersectionObserver(function(es){visible=es[0].isIntersecting;},{rootMargin:'200px'}).observe(document.querySelector('.client-rows'));
@@ -1784,7 +1784,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
     if(on0&&gate<1&&!sq._raf){sq._raf=requestAnimationFrame(function(){sq._raf=0;updateSq()})}
     var len=Math.min(sq._dim,Math.max(0,head))*gate;
     sq.style.setProperty('--sqp',(sq._dim?len/sq._dim:0).toFixed(4));
-    for(var i=0;i<sqSteps.length;i++){var on=i===0?on0:head>=sqOff[i];sqSteps[i].classList.toggle('lit',on);tcGo(sqSteps[i],on)}
+    for(var i=0;i<sqSteps.length;i++){var shown=i===0?on0:head>=sqOff[i];sqSteps[i].classList.toggle('on',shown);sqSteps[i].classList.toggle('lit',head>=sqOff[i]+(i===0?40:0));tcGo(sqSteps[i],shown)}
   }
   function spotRect(){
     if(!b0)return{left:0,top:0,width:1,height:1};
