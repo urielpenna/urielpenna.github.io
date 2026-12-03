@@ -1639,7 +1639,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
 (function(){
   var floating=document.querySelector('.wa-float');
   var stats=document.querySelector('section.stats');
-  var targets=Array.prototype.slice.call(document.querySelectorAll('a[data-wa]')).filter(function(el){return el!==floating&&!floating.contains(el);});
+  var targets=Array.prototype.slice.call(document.querySelectorAll('a[data-wa]')).filter(function(el){return el!==floating&&!floating.contains(el)&&!el.closest('.hero');});
   if(!floating)return;
   var mobile=matchMedia('(max-width:720px)');
   floating.classList.add('is-hidden');
@@ -1879,6 +1879,8 @@ html.lite .grain,html.lite .vig,html.lite #burn,html.lite .burn{display:none!imp
 @keyframes v3feather{0%,100%{scale:.90;filter:drop-shadow(0 0 10px rgba(217,167,81,.10))}50%{scale:1.04;filter:drop-shadow(0 0 20px rgba(217,167,81,.9))}}
 /* 1. overflow-x: o anel da orbita gira e seus caixas rotacionados vazam a largura da viewport (o Chrome Android amplia o layout) */
 html.v3 #servicos{overflow-x:clip}
+@media(max-width:720px){html.v3 #servicos{min-height:100svh;display:flex;flex-direction:column;justify-content:center}}
+@media(max-width:720px){#showreel .reel-head{gap:.5rem 0}#showreel .reel-head .sec-num{padding-bottom:0}}
 html.v3 .wa-float.v3-early{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px)}
 @media(max-width:720px){
 html.v3 #servicos.orbiting .svc-orbit{width:min(280px,80vw);aspect-ratio:1;margin:1.6rem auto 0;--R:clamp(86px,25vw,100px);animation:v3ot 52s linear infinite}
