@@ -1876,7 +1876,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
 html.lite .grain,html.lite .vig,html.lite #burn,html.lite .burn{display:none!important}
 @property --ot{syntax:'<angle>';inherits:true;initial-value:0deg}
 @keyframes v3ot{to{--ot:360deg}}
-@keyframes v3feather{0%,100%{scale:.90;filter:drop-shadow(0 0 10px rgba(217,167,81,.10))}50%{scale:1.10;filter:drop-shadow(0 0 20px rgba(217,167,81,.9))}}
+@keyframes v3feather{0%,100%{scale:.90;filter:drop-shadow(0 0 10px rgba(217,167,81,.10))}50%{scale:1.04;filter:drop-shadow(0 0 20px rgba(217,167,81,.9))}}
 /* 1. overflow-x: o anel da orbita gira e seus caixas rotacionados vazam a largura da viewport (o Chrome Android amplia o layout) */
 html.v3 #servicos{overflow-x:clip}
 html.v3 .wa-float.v3-early{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px)}
@@ -1896,6 +1896,9 @@ html.v3 .stats .r strong,html.v3 .stats .r em,html.v3 .stats .r .sub{text-wrap:b
 html.v3 #servicos.orbiting .orb-pill::before{margin-right:.3rem}
 @media(max-width:380px){html.v3 #servicos.orbiting .svc-orbit{--R:84px}html.v3 #servicos.orbiting .orb-pill{font-size:.66rem;letter-spacing:.01em;padding-inline:.4rem}html.v3 #servicos.orbiting .orb-pill::before{margin-right:.2rem}}
 html.v3 #servicos.orbiting .orb-core img{height:68px;animation:v3feather 3.2s ease-in-out infinite;transform-origin:50% 50%;rotate:0deg;translate:none}
+/* pena atras das caixas: as caixas passam na frente dela */
+html.v3 #servicos.orbiting .orb-core{z-index:0}
+html.v3 #servicos.orbiting .orb-ring{z-index:1}
 html.v3 .menu-btn{animation-name:hdrItem}
 html.v3 footer .wrap{font-size:.75rem;letter-spacing:.08em;gap:.7rem 1rem}
 html.v3 footer .wrap>span:last-child{flex-basis:100%;text-align:left;margin:0;padding:0}
