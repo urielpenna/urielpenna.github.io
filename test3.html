@@ -1784,7 +1784,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
     if(lit0&&gate<1&&!sq._raf){sq._raf=requestAnimationFrame(function(){sq._raf=0;updateSq()})}
     var len=lit0?Math.min(sq._dim,Math.max(0,head-sqOff[0]))*gate:0;
     sq.style.setProperty('--sqp',(sq._dim?len/sq._dim:0).toFixed(4));
-    for(var i=0;i<sqSteps.length;i++){var shown=i===0?onTxt:head>=sqOff[i];sqSteps[i].classList.toggle('on',shown);sqSteps[i].classList.toggle('lit',i===0?lit0:head>=sqOff[i]);tcGo(sqSteps[i],shown)}
+    for(var i=0;i<sqSteps.length;i++){var on=i===0?lit0:(lit0&&len>=sqOff[i]-sqOff[0]);sqSteps[i].classList.toggle('on',on);sqSteps[i].classList.toggle('lit',on);tcGo(sqSteps[i],on)}
   }
   function spotRect(){
     if(!b0)return{left:0,top:0,width:1,height:1};
