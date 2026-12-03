@@ -284,10 +284,12 @@ html[lang="es"] footer .wrap::before{content:"▸ FIN DEL ROLLO   ▸   5219   �
 </style><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=EB+Garamond:ital,wght@1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>:root{--serif:"DM Serif Display",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif}
 .hero h1,.sec-title,.about h2,.contact h2{font-family:"DM Serif Display",serif!important;font-weight:400!important;letter-spacing:-.01em!important}
-.hero h1 em,.contact h2 em{font-family:"EB Garamond",Georgia,serif!important;font-style:italic;font-weight:400!important;font-size:1.22em;line-height:1}
+.hero h1 em,.contact h2 em{font-family:"EB Garamond",Georgia,serif!important;font-style:italic;font-weight:400!important;line-height:1}
+.contact h2 em{font-size:1.22em}
+.hero h1 em{font-size:.915em}
 @media(min-width:721px){.hero h1 em{white-space:nowrap}}
-@media(max-width:720px){.hero h1 em,.contact h2 em{font-size:1.3em!important}}
-@media(max-width:720px){.hero h1{font-size:9.7vw}.hero h1 em{font-size:8.2vw!important;white-space:nowrap}.hero p{max-width:calc(100% - 24px)}}
+@media(max-width:720px){.contact h2 em{font-size:1.3em!important}.hero h1 em{font-size:.975em!important}}
+@media(max-width:720px){.hero h1{font-size:9.7vw}.hero h1 em{font-size:6.15vw!important;white-space:nowrap}.hero p{max-width:calc(100% - 24px)}}
 .hero h1 em{text-transform:lowercase}
 @media(min-width:721px){.hero h1{max-width:none}.hero h1 br.hero-break-mobile{display:block}.hero h1 br.hero-break-desktop{display:block}}</style>
 <style>.reel{padding:clamp(3.5rem,8vw,6rem) 0 clamp(2.5rem,6vw,4.5rem);background:transparent}.reel-head{margin-bottom:calc(1.8rem + 20px)}.reel-fig{margin:0;max-width:none}.reel-fig video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;border:1px solid var(--line)}.reel-fig{position:relative}.reel-loop{position:absolute;inset:0;height:100%;object-fit:cover;cursor:pointer}.reel-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;border:1px solid rgba(242,239,232,.35);background:rgba(11,9,9,.55);backdrop-filter:blur(6px);cursor:pointer;transition:transform .25s,background .25s}.reel-play::before{content:"";display:block;margin:0 auto;width:0;height:0;border-top:13px solid transparent;border-bottom:13px solid transparent;border-left:20px solid var(--ink);transform:translateX(3px)}.reel-play:hover{transform:translate(-50%,-50%) scale(1.08);background:rgba(142,36,52,.65)}@media(hover:none){.reel-play:hover{transform:translate(-50%,-50%);background:rgba(11,9,9,.55)}}.reel-fig figcaption{margin-top:.8rem;justify-content:flex-start}.reel-fig figcaption .m{white-space:normal}</style>
@@ -296,12 +298,13 @@ html[lang="es"] footer .wrap::before{content:"▸ FIN DEL ROLLO   ▸   5219   �
 .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;color:var(--ink);cursor:pointer;padding:.5rem .7rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;align-items:center;gap:.5rem}
 @media(max-width:720px){
   .menu-btn{display:inline-flex}
-  .nav-links{position:fixed;top:calc(78px + 10px*(1 - var(--hp,1)));left:0;right:0;display:flex;flex-direction:column;gap:0;background:rgba(11,9,9,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:.3rem 1.25rem 1rem;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .18s,transform .18s;z-index:49}
+  .nav-links{position:fixed;top:calc(78px + 10px*(1 - var(--hp,1)));left:0;right:0;display:flex;flex-direction:column;gap:0;background:#0B0909;border-bottom:1px solid var(--line);padding:.3rem 1.25rem 1rem;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .18s,transform .18s;z-index:300}
+  header:has(.nav-links.open){z-index:400}
   .nav-links.open{opacity:1;transform:none;pointer-events:auto}
-  .nav-links a{padding:.9rem .2rem;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--ink)}
+  .nav-links a{padding:.9rem .2rem;border-bottom:1px solid var(--line);font-size:.8rem;letter-spacing:.1em;color:var(--ink);white-space:nowrap;overflow:visible}
 }
-.wa-float{display:flex;position:fixed;right:56px;bottom:32px;z-index:60;align-items:center;gap:.55rem;background:var(--accent);color:var(--ink);border-radius:999px;padding:.85rem 1.15rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 1px rgba(232,120,60,.5),0 0 18px 3px rgba(232,120,60,.3),0 0 52px 10px rgba(142,36,52,.32);border:1px solid rgba(242,239,232,.18);opacity:1;visibility:visible;transform:translateY(0);transition:opacity .25s ease,transform .25s ease,visibility .25s ease,background .25s,color .25s,border-color .25s,box-shadow .35s,scale .25s cubic-bezier(.22,.61,.21,1)}
-.wa-float:hover,.wa-float:focus-visible{background:var(--accent-hi);border-color:rgba(232,120,60,.95);color:#161412;scale:1.04;box-shadow:0 0 0 1px rgba(232,120,60,.8),0 0 16px 2px rgba(232,120,60,.5),0 0 48px 8px rgba(142,36,52,.5)}
+.wa-float{display:flex;position:fixed;right:56px;bottom:32px;z-index:60;align-items:center;gap:.55rem;background:var(--accent);color:var(--ink);border-radius:999px;padding:.85rem 1.15rem;font-family:var(--sans);font-weight:600;font-size:.92rem;letter-spacing:.01em;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 1px rgba(232,120,60,.5),0 0 18px 3px rgba(232,120,60,.3),0 0 52px 10px rgba(142,36,52,.32);border:1px solid rgba(242,239,232,.18);opacity:1;visibility:visible;transform:translateY(0);transition:opacity .25s ease,transform .25s ease,visibility .25s ease,background .25s,color .25s,border-color .25s,box-shadow .35s,scale .25s cubic-bezier(.22,.61,.21,1)}
+.wa-float:hover,.wa-float:focus-visible{background:var(--accent-hi);border-color:rgba(232,120,60,.95);color:#F2EFE8;scale:1.04;box-shadow:0 0 0 1px rgba(232,120,60,.8),0 0 16px 2px rgba(232,120,60,.5),0 0 48px 8px rgba(142,36,52,.5)}
 .wa-float.is-hidden{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px)}
 .wa-float svg{width:20px;height:20px;fill:currentColor}
 @media(max-width:720px){.wa-float{display:inline-flex;right:16px;bottom:16px}}
@@ -353,21 +356,22 @@ body.lb-open{overflow:hidden}
 .cta-strip{margin:clamp(2.5rem,6vw,4.5rem) auto 0;border:1px solid var(--line);border-radius:16px;background:linear-gradient(120deg,rgba(142,36,52,.24),rgba(142,36,52,.05));padding:clamp(1.6rem,4vw,2.4rem);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.4rem}
 .cta-strip p{font-family:var(--serif);font-weight:600;font-size:clamp(1.3rem,2.8vw,1.85rem);line-height:1.25;max-width:32ch;margin:0}
 .cta-strip.one p{max-width:none}
-.cta-strip{box-shadow:0 0 28px rgba(142,36,52,.22),0 0 90px rgba(142,36,52,.14)}
+.cta-strip{box-shadow:0 0 28px rgba(142,36,52,.22),0 0 90px rgba(142,36,52,.14);transition:scale .3s cubic-bezier(.22,.61,.21,1)}
+.cta-strip:hover{scale:1.05}
 @media(min-width:721px){.cta-strip.one p{white-space:nowrap}}
 </style>
 <style>@media(max-width:720px){.cta-strip{margin-right:17px}.hero h1 em{display:block;width:var(--hero-line1-width,100%);margin-left:auto;margin-right:calc(100% - var(--hero-line1-width,100%));visibility:hidden}.hero p[data-i18n-html="hero.sub"]{width:var(--hero-line1-width,100%);max-width:none;visibility:hidden}}</style>
 <style id="scroll-vars-noinherit">
 /* variaveis escritas a cada frame de scroll nao herdam: o navegador deixa de recalcular o estilo da pagina inteira */
 @property --ly{syntax:"<length>";inherits:false;initial-value:0px}
-@property --la{syntax:"<number>";inherits:false;initial-value:.4}
+@property --la{syntax:"<number>";inherits:false;initial-value:.24}
 @property --lc{syntax:"<number>";inherits:false;initial-value:.4}
 </style>
 <style id="logo-scroll-composited">
 /* Logo/header encolhe com o scroll sem layout: so transform/scale/translate, guiados por scroll-timeline (compositor). Tamanhos finais iguais aos de antes. */
 @supports (animation-timeline: scroll()){
-  header{--hs:.53125;--ht:-12px;--hb:.7736;--hx:-32.3px;background:none;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none}
-  header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(11,9,9,.86);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transform-origin:50% 0;will-change:transform}
+  header{--my:0px;--hs:.53125;--ht:-12px;--hb:.7736;--hx:-32.3px;background:none;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+  header::before{content:"";position:absolute;left:0;right:0;top:var(--my,0px);bottom:0;z-index:-1;pointer-events:none;background:rgba(11,9,9,.86);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transform-origin:50% 0;will-change:transform}
   .nav{height:106px;transition:none}
   .brand img{height:64px;transition:none;transform-origin:0 50%;will-change:transform}
   @media(min-width:721px){.brand img{height:76px}header{--hs:.65}}
@@ -387,6 +391,21 @@ body.lb-open{overflow:hidden}
 <style id="hero-rhythm">@media(max-width:720px){.hero{min-height:0!important;padding-top:7.9rem!important;padding-bottom:calc(6.5rem + 60px)!important}.hero h1{margin:0 0 2.1rem!important;line-height:1.12!important}.hero h1 em{margin-top:.5rem!important}.hero .cta-row{margin-top:calc(2.4rem + 20px)!important;margin-bottom:0!important;gap:1.1rem!important}.hero .scroll-cue{bottom:1.2rem!important}}</style>
 <style id="hybrid-sections">
 .services .reel-head{margin-bottom:0}
+.svc-index{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem}
+.svc-pill{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.48rem .92rem;transition:color .3s,border-color .3s,box-shadow .3s}
+.svc-pill:hover{color:var(--accent-hi);border-color:rgba(200,90,112,.55);box-shadow:0 0 16px rgba(142,36,52,.22)}
+/* D: tijolos 1-2-1 (estilo pills opção 2) */
+.svc-index.v-bricks{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:2.2rem auto 0;max-width:760px}
+.v-bricks .svc-pill{justify-self:stretch;display:flex;align-items:center;justify-content:center;padding:1.05rem 1.4rem;font-size:.8rem;letter-spacing:.14em;color:var(--ink);border-color:rgba(242,239,232,.16);text-align:center}
+.v-bricks .svc-pill i{display:none}
+.v-bricks .svc-pill::before{content:"\25B8";color:var(--accent-hi);margin-right:.55rem;font-size:.8em}
+.v-bricks .svc-pill:nth-child(1){grid-column:1/-1;justify-self:center;min-width:50%}
+.v-bricks .svc-pill:nth-child(4){grid-column:1/-1;justify-self:center;min-width:50%}
+.v-bricks .svc-pill:hover{color:var(--accent-hi);border-color:rgba(200,90,112,.6);box-shadow:0 6px 24px rgba(142,36,52,.28);transform:translateY(-2px)}
+.v-bricks .svc-pill{transition:color .3s,border-color .3s,box-shadow .3s,transform .3s cubic-bezier(.22,.61,.21,1)}
+@media(max-width:720px){.svc-index.v-bricks{grid-template-columns:1fr}.v-bricks .svc-pill:nth-child(1),.v-bricks .svc-pill:nth-child(4){min-width:0;justify-self:stretch}}
+
+
 .sheet{margin-top:3rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
 .fr{position:relative;border-radius:14px;overflow:hidden;background:var(--bg2);border:1px solid rgba(242,239,232,.07);display:flex;flex-direction:column;align-items:stretch}
 .fr-img{position:relative;height:180px;overflow:hidden;flex:none}
@@ -431,7 +450,7 @@ body.lb-open{overflow:hidden}
 .mt .dup{display:flex;align-items:center;gap:7rem;padding-right:0}
 .mt img{width:auto;flex:none;opacity:.9}
 .mr,.mr .dup{gap:6rem}.mr{padding-right:6rem}
-.ml{animation:mql 50s linear infinite}.mr{animation:mqr 60s linear infinite}
+.ml,.mr{animation:none}
 @keyframes mql{to{transform:translateX(-50%)}}@keyframes mqr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media(max-width:720px){.mt,.mt .dup{gap:3.4rem}.mt{padding-right:3.4rem}.client-rows{gap:3rem}.mt img{zoom:.78}.clients .sub{margin-bottom:3.4rem}}
 @media(prefers-reduced-motion:reduce){.mt{animation:none!important;width:auto;flex-wrap:wrap;justify-content:center;padding:0 1rem;gap:2rem 3rem}.mt .dup{display:none}.mq{-webkit-mask-image:none;mask-image:none}}
@@ -442,9 +461,8 @@ body.lb-open{overflow:hidden}
 #gateBg{position:fixed;left:0;top:0;width:100%;height:135svh;background:var(--bg);border-bottom:1px solid var(--line);z-index:44;pointer-events:none;display:none;will-change:transform}
 .gate{z-index:45}
 section.stats,section.reel,section.clients,section.how,section.faq{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
-section.clients{justify-content:flex-start}
-header.gating{border-bottom-color:transparent}
-header.gating::before{border-bottom-color:transparent}
+section.clients{justify-content:center}
+
 .nav-links{animation:hdrItem linear both!important;animation-timeline:scroll(root block)!important;animation-range:0 240px!important}
 .gate-tag{position:fixed;z-index:45;left:50%;transform:translateX(-50%);top:calc((100svh - 6.4rem - 96px)/2 + 120px + 1.4rem);margin:0;pointer-events:none;font-family:var(--mono);font-size:.98rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
 .gate-tag::after{content:"EDITOR DE VÍDEO ▸ MOTION DESIGNER ▸ FILMMAKER"}
@@ -467,14 +485,14 @@ html[lang="es"] .gate-tag::after{content:"EDITOR DE VIDEO ▸ MOTION DESIGNER �
 #gateBg{display:none!important}
 .gate{position:sticky;top:0;z-index:1}
 .hero{position:sticky;top:min(0px,calc(100svh - 100%));z-index:2;background:var(--bg)}
-section.stats{position:relative;z-index:3;background:var(--bg)}
+section.stats{position:relative;z-index:3}
 section.work.curtain-base{position:sticky;top:min(0px,calc(100svh - 100%));z-index:3}
 section.clients{position:sticky;top:min(0px,calc(100svh - 100%));z-index:4}
 section.how{position:relative;z-index:5;background:var(--bg)}
 section.about,section.faq,section.contact{position:relative;z-index:5}
 /* copia do leak quente nas sessoes escuras que cobrem (mesma geometria do body::before) */
-section.stats::before,section.how::before{content:"";position:fixed;inset:-10% 0;pointer-events:none;z-index:-1;opacity:var(--la,.4);background:url("1-leak-a-baked.webp") left top/100% 100% no-repeat;transform:translate3d(0,var(--ly,0px),0);-webkit-mask-image:radial-gradient(ellipse 96% 90% at 0% 0%,rgba(0,0,0,1) 0,rgba(0,0,0,.93) 8%,rgba(0,0,0,.8) 18%,rgba(0,0,0,.62) 30%,rgba(0,0,0,.44) 42%,rgba(0,0,0,.28) 54%,rgba(0,0,0,.16) 65%,rgba(0,0,0,.08) 76%,rgba(0,0,0,.03) 88%,rgba(0,0,0,0) 100%);mask-image:radial-gradient(ellipse 96% 90% at 0% 0%,rgba(0,0,0,1) 0,rgba(0,0,0,.93) 8%,rgba(0,0,0,.8) 18%,rgba(0,0,0,.62) 30%,rgba(0,0,0,.44) 42%,rgba(0,0,0,.28) 54%,rgba(0,0,0,.16) 65%,rgba(0,0,0,.08) 76%,rgba(0,0,0,.03) 88%,rgba(0,0,0,0) 100%)}
-@media(max-width:720px){section.stats::before,section.how::before{background-size:150% 100%}}
+section.how::before{content:"";position:fixed;inset:-10% 0;pointer-events:none;z-index:-1;opacity:var(--la,.4);background:url("1-leak-a-baked.webp") left top/100% 100% no-repeat;transform:translate3d(0,var(--ly,0px),0);-webkit-mask-image:radial-gradient(ellipse 96% 90% at 0% 0%,rgba(0,0,0,1) 0,rgba(0,0,0,.93) 8%,rgba(0,0,0,.8) 18%,rgba(0,0,0,.62) 30%,rgba(0,0,0,.44) 42%,rgba(0,0,0,.28) 54%,rgba(0,0,0,.16) 65%,rgba(0,0,0,.08) 76%,rgba(0,0,0,.03) 88%,rgba(0,0,0,0) 100%);mask-image:radial-gradient(ellipse 96% 90% at 0% 0%,rgba(0,0,0,1) 0,rgba(0,0,0,.93) 8%,rgba(0,0,0,.8) 18%,rgba(0,0,0,.62) 30%,rgba(0,0,0,.44) 42%,rgba(0,0,0,.28) 54%,rgba(0,0,0,.16) 65%,rgba(0,0,0,.08) 76%,rgba(0,0,0,.03) 88%,rgba(0,0,0,0) 100%)}
+@media(max-width:720px){section.how::before{background-size:150% 100%}}
 /* conteudo da sessao que cobre entra em velocidade propria (parallax de chegada) */
 .cov>.wrap{transform:translateY(var(--cov,0px));will-change:transform}
 </style>
@@ -497,12 +515,12 @@ figcaption .m{font-size:.94rem}
 </style>
 <style id="neddev-effects">
 /* gradient text: títulos vermelho-itálico */
-.hero h1 em,.contact h2 em,footer .wrap em{color:transparent;background-image:linear-gradient(90deg,#C85A70,#E8783C,#D98A4A,#8E2434,#C85A70);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:grt-flow 6s linear infinite}
+.hero h1 em,.contact h2 em,footer .wrap em{padding-right:.09em;color:transparent;background-image:linear-gradient(90deg,#C85A70,#E8783C,#D98A4A,#8E2434,#C85A70);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:grt-flow 6s linear infinite}
 @keyframes grt-flow{to{background-position:300% 0}}
 /* sublinhado desenhado à mão: "1 milhão de inscritos" */
 .stats h2 strong{position:relative}
-.stats h2 strong svg{position:absolute;left:-3%;bottom:-.22em;width:106%;height:.5em;overflow:visible}
-.stats h2 strong svg path{fill:none;stroke:var(--accent);stroke-width:3.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.stats h2 strong svg{position:absolute;left:-.42em;top:50%;bottom:auto;transform:translateY(-50%);width:calc(100% + .84em);height:calc(100% + .72em);overflow:visible}
+.stats h2 strong svg path{fill:none;stroke:var(--accent);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
 .stats h2 strong.drew svg path{animation:hto-draw 1.15s cubic-bezier(.55,.06,.35,1) .1s forwards}
 .stats h2 strong.drew:hover svg path{animation:hto-draw2 1.15s cubic-bezier(.55,.06,.35,1) forwards}
 @keyframes hto-draw{to{stroke-dashoffset:0}}
@@ -517,6 +535,25 @@ figcaption .m{font-size:.94rem}
 </style>
 <style id="tagline-a">
 .hero h1 em{text-shadow:0 0 2px rgba(255,170,90,.85),0 0 16px rgba(232,120,60,.5),0 0 44px rgba(142,36,52,.45)}
+</style>
+<style id="fx-wipe">
+@supports (animation-timeline: view()){
+@media (prefers-reduced-motion:no-preference){
+.sheet .fr .fr-img{animation:wipe-up linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
+.sheet .fr:nth-child(2) .fr-img{animation-name:wipe-side}
+.sheet .fr:nth-child(3) .fr-img{animation-name:wipe-mid}
+.sheet .fr:nth-child(4) .fr-img{animation-name:wipe-side2}
+}}
+@keyframes wipe-up{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes wipe-side{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes wipe-mid{from{clip-path:inset(42% 46% 42% 46%)}to{clip-path:inset(0)}}
+@keyframes wipe-side2{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+</style>
+<style id="fx-footer-reveal">
+/* footer reveal: contato opaco desliza pra cima e revela o footer preso atrás */
+main#top{position:relative;z-index:2}
+section.contact{background:var(--bg)}
+footer{position:sticky;bottom:0;z-index:1}
 </style>
 <style id="round4-reduced">
 @media (prefers-reduced-motion: reduce){
@@ -538,10 +575,11 @@ figcaption .m{font-size:.94rem}
   <div class="wrap nav">
     <a class="brand" href="#top"><img src="logo-full-white.png" alt="Uriel Penna"></a>
     <nav class="nav-links" id="menuPanel" aria-label="Principal">
-      <a href="#trabalhos" data-i18n="nav.work">Trabalhos</a>
-      <a href="#servicos" data-i18n="nav.services">Serviços</a>
+      <a href="#yt" data-i18n="nav.yt">VÍDEOS PARA YOUTUBE</a>
+      <a href="#reels">REELS</a>
+      <a href="#motion">MOTION DESIGN</a>
+      <a href="#film">FILMMAKING</a>
       <a href="#sobre" data-i18n="nav.about">Sobre</a>
-      <a href="#contato" data-i18n="nav.contact">Contato</a>
     </nav>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel" aria-label="Abrir menu">
       <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true"><path d="M0 1h16M0 6h16M0 11h16" stroke="currentColor" stroke-width="1.6"/></svg>
@@ -584,11 +622,11 @@ figcaption .m{font-size:.94rem}
   </section>
   <section class="stats cov" aria-label="Números">
     <div class="wrap g">
-      <div class="intro reveal" data-plx="-0.09">
+      <div class="intro reveal" data-plx="-0.04">
         <span class="l" data-i18n="stats.k">Prova, não promessa</span>
-        <h2 data-i18n-html="stats.h">Canais em que trabalhei no YouTube foram de 120 mil a <strong>1&nbsp;milhão<svg viewBox='0 0 120 14' preserveAspectRatio='none' aria-hidden='true'><path pathLength='1' d='M3 9.5c14-3.5 30-5 48-4.6 20 .4 34 1.6 47 .9 8-.4 14-1.6 19-3.2'/></svg></strong> de inscritos enquanto eu estava na mesa de edição.</h2>
+        <h2 data-i18n-html="stats.h">Canais em que trabalhei no YouTube foram de 120 mil a <strong>1&nbsp;milhão<svg viewBox='0 0 150 64' preserveAspectRatio='none' aria-hidden='true'><path pathLength='1' d='M76 8C112 5 143 16 144 31 145 47 112 58 73 57 36 56 5 46 6 31 7 15 42 5 80 8'/></svg></strong> de inscritos enquanto eu estava na mesa de edição.</h2>
       </div>
-      <div class="r reveal" data-plx-var="-0.14">
+      <div class="r reveal" data-plx-var="-0.28">
         <div><b>1,49 <span class="sm">milhões</span></b><span><strong data-i18n-html="stats.b1">views no vídeo mais<br>assistido que editei</strong><em data-i18n="stats.b1s">Número público no YouTube.</em></span></div>
         <div><b>6,6 <span class="sm">milhões</span></b><span><strong data-i18n-html="stats.b2">views nos cinco vídeos mais<br>vistos na minha época</strong><span class="sub" data-i18n="stats.b2s">Somados, no Ecommerce na Prática, em 2018.</span></span></div>
         <div><b data-i18n-html="stats.b3n"><span class="sm">desde</span> 2011</b><span><strong data-i18n-html="stats.b3">Editando para canais, TV,<br>marcas e videoclipes.</strong></span></div>
@@ -601,39 +639,11 @@ figcaption .m{font-size:.94rem}
         <span class="sec-num" data-i18n="svc.k">O que você pode contratar</span>
         <h2 class="sec-title" data-i18n="svc.t">Quatro formas de a gente trabalhar junto.</h2>
       </div>
-      <div class="sheet">
-        <article class="fr f1 reveal"><div class="fr-img"><img src="svc-1.jpg" alt="" loading="lazy" decoding="async"><i class="rec"></i></div><div class="in"><h3 data-i18n-html="svc.1t">Edição para canais<br>& YouTube</h3>
-          <ul>
-            <li data-i18n="svc.1b1">Edição recorrente ou avulsa para o seu canal</li>
-            <li data-i18n="svc.1b2">Ritmo, retenção e cortes pensados para a plataforma</li>
-            <li data-i18n="svc.1b3">O mesmo trabalho por trás de vídeos com mais de 1 milhão de views</li>
-          </ul>
-          <a class="btn ghost" data-wa="svc1" href="https://wa.me/5511953124277" target="_blank" rel="noopener"><span data-i18n="svc.cta1">Orçar edição de canal</span></a>
-        </div></article>
-        <article class="fr f2 reveal"><div class="fr-img"><img src="svc-2.jpg" alt="" loading="lazy" decoding="async"><i class="rec"></i></div><div class="in"><h3 data-i18n-html="svc.2t">Vídeos curtos<br>para redes</h3>
-          <ul>
-            <li data-i18n="svc.2b1">Reels, TikTok e Shorts que seguram atenção</li>
-            <li data-i18n="svc.2b2">Cortes e versões a partir do seu material</li>
-            <li data-i18n="svc.2b3">Legendas, ritmo e gancho nos primeiros segundos</li>
-          </ul>
-          <a class="btn ghost" data-wa="svc2" href="https://wa.me/5511953124277" target="_blank" rel="noopener"><span data-i18n="svc.cta2">Orçar vídeos para redes</span></a>
-        </div></article>
-        <article class="fr f3 reveal"><div class="fr-img"><img src="svc-3.jpg" alt="" loading="lazy" decoding="async"><i class="rec"></i></div><div class="in"><h3 data-i18n-html="svc.3t">Motion design<br>& vinhetas</h3>
-          <ul>
-            <li data-i18n="svc.3b1">Vinhetas e animações para marcas e instituições</li>
-            <li data-i18n="svc.3b2">Aberturas, encartes e identidade em movimento</li>
-            <li data-i18n="svc.3b3">Cases: Bradesco Seguros, FGV EMAp e Colégio Batista</li>
-          </ul>
-          <a class="btn ghost" data-wa="svc3" href="https://wa.me/5511953124277" target="_blank" rel="noopener"><span data-i18n="svc.cta3">Orçar motion / vinheta</span></a>
-        </div></article>
-        <article class="fr f4 reveal"><div class="fr-img"><img src="svc-4.jpg" alt="" loading="lazy" decoding="async"><i class="rec"></i></div><div class="in"><h3 data-i18n="svc.4t">Direção & captação de vídeos</h3>
-          <ul>
-            <li data-i18n="svc.4b1">Videoclipes, fashion films e vídeo-dança</li>
-            <li data-i18n="svc.4b2">Institucionais, eventos e imobiliário</li>
-            <li data-i18n="svc.4b3">Direção, captação e edição nas mesmas mãos</li>
-          </ul>
-          <a class="btn ghost" data-wa="svc4" href="https://wa.me/5511953124277" target="_blank" rel="noopener"><span data-i18n="svc.cta4">Conversar sobre um vídeo</span></a>
-        </div></article>
+      <div class="svc-index v-bricks reveal">
+        <a class="svc-pill v" data-wa="svc1" href="https://wa.me/5511953124277" target="_blank" rel="noopener"><i>01</i><span data-i18n="svc.i1">Edição para canais & YouTube</span></a>
+        <a class="svc-pill v" data-wa="svc2" href="https://wa.me/5511953124277" target="_blank" rel="noopener"><i>02</i><span data-i18n="svc.i2">Vídeos curtos para redes</span></a>
+        <a class="svc-pill v" data-wa="svc3" href="https://wa.me/5511953124277" target="_blank" rel="noopener"><i>03</i><span data-i18n="svc.i3">Motion design & vinhetas</span></a>
+        <a class="svc-pill v" data-wa="svc4" href="https://wa.me/5511953124277" target="_blank" rel="noopener"><i>04</i><span data-i18n="svc.i4">Direção & captação de vídeos</span></a>
       </div>
     </div>
   </section>
@@ -664,7 +674,7 @@ figcaption .m{font-size:.94rem}
     </div>
   </div>
   <div id="trabalhos"></div>
-  <section class="work lka sp-t60 sp-b60">
+  <section class="work lka sp-t60 sp-b60" id="yt">
     <div class="wrap">
       <div class="sec-head reveal" data-plx="-0.05">
         <span class="sec-num"><svg class="slate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="1.5"/><path d="M4 8l16-4M7.5 7.3l2.4 2.2M12.2 6.1l2.4 2.2M17 4.9l2.4 2.2"/></svg><span data-i18n="s1.num">CENA 01</span></span>
@@ -699,7 +709,7 @@ figcaption .m{font-size:.94rem}
       </div>
     </div>
   </section>
-  <section class="work lkb sp-b60">
+  <section class="work lkb sp-b60" id="reels">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="sec-num"><svg class="slate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="1.5"/><path d="M4 8l16-4M7.5 7.3l2.4 2.2M12.2 6.1l2.4 2.2M17 4.9l2.4 2.2"/></svg><span data-i18n="s2.num">CENA 02</span></span>
@@ -731,7 +741,7 @@ figcaption .m{font-size:.94rem}
       </div>
     </div>
   </section>
-  <section class="work lkb sp-b60">
+  <section class="work lkb sp-b60" id="motion">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="sec-num"><svg class="slate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="1.5"/><path d="M4 8l16-4M7.5 7.3l2.4 2.2M12.2 6.1l2.4 2.2M17 4.9l2.4 2.2"/></svg><span data-i18n="s3.num">CENA 03</span></span>
@@ -815,7 +825,7 @@ figcaption .m{font-size:.94rem}
       <a class="btn" data-wa="gen" href="https://wa.me/5511953124277" target="_blank" rel="noopener"><span data-i18n="strip.cta">Chamar no WhatsApp</span></a>
     </div>
   </div>
-  <section class="work lkc sp-t60 sp-b60">
+  <section class="work lkc sp-t60 sp-b60" id="film">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="sec-num"><svg class="slate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="1.5"/><path d="M4 8l16-4M7.5 7.3l2.4 2.2M12.2 6.1l2.4 2.2M17 4.9l2.4 2.2"/></svg><span data-i18n="s5.num">CENA 05</span></span>
@@ -983,7 +993,7 @@ figcaption .m{font-size:.94rem}
   </section>
   <section class="contact" id="contato">
     <div class="wrap reveal">
-      <h2 data-i18n-html="contact.h2" data-plx="-0.08">Tem um projeto <em data-plx="-0.2">na mesa?</em></h2>
+      <h2 data-i18n-html="contact.h2" data-plx="-0.08">Tem um projeto <em data-plx="-0.006">na mesa?</em></h2>
       <p data-i18n-html="contact.p">Me conta o que você precisa editar, animar ou filmar. Respondo no WhatsApp, sem formulário e sem intermediário.</p>
       <a class="btn" data-wa="gen" href="https://wa.me/5511953124277" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.07.81.82-3-.2-.31a8.06 8.06 0 0 1-1.24-4.31c0-4.47 3.64-8.1 8.12-8.1a8.07 8.07 0 0 1 8.1 8.1c0 4.48-3.64 8.12-8.1 8.12zm4.45-6.07c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.53.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.36-1.68-.14-.24-.01-.37.11-.5.11-.11.24-.28.37-.42.12-.14.16-.24.24-.4.08-.16.04-.31-.02-.43-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.24-.86.84-.86 2.05 0 1.21.88 2.37 1 2.53.12.16 1.72 2.63 4.18 3.69.58.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28z"/></svg>
@@ -1069,14 +1079,14 @@ function setWa(l){
 <script>
 const I18N = {
   pt: {
-    "nav.work":"Trabalhos","nav.about":"Sobre","nav.contact":"Contato",
+    "nav.yt":"VÍDEOS PARA YOUTUBE","nav.work":"Trabalhos","nav.about":"Sobre","nav.contact":"Contato",
     "nav.services":"Serviços","nav.menu":"Menu",
     "s7.num":"CENA 07","ig.t":"Reels & Redes Sociais","ig.desc":"Cortes verticais para o polegar parar: edição de Reels para Instagram,<br><strong>do festival de fanfarras ao jazz de rua</strong>.",
     "svc.k":"O que você pode contratar","svc.t":"Quatro formas de a gente trabalhar junto.",
     "svc.1t":"Edição para canais<br>& YouTube","svc.1b1":"Edição recorrente ou avulsa para o seu canal","svc.1b2":"Ritmo, retenção e cortes pensados para a plataforma","svc.1b3":"O mesmo trabalho por trás de vídeos com mais de 1 milhão de views","svc.cta1":"Orçar edição de canal",
     "svc.2t":"Vídeos curtos<br>para redes","svc.2b1":"Reels, TikTok e Shorts que seguram atenção","svc.2b2":"Cortes e versões a partir do seu material","svc.2b3":"Legendas, ritmo e gancho nos primeiros segundos","svc.cta2":"Orçar vídeos para redes",
     "svc.3t":"Motion design<br>& vinhetas","svc.3b1":"Vinhetas e animações para marcas e instituições","svc.3b2":"Aberturas, encartes e identidade em movimento","svc.3b3":"Cases: Bradesco Seguros, FGV EMAp e Colégio Batista","svc.cta3":"Orçar motion / vinheta",
-    "svc.4t":"Direção & captação de vídeos","svc.4b1":"Videoclipes, fashion films e vídeo-dança","svc.4b2":"Institucionais, eventos e imobiliário","svc.4b3":"Direção, captação e edição nas mesmas mãos","svc.cta4":"Conversar sobre um vídeo",
+    "svc.4t":"Direção & captação de vídeos","svc.i1":"Edição para canais & YouTube","svc.i2":"Vídeos curtos para redes","svc.i3":"Motion design & vinhetas","svc.i4":"Direção & captação de vídeos","svc.4b1":"Videoclipes, fashion films e vídeo-dança","svc.4b2":"Institucionais, eventos e imobiliário","svc.4b3":"Direção, captação e edição nas mesmas mãos","svc.cta4":"Conversar sobre um vídeo",
     "how.k":"Como funciona","how.t":"Do briefing ao corte final, sem mistério.",
     "how.1t":"Você conta o projeto","how.1d":"Uma mensagem no WhatsApp já basta: o que precisa, para onde vai e para quando.",
     "how.2t":"Proposta fechada","how.2d":"Escopo, prazo e valor definidos antes de começar. Sem surpresa, sem compromisso.",
@@ -1096,7 +1106,7 @@ const I18N = {
     "hero.title":"Seu público compra <br class='hero-break-mobile'>de quem ele confia<br class='hero-break-desktop'><em>E eu edito essa sensação.</em>",
     "hero.sub":"Edição e motion design para canais, marcas e artistas. Da minha mesa de montagem saíram vídeos com <strong>mais de um milhão de views</strong>, trabalhos para <strong>Bradesco Seguros</strong>, <strong>Santander</strong>, <strong>Multishow</strong>, <strong>GNT</strong>, <strong>Globosat</strong> e <strong>TIM</strong>, e videoclipes para diversos e grandes artistas, como o <strong>Luã Yvys</strong> <span class=tri>▸</span> filho de Elba Ramalho.",
     "hero.cta":"Chamar no WhatsApp","hero.cta2":"Ver trabalhos","hero.scroll":"Role a página","ig.m":"reel no Instagram","reel.k":"Showreel","reel.t":"Vários trabalhos, um corte só.","reel.c":"Música: “Rollin at 5”, Kevin MacLeod (incompetech.com), licenciada sob <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>. Trecho editado para o reel.",
-    "stats.k":"Prova, não promessa","stats.h":"Canais em que trabalhei no YouTube foram de 120 mil a <strong>1&nbsp;milhão<svg viewBox='0 0 120 14' preserveAspectRatio='none' aria-hidden='true'><path pathLength='1' d='M3 9.5c14-3.5 30-5 48-4.6 20 .4 34 1.6 47 .9 8-.4 14-1.6 19-3.2'/></svg></strong> de inscritos enquanto eu estava na mesa de edição.","stats.b1":"views no vídeo mais<br>assistido que editei","stats.b1s":"Número público no YouTube.","stats.b2":"views nos cinco vídeos mais<br>vistos na minha época","stats.b2s":"Somados, no Ecommerce na Prática, em 2018.","stats.b3n":"<span class=\"sm\">desde</span> 2011","stats.b3":"Editando para canais, TV,<br>marcas e videoclipes.",
+    "stats.k":"Prova, não promessa","stats.h":"Canais em que trabalhei no YouTube foram de 120 mil a <strong>1&nbsp;milhão<svg viewBox='0 0 150 64' preserveAspectRatio='none' aria-hidden='true'><path pathLength='1' d='M76 8C112 5 143 16 144 31 145 47 112 58 73 57 36 56 5 46 6 31 7 15 42 5 80 8'/></svg></strong> de inscritos enquanto eu estava na mesa de edição.","stats.b1":"views no vídeo mais<br>assistido que editei","stats.b1s":"Número público no YouTube.","stats.b2":"views nos cinco vídeos mais<br>vistos na minha época","stats.b2s":"Somados, no Ecommerce na Prática, em 2018.","stats.b3n":"<span class=\"sm\">desde</span> 2011","stats.b3":"Editando para canais, TV,<br>marcas e videoclipes.",
     "s1.desc":"Captação e edição para o maior canal de ecommerce do Brasil, hoje com <strong>2,2 milhões de inscritos</strong>. Os vídeos mais vistos que editei passam de <strong>1,2 milhão de views</strong> cada (total de cada vídeo).",
     "views":"views no YouTube","views.t":"total do vídeo, não só do meu período","s1.num":"CENA 01","s2.num":"CENA 02","s3.num":"CENA 03","s4.num":"CENA 04","s5.num":"CENA 05","s6.num":"CENA 06",
     "s2.desc":"Vinhetas e animações para marcas e instituições: três peças para <strong>Bradesco Seguros</strong>, abertura para a <strong>FGV EMAp</strong> e campanha para o <strong>Colégio Batista</strong>.",
@@ -1112,21 +1122,21 @@ const I18N = {
     "about.p2":"Nos últimos anos editei para o <strong>Ecommerce na Prática</strong>, animei vinhetas para o <strong>Bradesco Seguros</strong> e a <strong>FGV EMAp</strong>, e dirigi videoclipes e filmes de dança autorais. Na captação, meu lugar é perto das pessoas: <strong>escuta primeiro, câmera depois</strong>. A dança e o plano-sequência me ensinaram a filmar sem interromper o que está acontecendo.",
     "about.p3":"Gosto de ficha técnica curta e conversa verdadeira, sem julgamento: você explica o projeto, eu devolvo <strong>um vídeo que funciona e que parece com você</strong>.",
     "about.sig":"<span class=tri>▸</span> Uriel Penna",
-    "contact.h2":"Tem um projeto <em data-plx='-0.2'>na mesa?</em>",
+    "contact.h2":"Tem um projeto <em data-plx='-0.006'>na mesa?</em>",
     "contact.p":"Me conta o que você precisa editar, animar ou filmar. Respondo no WhatsApp, sem formulário e sem intermediário.",
     "contact.cta":"Chamar no WhatsApp",
     "contact.sign":"<b>Uriel Penna</b><span class=\"dot\"> · </span>editor & motion designer",
     "footer.1":"© 2026 Uriel Penna <span class=tri>▸</span> Paraty, Brasil","footer.2":"Feito à mão, frame a frame."
   },
   en: {
-    "nav.work":"Work","nav.about":"About","nav.contact":"Contact",
+    "nav.yt":"VIDEOS FOR YOUTUBE","nav.work":"Work","nav.about":"About","nav.contact":"Contact",
     "nav.services":"Services","nav.menu":"Menu",
     "ig.t":"Reels & Social","ig.desc":"Vertical cuts that stop the thumb: Instagram Reels editing, <strong>from a brass-band festival to street jazz</strong>.",
     "svc.k":"What you can hire","svc.t":"Four ways we can work together.",
     "svc.1t":"Editing for channels<br>& YouTube","svc.1b1":"Recurring or one-off editing for your channel","svc.1b2":"Pace, retention and cuts designed for the platform","svc.1b3":"The same work behind videos with over 1 million views","svc.cta1":"Get a channel editing quote",
     "svc.2t":"Short videos<br>for social","svc.2b1":"Reels, TikTok and Shorts that hold attention","svc.2b2":"Cuts and versions from your footage","svc.2b3":"Captions, rhythm and a hook in the first seconds","svc.cta2":"Get a social video quote",
     "svc.3t":"Motion design<br>& idents","svc.3b1":"Idents and animation for brands and institutions","svc.3b2":"Openers, inserts and identity in motion","svc.3b3":"Cases: Bradesco Seguros, FGV EMAp and Colégio Batista","svc.cta3":"Get a motion / ident quote",
-    "svc.4t":"Video directing & filming","svc.4b1":"Music videos, fashion films and dance films","svc.4b2":"Institutional, events and real estate","svc.4b3":"Directing, filming and editing in the same hands","svc.cta4":"Talk about a video",
+    "svc.4t":"Video directing & filming","svc.i1":"Editing for channels & YouTube","svc.i2":"Short videos for social","svc.i3":"Motion design & idents","svc.i4":"Video directing & filming","svc.4b1":"Music videos, fashion films and dance films","svc.4b2":"Institutional, events and real estate","svc.4b3":"Directing, filming and editing in the same hands","svc.cta4":"Talk about a video",
     "how.k":"How it works","how.t":"From brief to final cut, no mystery.",
     "how.1t":"You tell me the project","how.1d":"One WhatsApp message is enough: what you need, where it goes and when for.",
     "how.2t":"Closed proposal","how.2d":"Scope, deadline and price defined before starting. No surprises, no commitment.",
@@ -1146,7 +1156,7 @@ const I18N = {
     "hero.title":"Your audience buys <br class='hero-break-mobile'>from who they trust<br class='hero-break-desktop'><em>And I edit that feeling.</em>",
     "hero.sub":"Editing and motion design for channels, brands and artists. My edit room has shipped videos with <strong>over a million views</strong>, work for <strong>Bradesco Seguros</strong>, <strong>Santander</strong>, <strong>Multishow</strong>, <strong>GNT</strong>, <strong>Globosat</strong> and <strong>TIM</strong>, and music videos for several major artists, such as <strong>Luã Yvys</strong> <span class=tri>▸</span> son of Elba Ramalho.",
     "hero.cta":"Message on WhatsApp","hero.cta2":"See the work","hero.scroll":"Scroll the page","ig.m":"Instagram reel","reel.k":"Showreel","reel.t":"A lot of work, one cut.","reel.c":"Music: “Rollin at 5” by Kevin MacLeod (incompetech.com), licensed under <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>. Edited excerpt for the reel.",
-    "stats.k":"Proof, not promises","stats.h":"YouTube channels I worked on went from 120 thousand to <strong>1&nbsp;million<svg viewBox='0 0 120 14' preserveAspectRatio='none' aria-hidden='true'><path pathLength='1' d='M3 9.5c14-3.5 30-5 48-4.6 20 .4 34 1.6 47 .9 8-.4 14-1.6 19-3.2'/></svg></strong> subscribers while I was at the edit table.","stats.b1":"views on the most-watched<br>video I edited","stats.b1s":"Public number on YouTube.","stats.b2":"views on the five most-watched<br>videos from my time there","stats.b2s":"Combined, at Ecommerce na Prática, in 2018.","stats.b3n":"<span class=\"sm\">since</span> 2011","stats.b3":"Editing for channels, TV,<br>brands and music videos.",
+    "stats.k":"Proof, not promises","stats.h":"YouTube channels I worked on went from 120 thousand to <strong>1&nbsp;million<svg viewBox='0 0 150 64' preserveAspectRatio='none' aria-hidden='true'><path pathLength='1' d='M76 8C112 5 143 16 144 31 145 47 112 58 73 57 36 56 5 46 6 31 7 15 42 5 80 8'/></svg></strong> subscribers while I was at the edit table.","stats.b1":"views on the most-watched<br>video I edited","stats.b1s":"Public number on YouTube.","stats.b2":"views on the five most-watched<br>videos from my time there","stats.b2s":"Combined, at Ecommerce na Prática, in 2018.","stats.b3n":"<span class=\"sm\">since</span> 2011","stats.b3":"Editing for channels, TV,<br>brands and music videos.",
     "s1.desc":"Filming and editing for Brazil's biggest ecommerce channel, now with <strong>2.2 million subscribers</strong>. The most-watched videos I edited each passed <strong>1.2 million views</strong> (each video's total).",
     "views":"views on YouTube","views.t":"total views of the video, not only during my time",
     "s2.desc":"Idents and animation for brands and institutions: three pieces for <strong>Bradesco Seguros</strong>, an opening for <strong>FGV EMAp</strong> and a campaign for <strong>Colégio Batista</strong>.",
@@ -1162,21 +1172,21 @@ const I18N = {
     "about.p2":"In recent years I edited for <strong>Ecommerce na Prática</strong>, animated idents for <strong>Bradesco Seguros</strong> and <strong>FGV EMAp</strong>, and directed independent music videos and dance films. When shooting, my place is close to people: <strong>listening first, camera second</strong>. Dance and the long take taught me to film without interrupting what is happening.",
     "about.p3":"I like short credit lists and honest conversation, without judgment: you explain the project, I hand back <strong>a video that works and that feels like you</strong>.",
     "about.sig":"<span class=tri>▸</span> Uriel Penna",
-    "contact.h2":"Got a project <em data-plx='-0.2'>on the table?</em>",
+    "contact.h2":"Got a project <em data-plx='-0.006'>on the table?</em>",
     "contact.p":"Tell me what you need edited, animated or filmed. I answer on WhatsApp <span class=tri>▸</span> no forms, no middlemen.",
     "contact.cta":"Message on WhatsApp",
     "contact.sign":"<b>Uriel Penna</b><span class=\"dot\"> · </span>video editor & motion designer",
     "footer.1":"© 2026 Uriel Penna <span class=tri>▸</span> Paraty, Brazil","footer.2":"Handmade, frame by frame."
   },
   es: {
-    "nav.work":"Trabajos","nav.about":"Sobre mí","nav.contact":"Contacto",
+    "nav.yt":"VÍDEOS PARA YOUTUBE","nav.work":"Trabajos","nav.about":"Sobre mí","nav.contact":"Contacto",
     "nav.services":"Servicios","nav.menu":"Menú",
     "ig.t":"Reels & Redes Sociales","ig.desc":"Cortes verticales para frenar el pulgar: edición de Reels para Instagram, <strong>del festival de fanfarras al jazz callejero</strong>.",
     "svc.k":"Lo que puedes contratar","svc.t":"Cuatro formas de trabajar juntos.",
     "svc.1t":"Edición para canales<br>& YouTube","svc.1b1":"Edición recurrente o avulsa para tu canal","svc.1b2":"Ritmo, retención y cortes pensados para la plataforma","svc.1b3":"El mismo trabajo detrás de videos con más de 1 millón de vistas","svc.cta1":"Cotizar edición de canal",
     "svc.2t":"Videos cortos<br>para redes","svc.2b1":"Reels, TikTok y Shorts que sostienen la atención","svc.2b2":"Cortes y versiones a partir de tu material","svc.2b3":"Subtítulos, ritmo y gancho en los primeros segundos","svc.cta2":"Cotizar videos para redes",
     "svc.3t":"Motion design<br>& vinhetas","svc.3b1":"Vinhetas y animaciones para marcas e instituciones","svc.3b2":"Aperturas, insertos e identidad en movimiento","svc.3b3":"Casos: Bradesco Seguros, FGV EMAp y Colégio Batista","svc.cta3":"Cotizar motion / vinheta",
-    "svc.4t":"Dirección & captación de videos","svc.4b1":"Videoclips, fashion films y videodanza","svc.4b2":"Institucionales, eventos e inmobiliario","svc.4b3":"Dirección, captación y edición en las mismas manos","svc.cta4":"Conversar sobre un video",
+    "svc.4t":"Dirección & captación de videos","svc.i1":"Edición para canales & YouTube","svc.i2":"Videos cortos para redes","svc.i3":"Motion design & vinhetas","svc.i4":"Dirección & captación de videos","svc.4b1":"Videoclips, fashion films y videodanza","svc.4b2":"Institucionales, eventos e inmobiliario","svc.4b3":"Dirección, captación y edición en las mismas manos","svc.cta4":"Conversar sobre un video",
     "how.k":"Cómo funciona","how.t":"Del briefing al corte final, sin misterio.",
     "how.1t":"Me cuentas el proyecto","how.1d":"Un mensaje por WhatsApp ya basta: qué necesitas, para dónde va y para cuándo.",
     "how.2t":"Propuesta cerrada","how.2d":"Alcance, plazo y valor definidos antes de empezar. Sin sorpresas, sin compromiso.",
@@ -1196,7 +1206,7 @@ const I18N = {
     "hero.title":"Tu público compra <br class='hero-break-mobile'>de quien confía<br class='hero-break-desktop'><em>Y yo edito esa sensación.</em>",
     "hero.sub":"Edición y motion design para canales, marcas y artistas. De mi mesa de montaje salieron videos con <strong>más de un millón de vistas</strong>, trabajos para <strong>Bradesco Seguros</strong>, <strong>Santander</strong>, <strong>Multishow</strong>, <strong>GNT</strong>, <strong>Globosat</strong> y <strong>TIM</strong>, y videoclips para varios grandes artistas, como <strong>Luã Yvys</strong> <span class=tri>▸</span> hijo de Elba Ramalho.",
     "hero.cta":"Escribir por WhatsApp","hero.cta2":"Ver trabajos","hero.scroll":"Desliza la página","ig.m":"reel en Instagram","reel.k":"Showreel","reel.t":"Varios trabajos, un solo corte.","reel.c":"Música: “Rollin at 5”, Kevin MacLeod (incompetech.com), licenciada bajo <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>. Fragmento editado para el reel.",
-    "stats.k":"Prueba, no promesas","stats.h":"Canales de YouTube en los que trabajé pasaron de 120 mil a <strong>1&nbsp;millón<svg viewBox='0 0 120 14' preserveAspectRatio='none' aria-hidden='true'><path pathLength='1' d='M3 9.5c14-3.5 30-5 48-4.6 20 .4 34 1.6 47 .9 8-.4 14-1.6 19-3.2'/></svg></strong> de suscriptores cuando yo estaba en la mesa de edición.","stats.b1":"views en el video más<br>visto que edité","stats.b1s":"Número público en YouTube.","stats.b2":"views en los cinco videos más<br>vistos de mi época","stats.b2s":"Sumados, en Ecommerce na Prática, en 2018.","stats.b3n":"<span class=\"sm\">desde</span> 2011","stats.b3":"Editando para canales, TV,<br>marcas y videoclips.",
+    "stats.k":"Prueba, no promesas","stats.h":"Canales de YouTube en los que trabajé pasaron de 120 mil a <strong>1&nbsp;millón<svg viewBox='0 0 150 64' preserveAspectRatio='none' aria-hidden='true'><path pathLength='1' d='M76 8C112 5 143 16 144 31 145 47 112 58 73 57 36 56 5 46 6 31 7 15 42 5 80 8'/></svg></strong> de suscriptores cuando yo estaba en la mesa de edición.","stats.b1":"views en el video más<br>visto que edité","stats.b1s":"Número público en YouTube.","stats.b2":"views en los cinco videos más<br>vistos de mi época","stats.b2s":"Sumados, en Ecommerce na Prática, en 2018.","stats.b3n":"<span class=\"sm\">desde</span> 2011","stats.b3":"Editando para canales, TV,<br>marcas y videoclips.",
     "s1.desc":"Captación y edición para el mayor canal de ecommerce de Brasil, hoy con <strong>2,2 millones de suscriptores</strong>. Los videos más vistos que edité superan <strong>1,2 millones de vistas</strong> cada uno (total de cada video).",
     "views":"vistas en YouTube","views.t":"total del video, no solo de mi período",
     "s2.desc":"Vinhetas y animaciones para marcas e instituciones: tres piezas para <strong>Bradesco Seguros</strong>, apertura para <strong>FGV EMAp</strong> y campaña para <strong>Colégio Batista</strong>.",
@@ -1212,7 +1222,7 @@ const I18N = {
     "about.p2":"En los últimos años edité para <strong>Ecommerce na Prática</strong>, animé vinhetas para <strong>Bradesco Seguros</strong> y <strong>FGV EMAp</strong>, y dirigí videoclips y films de danza autorais. En la captación, mi lugar es cerca de las personas: <strong>escucha primero, cámara después</strong>. La danza y el plano-secuencia me enseñaron a filmar sin interrumpir lo que está pasando.",
     "about.p3":"Me gustan las fichas técnicas cortas y la conversación verdadera, sin juicio: tú explicas el proyecto, yo devuelvo <strong>un video que funciona y que se parece a ti</strong>",
     "about.sig":"<span class=tri>▸</span> Uriel Penna",
-    "contact.h2":"¿Tienes un proyecto <em data-plx='-0.2'>en la mesa?</em>",
+    "contact.h2":"¿Tienes un proyecto <em data-plx='-0.006'>en la mesa?</em>",
     "contact.p":"Cuéntame qué necesitas editar, animar o filmar. Respondo por WhatsApp, sin formularios ni intermediarios.",
     "contact.cta":"Escribir por WhatsApp",
     "contact.sign":"<b>Uriel Penna</b><span class=\"dot\"> · </span>editor & motion designer",
@@ -1358,6 +1368,56 @@ document.querySelectorAll('.frame[data-yt], .frame[data-vimeo]').forEach(f => {
   document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && lb.classList.contains('open')) close(); });
 })();
 
+// marquee da muralha guiado por scroll (neddev): base + boost, direção segue o scroll
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var rows=Array.prototype.slice.call(document.querySelectorAll('.client-rows .mt'));
+  if(!rows.length)return;
+  var lines=rows.map(function(r,i){
+    var dup=r.querySelector('.dup');
+    return {el:r,unit:dup?dup.offsetLeft:(r.scrollWidth/2),dir:i?1:-1,x:i?-260:0};
+  });
+  var visible=false,boost=0,dirSign=1,lastY=window.scrollY;
+  if(window.IntersectionObserver)new IntersectionObserver(function(es){visible=es[0].isIntersecting;},{rootMargin:'200px'}).observe(document.querySelector('.client-rows'));
+  window.addEventListener('scroll',function(){var y=window.scrollY,dy=y-lastY;lastY=y;if(dy!==0)dirSign=dy>0?1:-1;boost=Math.min(26,boost+Math.abs(dy)*.22);},{passive:true});
+  (function tick(){
+    if(visible){var v=(0.5+boost)*dirSign;boost*=.92;
+      lines.forEach(function(l){if(!l.unit)return;l.x+=v*l.dir;
+        if(l.x<=-l.unit)l.x+=l.unit;if(l.x>0)l.x-=l.unit;
+        l.el.style.transform='translateX('+l.x.toFixed(2)+'px)';});}
+    requestAnimationFrame(tick);
+  })();
+})();
+
+// PROTÓTIPO (só com ?wvw=1): palavra-por-palavra no manifesto do stats
+(function(){
+  if(location.search.indexOf('wvw=1')<0)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var h=document.querySelector('.stats h2');if(!h)return;
+  var spans=[];
+  function splitWords(node){
+    Array.prototype.slice.call(node.childNodes).forEach(function(ch){
+      if(ch.nodeType===3){
+        var frag=document.createDocumentFragment();
+        ch.textContent.split(/(\s+)/).forEach(function(part){
+          if(!part)return;
+          if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(part));}
+          else{var sp=document.createElement('span');sp.className='wvw';sp.textContent=part;sp.style.opacity='.16';sp.style.transition='opacity .12s linear';frag.appendChild(sp);spans.push(sp);}
+        });
+        node.replaceChild(frag,ch);
+      }else if(ch.nodeType===1&&ch.tagName!=='svg'){splitWords(ch);}
+    });
+  }
+  splitWords(h);
+  function paint(){
+    var r=h.getBoundingClientRect(),vh=window.innerHeight;
+    var v=1-Math.min(1,Math.max(0,(r.top-vh*0.12)/(vh*0.62)));
+    var kop=v*(spans.length+3)-1.5;
+    spans.forEach(function(sp,i){var t=Math.min(1,Math.max(0,kop-i));sp.style.opacity=(0.16+t*0.84).toFixed(3);});
+  }
+  addEventListener('scroll',function(){requestAnimationFrame(paint)},{passive:true});paint();
+})();
+
 // reveal on scroll
 var statsStrong=document.querySelector('.stats h2 strong');
 if(statsStrong){new IntersectionObserver(function(es,ob){es.forEach(function(en){if(en.isIntersecting){statsStrong.classList.add('drew');ob.disconnect();}});},{threshold:.55}).observe(statsStrong);}
@@ -1460,7 +1520,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(chk)}},
 var B=document.body,HD=document.querySelector('header'),CT=window.CSS&&CSS.supports&&CSS.supports('animation-timeline','scroll()');
 function S(x,f,ph){return .5+.5*Math.sin(6.2832*(x*f+ph))}
 function u(){t=false;var h=Math.max(1,d.scrollHeight-innerHeight),x=Math.min(1,Math.max(0,scrollY/h)),k=m.matches?.85:1;
-if(HD&&!CT)HD.style.setProperty('--hp',(r.matches?1:Math.min(1,Math.max(0,scrollY/240))).toFixed(3));var hk=1-.4*(r.matches?0:(1-Math.min(1,Math.max(0,scrollY/240))));B.style.setProperty('--ly',(r.matches?0:Math.sin(6.2832*x*1.5)*5).toFixed(2)+'vh');B.style.setProperty('--la',((.16+.165*S(x,2,0))*k*hk).toFixed(3));
+if(HD&&!CT)HD.style.setProperty('--hp',(r.matches?1:Math.min(1,Math.max(0,scrollY/240))).toFixed(3));var hk=1-.4*(r.matches?0:(1-Math.min(1,Math.max(0,scrollY/240))));B.style.setProperty('--ly',(r.matches?0:Math.sin(6.2832*x*1.5)*5).toFixed(2)+'vh');B.style.setProperty('--la',((.096+.099*S(x,2,0))*k*hk).toFixed(3));
 d.style.setProperty('--lc',((.14+.40*S(x,2.5,.35))*k*hk).toFixed(3));
 if(A&&P&&!r.matches){var b=A.getBoundingClientRect(),p=(b.top+b.height/2-innerHeight/2)/(innerHeight/2+b.height/2);p=Math.max(-1,Math.min(1,p));P.style.setProperty('--py',(p*-7).toFixed(2)+'%')}}
 addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',u);addEventListener('load',u);u()})()</script><script>(function(){var h=document.querySelector('section.lka .sec-title'),v=document.querySelector('section.lka .videos'),n=document.querySelector('section.lka .sec-num');if(!h||!v)return;function a(){if(innerWidth<=820){v.style.marginLeft='';v.style.marginRight='';return}v.style.marginLeft='0px';v.style.marginRight='0px';var d=h.getBoundingClientRect().left-v.getBoundingClientRect().left;v.style.marginLeft=Math.max(0,d)+'px';v.style.marginRight=Math.max(0,d)+'px'}a();addEventListener('resize',a);addEventListener('load',a);if(window.ResizeObserver&&n)new ResizeObserver(a).observe(n);new MutationObserver(a).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})()</script>
@@ -1513,6 +1573,8 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
   var heroH1=document.querySelector('.hero h1'),heroEm=heroH1?heroH1.querySelector('em'):null;
   if(heroH1)heroH1.style.willChange='transform';
   if(heroEm)heroEm.style.willChange='transform';
+  var heroSec=document.querySelector('.hero');
+  if(header)header.style.setProperty('--my',window.innerHeight+'px');
   var mqDesk=matchMedia('(min-width:721px)');
   var logo=document.createElement('img');
   logo.src=gl.currentSrc||gl.src;logo.alt='';logo.id='travelLogo';logo.setAttribute('aria-hidden','true');
@@ -1527,7 +1589,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
     headerH=(nav&&hb)?nav.offsetHeight*hb:header.offsetHeight;
     range=Math.max(1,gateH-headerH);
     if(rail){var rr=rail.getBoundingClientRect(),railTop=rr.top+sy;
-      var pStrip=(railTop-headerH)/range;pDock=Math.min(0.92,Math.max(0.3,pStrip-0.07));}
+      pDock=1;}
     logo.style.width=a0.width+'px';
     if(heroH1){var y=0,n=heroH1;while(n){y+=n.offsetTop;n=n.offsetParent}
       fadeStart=(H135-y)/(H135-gateH);
@@ -1539,7 +1601,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
     if(!sq)return;
     var vert=window.innerWidth<=900;
     sqOff=sqSteps.map(function(st){return vert?(st.offsetTop-7):(st.offsetLeft+5)});
-    sq._vert=vert;sq._dim=vert?sq.offsetHeight:sq.offsetWidth;sq._k=(sq._dim>0&&sqOff.length)?Math.min(1,(sqOff[sqOff.length-1]+12)/sq._dim):1;
+    sq._vert=vert;sq._dim=vert?sq.offsetHeight:sq.offsetWidth;sq._k=(sq._dim>0&&sqOff.length)?Math.min(1,sqOff[sqOff.length-1]/(0.92*sq._dim)):1;
   }
   function updateSq(){
     if(!sq)return;
@@ -1570,7 +1632,8 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
     /* curtain-v2: gate fica sticky atras do hero; esconde e pausa videos quando coberto */
     if(p>=1){gate.style.visibility='hidden';gate.querySelectorAll('video').forEach(function(v){if(!v.paused)v.pause();});}
     else{gate.style.visibility='visible';gate.querySelectorAll('video').forEach(function(v){if(v.paused){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}});}
-    if(header)header.classList.toggle('gating',p<1);
+    if(header){header.classList.toggle('gating',p<1);
+      if(heroSec){var ht2=heroSec.getBoundingClientRect().top;var my=Math.min(window.innerHeight,Math.max(0,ht2-headerH));header.style.setProperty('--my',my+'px');}}
     if(tag)tag.style.opacity=1-Math.min(1,p/0.45);
     var q=Math.min(1,Math.max(0,(p-fadeStart)/(1-fadeStart)));
     var qe=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
@@ -1594,6 +1657,44 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
   addEventListener('load',function(){spotCache=null;measure();measureSq();sCur=-1;kick()});
   if(mqDesk.addEventListener)mqDesk.addEventListener('change',kick);
   measure();measureSq();kick();
+})();
+</script>
+<script>
+/* count-up estilo timecode nos números do stats: roda de um valor baixo até o final conforme a página desce; termina com a sessão perto do meio da tela. reduced-motion: número final direto */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var sec=document.querySelector('section.stats');if(!sec)return;
+  var items=[];
+  function init(){
+    items=[];
+    sec.querySelectorAll('.r b').forEach(function(b){
+      var node=null;
+      for(var i=0;i<b.childNodes.length;i++){var n=b.childNodes[i];if(n.nodeType===3&&/\d/.test(n.data)){node=n;break;}}
+      if(!node)return;
+      var m=node.data.match(/^(.*?)([\d]+(?:[.,]\d+)?)(.*?)$/);
+      if(!m)return;
+      var sepM=m[2].match(/[.,]/);
+      var dec=sepM?m[2].split(/[.,]/)[1].length:0;
+      var fin=parseFloat(m[2].replace(',','.'));
+      b.style.fontVariantNumeric='tabular-nums';
+      items.push({node:node,pre:m[1],post:m[3],fin:fin,dec:dec,sep:sepM?sepM[0]:'',isYear:(dec===0&&fin>1900&&fin<2100)});
+    });
+  }
+  function fmt(it,v){var s=v.toFixed(it.dec);if(it.sep)s=s.replace('.',it.sep);return it.pre+s+it.post;}
+  function upd(){
+    var r=sec.getBoundingClientRect(),vh=window.innerHeight;
+    var p=(vh-r.top)/(vh*0.55);p=Math.min(1,Math.max(0,p));
+    var e=1-Math.pow(1-p,3);
+    items.forEach(function(it){
+      var start=it.isYear?it.fin-40:0;
+      it.node.data=fmt(it,p>=1?it.fin:start+(it.fin-start)*e);
+    });
+  }
+  init();upd();
+  var t=false;
+  addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(function(){t=false;upd();});}},{passive:true});
+  addEventListener('resize',upd,{passive:true});
+  document.documentElement.addEventListener('langchange',function(){init();upd();});
 })();
 </script>
 </body>
