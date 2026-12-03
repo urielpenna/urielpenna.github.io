@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script id="v3tiles">if(/[?&]tiles=10/.test(location.search)){document.documentElement.classList.add("tiles10");var _n=0;new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(el){if(el.nodeType===1&&el.classList&&el.classList.contains("tile")){var k=_n++%12;if([0,1,4,6,10].indexOf(k)<0)el.remove();}});});}).observe(document,{childList:true,subtree:true});}</script>
 <script>document.documentElement.classList.add("v3");if(/[?&]lite=1/.test(location.search))document.documentElement.classList.add("lite");</script>
+<style id="hdr-pre">html.v3:not(.hdr-ready) .menu-btn,html.v3:not(.hdr-ready) .langs,html.v3:not(.hdr-ready) .nav-links{visibility:hidden!important}</style>
 <title>Uriel Penna ▸ Editor de Vídeo & Motion Designer</title>
 <meta name="description" content="Edição e motion design para canais, marcas e artistas. Da mesa de montagem do Uriel Penna saíram vídeos com milhões de views, vinhetas para Bradesco Seguros e videoclipes autorais.">
 <meta property="og:title" content="Uriel Penna ▸ Editor de Vídeo & Motion Designer">
@@ -646,6 +647,7 @@ prog()});</script>
 <style id="footer-static">footer{position:relative!important;left:auto;right:auto;bottom:auto;visibility:visible!important}main#top{margin-bottom:0!important}footer .wrap{transform:none!important;display:grid;grid-template-columns:auto 1fr;column-gap:.7rem;row-gap:.55rem;align-items:center;justify-items:start}footer .wrap img{grid-column:1;grid-row:1}footer .wrap span{grid-column:2}</style>
 <style>@media(max-width:820px){section.reel{min-height:0;padding-bottom:0}.cta-strip{margin-top:40px}section.work.sp-t60{padding-top:40px}#stripReel{margin-bottom:56px}}</style>
 <style id="hero-rest-css">@media(max-width:720px){.stats.cov{margin-top:0}}</style>
+<script>(function(){function s(){var h=document.querySelector('.hero');if(!h)return;h.style.top=Math.min(0,Math.round(innerHeight-h.offsetHeight))+"px"}addEventListener("DOMContentLoaded",s);addEventListener("resize",s);addEventListener("load",s)})()</script>
 <style id="faq-anim-css">
 /* multi-accordion suave: abre/fecha com animacao de altura, multiplos abertos */
 :root{interpolate-size:allow-keywords}
@@ -2008,7 +2010,7 @@ if(/[?&]noblur=1/.test(q))d.classList.add('noblur');var late=/[?&]gb=late/.test(
 function f(){tk=false;var y=scrollY,end=window.__gateRange||(document.querySelector('.hero').getBoundingClientRect().top+y);
 function pr(a){var p=end>a?(y-a)/(end-a):1;return p<0?0:p>1?1:p}
 var p=pr(100),pb=pr(250),hr=document.querySelector('.hero').getBoundingClientRect().top,bh=innerWidth<=720?78:82,pf=late?Math.max(0,Math.min(1,(bh-100-hr)/100)):Math.max(0,Math.min(1,(bh-hr)/50));
-if(p!==last||pb!==lastb||pf!==lastf){last=p;lastb=pb;lastf=pf;d.style.setProperty('--rf',pf.toFixed(3));d.style.setProperty('--rv',p.toFixed(3));d.style.setProperty('--rb',pb.toFixed(3));d.classList.toggle('hdr-off',p<.02)}}
+if(p!==last||pb!==lastb||pf!==lastf){last=p;lastb=pb;lastf=pf;d.style.setProperty('--rf',pf.toFixed(3));d.style.setProperty('--rv',p.toFixed(3));d.style.setProperty('--rb',pb.toFixed(3));d.classList.toggle('hdr-off',p<.02);d.classList.add('hdr-ready')}}
 function r(){if(!tk){tk=true;requestAnimationFrame(f)}}
 addEventListener('scroll',r,{passive:true});addEventListener('resize',r);addEventListener('load',r);f();})();</script>
 <script id="v4-round5">(function(){
@@ -2100,7 +2102,7 @@ function split(node){
 function paint(){
   if(!built||rm.matches)return;
   var r=h2.getBoundingClientRect(),vh=innerHeight;
-  var p=1-Math.min(1,Math.max(0,(r.top-vh*0.5)/(vh*0.5)));
+  var p=1-Math.min(1,Math.max(0,(r.top-vh*0.62)/(vh*0.38)));
   var N=words.length;
   for(var i=0;i<N;i++){
     var lp=Math.min(1,Math.max(0,(p*(N+2)-i)/2));
