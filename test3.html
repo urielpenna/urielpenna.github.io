@@ -1796,7 +1796,7 @@ html.v3 #servicos.orbiting .svc-orbit.v3-off:hover{animation-play-state:paused}
 html.v3 #servicos.orbiting .orb-ring{animation:none;scale:1;transform:none}
 html.v3 #servicos.orbiting .orb-ring::before{inset:calc(50% - var(--R))}
 html.v3 #servicos.orbiting .orb-pos{animation:none;transform:none}
-html.v3 #servicos.orbiting .orb-pill{animation:none;position:absolute;top:50%;left:50%;translate:none;rotate:none;scale:1;width:min(13em,calc(100vw - 14.4px - 24px - 2 * var(--R)));width:min(17em,calc(2 * (50vw - 15px - var(--R) * abs(sin(calc(var(--a) + var(--ot)))))));max-width:none;box-sizing:border-box;font-size:.7rem;letter-spacing:.02em;padding:.55rem .5rem;line-height:1.3;white-space:normal;text-wrap:balance;text-align:center;
+html.v3 #servicos.orbiting .orb-pill{animation:none;position:absolute;top:50%;left:50%;translate:none;rotate:none;scale:1;width:min(13em,calc(100vw - 14.4px - 24px - 2 * var(--R)));width:min(17em,calc(2 * (50vw - 15px - var(--R) * abs(sin(calc(var(--a) + var(--ot)))))));max-width:calc(2 * (50vw - 8px - var(--R) * abs(sin(calc(var(--a) + var(--ot))))));box-sizing:border-box;font-size:.7rem;letter-spacing:.02em;padding:.55rem .5rem;line-height:1.3;white-space:normal;text-wrap:balance;text-align:center;
  transform:translate(-50%,-50%) rotate(calc(var(--a) + var(--ot))) translateY(calc(var(--R) * -1)) rotate(calc((var(--a) + var(--ot)) * -1))}
 html.v3 .stats .r strong,html.v3 .stats .r em,html.v3 .stats .r .sub{text-wrap:balance;overflow-wrap:normal}
 @media(max-width:720px){html.v3 .stats .r strong br{display:none}html.v3 .stats .r{column-gap:.8rem}html.v3 .stats .r strong{font-size:1.06rem;line-height:1.22}html.v3 .stats .r b{font-size:1.75rem}}
@@ -1878,5 +1878,21 @@ var p=pr(100),pb=pr(250);
 if(p!==last||pb!==lastb){last=p;lastb=pb;d.style.setProperty('--rv',p.toFixed(3));d.style.setProperty('--rb',pb.toFixed(3));d.classList.toggle('hdr-off',p<.02)}}
 function r(){if(!tk){tk=true;requestAnimationFrame(f)}}
 addEventListener('scroll',r,{passive:true});addEventListener('resize',r);addEventListener('load',r);f();})();</script>
+<script id="v3-pillfit">(function(){var pills=[].slice.call(document.querySelectorAll('#servicos .orb-pill'));if(!pills.length)return;
+function lines(p){var t=p.querySelector('span'),r=document.createRange();r.selectNodeContents(t);var tops={};[].forEach.call(r.getClientRects(),function(x){tops[Math.round(x.top/3)]=1});return Object.keys(tops).length}
+function maxLine(p){var t=p.querySelector('span'),r=document.createRange();r.selectNodeContents(t);var a=[].slice.call(r.getClientRects());return a.length?Math.max.apply(0,a.map(function(x){return x.right}))-Math.min.apply(0,a.map(function(x){return x.left})):0}
+function fit(){var o=document.querySelector('.svc-orbit');if(!o||!document.getElementById('servicos').classList.contains('orbiting')||getComputedStyle(o).display==='none')return;
+var R=parseFloat(getComputedStyle(o).getPropertyValue('--R'))||100,ext=2*(innerWidth/2-15-R);
+pills.forEach(function(p){p.style.width='max-content';p.style.maxWidth='none';var w1=Math.ceil(p.getBoundingClientRect().width)+1;
+if(p.dataset.wa==='svc1'&&w1<=ext+24){p.style.width=w1+'px';p.dataset.fit=1;return}
+var lo=60,hi=w1;for(var i=0;i<12;i++){var m=(lo+hi)/2;p.style.width=m+'px';if(lines(p)<=2)hi=m;else lo=m}
+p.style.width=Math.ceil(hi)+'px';
+var cs=getComputedStyle(p),pad=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+2,sp=p.querySelector('span').getBoundingClientRect().left-p.getBoundingClientRect().left;
+var w2=Math.ceil(maxLine(p)+sp+parseFloat(cs.paddingRight)+2);if(w2<hi){p.style.width=w2+'px';if(lines(p)>2)p.style.width=Math.ceil(hi)+'px'}
+p.dataset.fit=2});}
+var t;function go(){clearTimeout(t);t=setTimeout(fit,60)}
+addEventListener('resize',go);addEventListener('load',go);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-lang]'))setTimeout(fit,250)});
+new MutationObserver(go).observe(document.getElementById('servicos'),{attributes:true,attributeFilter:['class']});go();})();</script>
 </body>
           </html>
