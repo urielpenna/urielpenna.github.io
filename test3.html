@@ -1863,17 +1863,19 @@ html.v3 .clients .sub{width:calc(100% + .9rem);margin-inline:-.45rem;font-size:1
 })();
 </script>
 <style id="v3-hdr-reveal">
-html.v3{--rv:0}
+html.v3{--rv:0;--rb:0}
 html.v3 .menu-btn,html.v3 .langs{opacity:var(--rv);filter:blur(calc((1 - var(--rv)) * 6px))}
 html.v3.hdr-off .menu-btn,html.v3.hdr-off .langs{pointer-events:none;visibility:hidden}
 @media(min-width:721px){html.v3 .nav-links{opacity:var(--rv)!important;filter:blur(calc((1 - var(--rv)) * 6px))}html.v3.hdr-off .nav-links{pointer-events:none;visibility:hidden}}
-html.v3 header::before{opacity:var(--rv);will-change:opacity}
+html.v3 header::before{opacity:var(--rb,0);will-change:opacity}
 html.v3.noblur .menu-btn,html.v3.noblur .langs,html.v3.noblur .nav-links{filter:none}
 </style>
-<script>(function(){var d=document.documentElement,st=document.querySelector('section.stats'),q=location.search,tk=false,last=-1;
+<script>(function(){var d=document.documentElement,st=document.querySelector('section.stats'),q=location.search,tk=false,last=-1,lastb=-1;
 if(/[?&]noblur=1/.test(q))d.classList.add('noblur');
-function f(){tk=false;var y=scrollY,end=window.__gateRange||(document.querySelector('.hero').getBoundingClientRect().top+y),p=end>50?(y-50)/(end-50):1;p=p<0?0:p>1?1:p;
-if(p!==last){last=p;d.style.setProperty('--rv',p.toFixed(3));d.classList.toggle('hdr-off',p<.02)}}
+function f(){tk=false;var y=scrollY,end=window.__gateRange||(document.querySelector('.hero').getBoundingClientRect().top+y);
+function pr(a){var p=end>a?(y-a)/(end-a):1;return p<0?0:p>1?1:p}
+var p=pr(100),pb=pr(250);
+if(p!==last||pb!==lastb){last=p;lastb=pb;d.style.setProperty('--rv',p.toFixed(3));d.style.setProperty('--rb',pb.toFixed(3));d.classList.toggle('hdr-off',p<.02)}}
 function r(){if(!tk){tk=true;requestAnimationFrame(f)}}
 addEventListener('scroll',r,{passive:true});addEventListener('resize',r);addEventListener('load',r);f();})();</script>
 </body>
