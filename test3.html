@@ -1784,7 +1784,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
 html.lite .grain,html.lite .vig,html.lite #burn,html.lite .burn{display:none!important}
 @property --ot{syntax:'<angle>';inherits:true;initial-value:0deg}
 @keyframes v3ot{to{--ot:360deg}}
-@keyframes v3feather{0%,100%{translate:0 0;rotate:-3deg;scale:1}25%{translate:3px -7px;rotate:2deg;scale:1.03}50%{translate:0 -3px;rotate:4deg;scale:1.045}75%{translate:-3px 5px;rotate:-1deg;scale:1.015}}
+@keyframes v3feather{0%,100%{scale:.94;filter:drop-shadow(0 0 10px rgba(217,167,81,.07))}50%{scale:1.06;filter:drop-shadow(0 0 16px rgba(217,167,81,.75))}}
 /* 1. overflow-x: o anel da orbita gira e seus caixas rotacionados vazam a largura da viewport (o Chrome Android amplia o layout) */
 html.v3 #servicos{overflow-x:clip}
 html.v3 .wa-float.v3-early{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px)}
@@ -1799,7 +1799,7 @@ html.v3 #servicos.orbiting .orb-pos{animation:none;transform:none}
 html.v3 #servicos.orbiting .orb-pill{animation:none;position:absolute;top:50%;left:50%;translate:none;rotate:none;scale:1;width:min(13em,calc(100vw - 14.4px - 24px - 2 * var(--R)));max-width:none;box-sizing:border-box;font-size:.72rem;letter-spacing:.04em;padding:.55rem .6rem;line-height:1.3;white-space:normal;text-wrap:balance;text-align:center;
  transform:translate(-50%,-50%) rotate(calc(var(--a) + var(--ot))) translateY(calc(var(--R) * -1)) rotate(calc((var(--a) + var(--ot)) * -1))}
 html.v3 #servicos.orbiting .orb-pill::before{margin-right:.3rem}
-html.v3 #servicos.orbiting .orb-core img{height:68px;animation:v3feather 4.6s ease-in-out infinite;transform-origin:50% 70%}
+html.v3 #servicos.orbiting .orb-core img{height:68px;animation:v3feather 3.2s ease-in-out infinite;transform-origin:50% 50%;rotate:0deg;translate:none}
 html.v3 .menu-btn{animation-name:hdrItem}
 html.v3 footer .wrap{font-size:.75rem;letter-spacing:.08em;gap:.7rem 1rem}
 html.v3 footer .wrap>span:last-child{flex-basis:100%;text-align:left;margin:0;padding:0}
