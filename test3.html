@@ -550,7 +550,9 @@ figcaption .m{font-size:.94rem}
 .gate-tag,.hero .hero-name{font-weight:700;text-shadow:0 0 10px rgba(232,190,140,.11),0 0 2px rgba(232,190,140,.15)}
 </style>
 <style id="rotword">
-.gate-tag{display:inline-flex;align-items:center;gap:.5em}
+.gate-tag{--fs:2.45rem;--lw:519px;font-size:var(--fs)!important;letter-spacing:.12em!important;left:calc(50% - .1175 * var(--lw) - .6975 * var(--fs))!important;transform:none!important;display:inline-flex;align-items:center;gap:.35em}
+@media(max-width:720px){.gate-tag{--fs:1.12rem;--lw:311.4px;letter-spacing:.06em!important}}
+.gate-tag .tri{display:inline-block;width:.9em;text-align:center;margin:0}
 .gate-tag .rw-box{position:relative;display:inline-block;height:1.5em;overflow:hidden;transition:width .55s cubic-bezier(.6,0,.2,1);vertical-align:middle}
 .gate-tag .rw-w{position:absolute;left:0;top:0;line-height:1.5em;white-space:nowrap;opacity:0;transform:translateY(100%);filter:blur(5px);transition:transform .6s cubic-bezier(.6,0,.2,1),opacity .45s ease,filter .6s ease}
 .gate-tag .rw-w.is-on{opacity:1;transform:none;filter:none}
