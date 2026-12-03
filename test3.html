@@ -549,7 +549,8 @@ figcaption .m{font-size:.94rem}
 /* fonte pequena do inicio: bold 700 + leve glow (aprovado) */
 .gate-tag,.hero .hero-name{font-weight:700;text-shadow:0 0 10px rgba(232,190,140,.11),0 0 2px rgba(232,190,140,.15)}
 </style>
-<style id="how-pad">@media(max-width:900px){section.how{padding-top:max(56px,calc(50svh - 122px))}}</style>
+<style id="how-pad">@media(max-width:900px){section.how{padding-top:max(56px,calc(50svh - 122px));padding-bottom:max(10rem,46svh)}.avail{margin-top:calc(2.2rem + 20px)}}</style>
+<style id="about-curtain">@media(max-width:900px) and (prefers-reduced-motion:no-preference){.curtain-about{position:relative;z-index:4;margin-top:-104svh}.curtain-about::after{content:"";display:block;height:130svh}.curtain-about>section.about{position:sticky;top:0;z-index:4;overflow:clip}}</style>
 <style id="rotword">
 .gate-tag{--fs:2.45rem;--lw:519px;font-size:var(--fs)!important;letter-spacing:.12em!important;left:calc(50% - .1175 * var(--lw) - .6975 * var(--fs))!important;transform:none!important;display:inline-flex;align-items:center;gap:.35em}
 @media(max-width:720px){.gate-tag{--fs:1.12rem;--lw:311.4px;letter-spacing:.06em!important}}
@@ -1026,7 +1027,7 @@ section.contact{background:var(--bg)}
       <p class="avail reveal"><i></i><span data-i18n="how.avail">Agenda aberta para novos projetos · resposta direta no WhatsApp</span></p>
     </div>
   </section></div>
-  <section class="about" id="sobre">
+  <div class="curtain-about"><section class="about" id="sobre">
     <div class="wrap about-grid">
       <figure class="about-photo"><img id="aboutPhoto" src="1-about-original.jpg" width="653" height="1200" loading="lazy" alt="Retrato de Uriel Penna sorrindo, com cachos e bigode, de óculos escuros, com o mar ao fundo"></figure>
       <div class="reveal">
@@ -1037,7 +1038,7 @@ section.contact{background:var(--bg)}
         <p class="sig" data-i18n-html="about.sig"><span class=tri>▸</span> Uriel Penna</p>
       </div>
     </div>
-  </section>
+  </section></div>
   <section class="faq" aria-label="Perguntas frequentes">
     <div class="wrap">
       <div class="reel-head reveal">
@@ -1561,6 +1562,7 @@ var amp = reduced ? 0 : 1;
       ev.preventDefault();
       history.pushState(null, '', id);
       var target = el ? Math.max(0, el.getBoundingClientRect().top + window.scrollY - 72) : 0;
+      if (id === '#sobre' && matchMedia('(max-width:900px)').matches && !reducedQ.matches){ var hw=document.querySelector('section.how'); if(hw){ var hy=0,hn=hw; while(hn){hy+=hn.offsetTop;hn=hn.offsetParent} target = hy + hw.offsetHeight + 30; } }
       if (reducedQ.matches){ window.scrollTo({top:target, behavior:'instant'}); return; }
       cancel();
       var start = window.scrollY, dist = target - start;
@@ -1986,5 +1988,9 @@ addEventListener('resize',go);addEventListener('load',go);if(document.fonts&&doc
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-lang]'))setTimeout(fit,250)});
 new MutationObserver(go).observe(document.getElementById('servicos'),{attributes:true,attributeFilter:['class']});go();})();</script>
 <script id="cm-pin">(function(){var w=document.querySelector('section.work.curtain-base');if(!w)return;function f(){w.style.setProperty('--wh',w.offsetHeight+'px');var t=w.querySelector('.sec-title');if(t){var o=0,e=t;while(e&&e!==w){o+=e.offsetTop;e=e.offsetParent}w.style.setProperty('--pt',Math.min(0,Math.round(90-o-39))+'px');w._to=o;var pt=Math.min(0,Math.round(90-o-39));w.style.setProperty('--cmx',Math.round(innerHeight*1.12-(pt+w.offsetHeight))+'px')}}f();if(window.ResizeObserver)new ResizeObserver(f).observe(w);addEventListener('resize',f);addEventListener('load',f)})();</script>
+<script id="how-lift">(function(){var how=document.querySelector('section.how');if(!how)return;var mq=matchMedia('(max-width:900px)'),rm=matchMedia('(prefers-reduced-motion: reduce)'),t=false;
+function tp(el){var y=0,n=el;while(n){y+=n.offsetTop;n=n.offsetParent}return y}
+function u(){t=false;if(!mq.matches||rm.matches){how.style.transform='';return}var eh=tp(how)+how.offsetHeight,sy=scrollY,vh=innerHeight,s=eh-vh,k=Math.min(1,Math.max(0,(sy-s)/vh));how.style.transform=k>0?('translateY('+(-0.35*k*vh).toFixed(1)+'px)'):''}
+addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',u);addEventListener('load',u);u()})()</script>
 </body>
           </html>
