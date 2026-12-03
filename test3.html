@@ -402,7 +402,7 @@ body.lb-open{overflow:hidden}
   @media(min-width:721px){.nav-links{animation-name:hdrMid}}
 }
 </style>
-<style id="hero-rhythm">@media(max-width:720px){.hero{min-height:0!important;padding-top:7.9rem!important;padding-bottom:calc(6.5rem + 60px)!important}.hero h1{margin:0 0 2.1rem!important;line-height:1.12!important}.hero h1 em{margin-top:.5rem!important}.hero .cta-row{margin-top:calc(2.4rem + 20px)!important;margin-bottom:0!important;gap:1.1rem!important}.hero .scroll-cue{bottom:1.2rem!important}}</style>
+<style id="hero-rhythm">@media(max-width:720px){.hero{min-height:0!important;padding-top:4.6rem!important;padding-bottom:calc(.8rem + 8px)!important}.hero h1{margin:0 0 1rem!important;line-height:1.12!important}.hero h1 em{margin-top:.4rem!important}.hero .cta-row{margin-top:calc(.8rem + 8px)!important;margin-bottom:0!important;gap:1.1rem!important}.hero .scroll-cue{bottom:1.2rem!important}}@media(max-width:720px) and (max-height:700px){.hero h1{font-size:8.8vw!important}.hero h1 em{font-size:5.6vw!important}.hero p{line-height:1.55}}</style>
 <style id="hybrid-sections">
 .services .reel-head{margin-bottom:0}
 .svc-index{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem}
@@ -2102,7 +2102,7 @@ function split(node){
 function paint(){
   if(!built||rm.matches)return;
   var r=h2.getBoundingClientRect(),vh=innerHeight;
-  var p=1-Math.min(1,Math.max(0,(r.top-vh*0.62)/(vh*0.38)));
+  var p=1-Math.min(1,Math.max(0,(r.top-vh*0.7)/(vh*0.48)));
   var N=words.length;
   for(var i=0;i<N;i++){
     var lp=Math.min(1,Math.max(0,(p*(N+2)-i)/2));
