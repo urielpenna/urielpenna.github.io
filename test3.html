@@ -1681,7 +1681,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
     if(!sq)return;
     var r=sq.getBoundingClientRect(),vh=window.innerHeight;
     if(r.top>vh)return;
-    var sec=sq.closest('section')||sq.parentNode,dd=sec.getBoundingClientRect().bottom-r.top,endTop=90-dd,prog=(vh-r.top)/Math.max(1,vh-endTop);
+    var lb=sqSteps[sqSteps.length-1].getBoundingClientRect().bottom-r.top,endTop=.7*vh-lb,prog=(vh-r.top)/Math.max(1,vh-endTop);
     prog=Math.min(1,Math.max(0,prog));
     var sqk=prog;
     sq.style.setProperty('--sqp',sqk.toFixed(4));
