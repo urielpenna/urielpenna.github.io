@@ -526,7 +526,7 @@ html[lang="es"] .gate-tag::after{content:"EDITOR DE VIDEO â–¸ MOTION DESIGNER â–
 .gate{position:sticky;top:0;z-index:1}
 .hero{position:sticky;top:min(0px,calc(100svh - 100%));z-index:2;background:var(--bg)}
 section.stats{position:relative;z-index:3}
-section.work.curtain-base{position:sticky;top:min(0px,calc(100% - var(--wh,1000px)));z-index:3;margin-bottom:var(--cmx,20svh)!important}
+section.work.curtain-base{position:sticky;top:var(--pt,min(0px,calc(100% - var(--wh,1000px))));z-index:3;margin-bottom:var(--cmx,20svh)!important}
 section.clients{position:sticky;top:min(0px,calc(100svh - 100%));z-index:4}
 section.how{position:relative;z-index:5;background:var(--bg)}
 section.about,section.faq,section.contact{position:relative;z-index:5}
@@ -1677,8 +1677,8 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
     sqOff=sqSteps.map(function(st){return vert?(st.offsetTop-7):(st.offsetLeft+5)});
     sq._vert=vert;sq._dim=vert?sq.offsetHeight:sq.offsetWidth;sq._k=(sq._dim>0&&sqOff.length)?Math.min(1,sqOff[sqOff.length-1]/(0.92*sq._dim)):1;
   }
-  function tcFmt(v){var f=Math.floor(v)%30;return '00:00:'+(f<10?'0':'')+f}
-  function tcGo(st,on){var n=st.querySelector('b.n');if(!n)return;var T=(+n.getAttribute('data-t')||0)/1000,goal=on&&T>0?60+T:0;if(n._g===goal)return;n._g=goal;var from=n._v||0,t0=performance.now(),D=Math.max(300,Math.abs(goal-from)/(60+T)*1300);if(n._r)cancelAnimationFrame(n._r);(function f(now){var k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);n._v=from+(goal-from)*e;n.textContent=tcFmt(k>=1?goal:n._v);if(k<1)n._r=requestAnimationFrame(f)})(t0)}
+  function tcFmt(v){v=Math.floor(v);var m=Math.floor(v/1800),s2=Math.floor(v/30)%60,f=v%30,p=function(x){return (x<10?'0':'')+x};return p(m)+':'+p(s2)+':'+p(f)}
+  function tcGo(st,on){var n=st.querySelector('b.n');if(!n)return;var T=(+n.getAttribute('data-t')||0)/1000*30,goal=on?T:0;if(n._g===goal)return;n._g=goal;var from=n._v||0,t0=performance.now(),D=T?Math.max(300,Math.abs(goal-from)/T*1300):300;if(n._r)cancelAnimationFrame(n._r);(function f(now){var k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);n._v=from+(goal-from)*e;n.textContent=tcFmt(k>=1?goal:n._v);if(k<1)n._r=requestAnimationFrame(f)})(t0)}
   function updateSq(){
     if(!sq)return;
     var r=sq.getBoundingClientRect(),vh=window.innerHeight;
@@ -1691,7 +1691,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
       var tc=tcs[tcs.length-1],endTop=Y0-tc,pr=(vh-r.top)/Math.max(1,vh-endTop),lastOff=Math.max(1,sqOff[sqOff.length-1]);
       head=pr*lastOff-(sq._vert?0:0);
     }
-    var now=performance.now(),on0=head>=0;
+    var now=performance.now(),on0=(Y0-15-r.top)>=0;
     if(on0){if(sq._t0==null)sq._t0=now}else sq._t0=null;
     var gate=on0?Math.min(1,Math.max(0,(now-sq._t0-800)/250)):0;
     if(on0&&gate<1&&!sq._raf){sq._raf=requestAnimationFrame(function(){sq._raf=0;updateSq()})}
@@ -1968,6 +1968,6 @@ var t;function go(){clearTimeout(t);t=setTimeout(fit,60)}
 addEventListener('resize',go);addEventListener('load',go);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-lang]'))setTimeout(fit,250)});
 new MutationObserver(go).observe(document.getElementById('servicos'),{attributes:true,attributeFilter:['class']});go();})();</script>
-<script id="cm-pin">(function(){var w=document.querySelector('section.work.curtain-base');if(!w)return;function f(){w.style.setProperty('--wh',w.offsetHeight+'px')}f();if(window.ResizeObserver)new ResizeObserver(f).observe(w);addEventListener('resize',f);addEventListener('load',f)})();</script>
+<script id="cm-pin">(function(){var w=document.querySelector('section.work.curtain-base');if(!w)return;function f(){w.style.setProperty('--wh',w.offsetHeight+'px');var t=w.querySelector('.sec-title');if(t){var o=0,e=t;while(e&&e!==w){o+=e.offsetTop;e=e.offsetParent}w.style.setProperty('--pt',Math.min(0,Math.round(90-o-39))+'px');w._to=o;var pt=Math.min(0,Math.round(90-o-39));w.style.setProperty('--cmx',Math.round(innerHeight*1.12-(pt+w.offsetHeight))+'px')}}f();if(window.ResizeObserver)new ResizeObserver(f).observe(w);addEventListener('resize',f);addEventListener('load',f)})();</script>
 </body>
           </html>
