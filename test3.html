@@ -628,14 +628,20 @@ section.contact{background:var(--bg)}
 var turnOn=function(){av.classList.add('on');av.classList.add('glow')};
 if(!last||matchMedia('(prefers-reduced-motion: reduce)').matches){turnOn();return}
 var sq=document.querySelector('.sq');
-var go=function(){av.classList.toggle('on',last.classList.contains('lit'))};
 var done=false,vis=false;
 var upd=function(){av.classList.toggle('glow',done&&vis)};
-var full=function(){if(sq)done=parseFloat(sq.style.getPropertyValue('--sqp'))>=0.999;upd()};
+/* botao aparece no MEIO do ultimo segmento da barra; glow so quando a barra conclui */
+var prog=function(){if(!sq)return;
+ var vert=window.innerWidth<=900;
+ var off=vert?(last.offsetTop-7):(last.offsetLeft+5),dim=vert?sq.offsetHeight:sq.offsetWidth;
+ var mid=dim>0?((off/dim)+1)/2:1;
+ var p=parseFloat(sq.style.getPropertyValue('--sqp'))||0;
+ done=p>=0.999;
+ av.classList.toggle('on',p>=mid);
+ upd()};
 if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(en){vis=en.isIntersecting;upd()})},{threshold:.15}).observe(av);
-new MutationObserver(go).observe(last,{attributes:true,attributeFilter:['class']});
-if(sq)new MutationObserver(full).observe(sq,{attributes:true,attributeFilter:['style']});
-go();full()});</script>
+if(sq)new MutationObserver(prog).observe(sq,{attributes:true,attributeFilter:['style']});
+prog()});</script>
 <style id="footer-static">footer{position:relative!important;left:auto;right:auto;bottom:auto;visibility:visible!important}main#top{margin-bottom:0!important}footer .wrap{transform:none!important;display:grid;grid-template-columns:auto 1fr;column-gap:.7rem;row-gap:.55rem;align-items:center;justify-items:start}footer .wrap img{grid-column:1;grid-row:1}footer .wrap span{grid-column:2}</style>
 <style>@media(max-width:820px){section.reel{min-height:0;padding-bottom:0}.cta-strip{margin-top:40px}section.work.sp-t60{padding-top:40px}#stripReel{margin-bottom:56px}}</style>
 <style id="hero-rest-css">@media(max-width:720px){.stats.cov{margin-top:45svh}}</style>
@@ -1884,6 +1890,10 @@ html.v3 #servicos{overflow-x:clip}
 @media(max-width:720px){html.v3 #servicos{min-height:100svh;display:flex;flex-direction:column;justify-content:center}}
 @media(max-width:720px){#showreel .reel-head{gap:.5rem 0}#showreel .reel-head .sec-num{padding-bottom:0}}
 html.v3 .wa-float.v3-early{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px)}
+/* entrada com animacao garantida (a transicao de classe as vezes era pulada no scroll e o botao "entrava seco") */
+.wa-float:not(.is-hidden):not(.v3-early){animation:waIn .3s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes waIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.wa-float:not(.is-hidden):not(.v3-early){animation:none}}
 @media(max-width:720px){
 html.v3 #servicos.orbiting .svc-orbit{width:min(280px,80vw);aspect-ratio:1;margin:1.6rem auto 0;--R:clamp(86px,25vw,100px);animation:v3ot 52s linear infinite}
 html.v3 #servicos.orbiting .svc-orbit.v3-off{animation-play-state:paused}
