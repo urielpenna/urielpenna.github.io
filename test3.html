@@ -644,7 +644,7 @@ if(sq)new MutationObserver(prog).observe(sq,{attributes:true,attributeFilter:['s
 prog()});</script>
 <style id="footer-static">footer{position:relative!important;left:auto;right:auto;bottom:auto;visibility:visible!important}main#top{margin-bottom:0!important}footer .wrap{transform:none!important;display:grid;grid-template-columns:auto 1fr;column-gap:.7rem;row-gap:.55rem;align-items:center;justify-items:start}footer .wrap img{grid-column:1;grid-row:1}footer .wrap span{grid-column:2}</style>
 <style>@media(max-width:820px){section.reel{min-height:0;padding-bottom:0}.cta-strip{margin-top:40px}section.work.sp-t60{padding-top:40px}#stripReel{margin-bottom:56px}}</style>
-<style id="hero-rest-css">@media(max-width:720px){.stats.cov{margin-top:45svh}}</style>
+<style id="hero-rest-css">@media(max-width:720px){.hero{position:relative;top:auto}.stats.cov{margin-top:0}}</style>
 <style id="faq-anim-css">
 /* multi-accordion suave: abre/fecha com animacao de altura, multiplos abertos */
 :root{interpolate-size:allow-keywords}
@@ -1869,7 +1869,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
   var hero=document.querySelector('.hero'),stats=document.querySelector('.stats'),heroB=1000;
   function mH(){heroB=stats?stats.getBoundingClientRect().top+window.scrollY:1000;}
   function gateH(){var off=window.scrollY>heroB+0.1*window.innerHeight;if(off&&!v.paused){v.pause();}else if(!off&&v.paused){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}
-    if(hero&&window.innerWidth<=720){var vh=window.innerHeight,p=Math.min(1,Math.max(0,(window.scrollY-(heroB-vh))/vh));hero.style.transform='translateY('+(-0.18*p*vh)+'px)';}}
+    }
   addEventListener('scroll',gateH,{passive:true});
   addEventListener('resize',mH,{passive:true});
   addEventListener('load',function(){mH();gateH();});
