@@ -1611,7 +1611,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
   var rail=document.querySelector('.loop-rail');
   var gateVids=Array.prototype.slice.call(gate.querySelectorAll('video'));
   var heroH1=document.querySelector('.hero h1'),heroEm=heroH1?heroH1.querySelector('em'):null;
-  if(heroH1)heroH1.style.willChange='transform';
+  /* h1 sem parallax nem will-change: bug do título sumindo no POCO */
   if(heroEm)heroEm.style.willChange='transform';
   var heroSec=document.querySelector('.hero');
   var mqDesk=matchMedia('(min-width:721px)');
@@ -1707,7 +1707,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
     logo.style.left=a0.left+'px';logo.style.top=a0.top+'px';
     logo.style.transform='translate('+((b.left-a0.left)*e)+'px,'+((b.top-a0.top)*e)+'px) scale('+s+')';}
     var ph=Math.min(sCur,700);
-    if(heroH1)heroH1.style.transform='translateY('+(ph*0.055)+'px)';
+    /* h1 parallax removido */
     if(heroEm)heroEm.style.transform='translateY('+(-ph*0.033)+'px)';
     updateSq();
     if(sCur!==sT)rafId=requestAnimationFrame(frame);
