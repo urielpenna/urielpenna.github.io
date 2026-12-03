@@ -1960,11 +1960,14 @@ html.v3 .clients .sub{width:calc(100% + .9rem);margin-inline:-.45rem;font-size:1
     function fmt(it,v){var s=v.toFixed(it.dec);if(it.sep)s=s.replace('.',it.sep);return it.pre+s+it.post;}
     function run(it){var s0=it.yr?it.fin-40:0,t0=performance.now(),D=1400;
       (function f(t){var p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);it.node.data=fmt(it,p>=1?it.fin:s0+(it.fin-s0)*e);if(p<1)requestAnimationFrame(f);else it.done=true;})(t0);}
-    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;
-      var it=its.filter(function(x){return x.b===en.target})[0];if(it&&!it.done&&!it.run){it.run=true;io.unobserve(en.target);run(it);}});},{threshold:.6,rootMargin:'0px 0px -8% 0px'});
-    function setup(){mk();its.forEach(function(it){it.node.data=fmt(it,it.yr?it.fin-40:0);io.observe(it.b);});}
+    var started=false;
+    window.__statsCountStart=function(){maybeStart()};
+    function maybeStart(){if(started||window.__mesaP===undefined)return;
+      if(window.__mesaP<0||(window.__statsFillP||0)>=window.__mesaP){started=true;its.forEach(function(it){if(!it.run){it.run=true;run(it);}});}}
+    function setup(){mk();its.forEach(function(it){it.node.data=fmt(it,it.yr?it.fin-40:0);});maybeStart();}
     setup();
-    R.addEventListener('langchange',function(){io.disconnect();mk();its.forEach(function(it){it.node.data=fmt(it,it.fin);it.done=true;});});
+    addEventListener('scroll',maybeStart,{passive:true});addEventListener('resize',maybeStart,{passive:true});
+    R.addEventListener('langchange',function(){started=true;mk();its.forEach(function(it){it.node.data=fmt(it,it.fin);it.done=true;});});
   }
   /* 4. videos dos cards/aberturas: tocam so quando visiveis (max 4 ao mesmo tempo); pausam fora da tela */
   var vs=[].slice.call(document.querySelectorAll('video')).filter(function(v){return v.loop&&v.muted&&!v.classList.contains('hero-bg')&&!v.closest('.loop-rail');});
@@ -2083,7 +2086,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
 var rm=matchMedia('(prefers-reduced-motion: reduce)');
 var h2=document.querySelector('.stats .intro h2'),stStrong=h2&&h2.querySelector('strong');
 var svgPath=stStrong?stStrong.querySelector('svg path'):null;
-var words=[],reds=[],redLast=-1,built=false;
+var words=[],reds=[],redLast=-1,built=false,mesaIdx=-1;
 window.__statsFillOn=0;
 function split(node){
   Array.prototype.slice.call(node.childNodes).forEach(function(ch){
@@ -2104,7 +2107,7 @@ function split(node){
 function paint(){
   if(!built||rm.matches)return;
   var r=h2.getBoundingClientRect(),vh=innerHeight;
-  var p=1-Math.min(1,Math.max(0,(r.top-vh*0.33)/(vh*0.45)));
+  var p=1-Math.min(1,Math.max(0,(r.top-vh*0.33)/(vh*0.45)));window.__statsFillP=p;if(window.__statsCountStart)window.__statsCountStart();
   var N=words.length;
   for(var i=0;i<N;i++){
     var lp=Math.min(1,Math.max(0,(p*(N+2)-i)/2));
@@ -2119,13 +2122,14 @@ function paint(){
     if(svgPath._q!==q){svgPath._q=q;svgPath.style.strokeDashoffset=(1-q).toFixed(3)}
   }
 }
-if(h2&&!rm.matches){split(h2);built=true;redLast=reds.length?words.indexOf(reds[reds.length-1]):-1;window.__statsFillOn=1}
+function mesaCalc(){mesaIdx=-1;for(var i=0;i<words.length;i++){if(words[i].textContent==='mesa'){mesaIdx=i;break}}window.__mesaP=mesaIdx>=0?(mesaIdx+1)/(words.length+2):-1}
+if(h2&&!rm.matches){split(h2);built=true;redLast=reds.length?words.indexOf(reds[reds.length-1]):-1;mesaCalc();window.__statsFillOn=1}
 var tk=false;
 function u(){tk=false;paint()}
 addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(u)}},{passive:true});
 addEventListener('resize',paint);
 addEventListener('load',paint);
-document.documentElement.addEventListener('langchange',function(){if(!rm.matches){words=[];reds=[];split(h2);redLast=reds.length?words.indexOf(reds[reds.length-1]):-1;stStrong=h2.querySelector('strong');svgPath=stStrong?stStrong.querySelector('svg path'):null;paint()}});
+document.documentElement.addEventListener('langchange',function(){if(!rm.matches){words=[];reds=[];split(h2);redLast=reds.length?words.indexOf(reds[reds.length-1]):-1;mesaCalc();stStrong=h2.querySelector('strong');svgPath=stStrong?stStrong.querySelector('svg path'):null;paint()}});
 paint();
 })()</script>
 </body>
