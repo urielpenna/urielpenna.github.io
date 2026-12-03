@@ -2060,7 +2060,7 @@ function paint(){
     for(var k=0;k<ci.length;k++){var it=ci[k];var s0=it.yr?it.fin-40:0;var s=window.__countFmt(it,cp>=1?it.fin:s0+(it.fin-s0)*cp);if(it._s!==s){it._s=s;it.node.data=s}}
   }
 }
-function mesaCalc(){mesaIdx=-1;for(var i=0;i<words.length;i++){if(words[i].textContent==='mesa'){mesaIdx=i;break}}window.__mesaP=mesaIdx>=0?(mesaIdx+1)/(words.length+2):-1}
+function mesaCalc(){mesaIdx=-1;for(var i=0;i<words.length;i++){if(words[i].textContent==='inscritos'){mesaIdx=i;break}}window.__mesaP=mesaIdx>=0?mesaIdx/(words.length+2):-1}
 if(h2&&!rm.matches){split(h2);built=true;redLast=reds.length?words.indexOf(reds[reds.length-1]):-1;mesaCalc();window.__statsFillOn=1}
 var tk=false;
 function u(){tk=false;paint()}
