@@ -526,7 +526,7 @@ html[lang="es"] .gate-tag::after{content:"EDITOR DE VIDEO â–¸ MOTION DESIGNER â–
 .gate{position:sticky;top:0;z-index:1}
 .hero{position:sticky;top:min(0px,calc(100svh - 100%));z-index:2;background:var(--bg)}
 section.stats{position:relative;z-index:3}
-section.work.curtain-base{position:sticky;top:min(0px,calc(100svh - 100% - var(--cmx,20svh)));z-index:3;margin-bottom:var(--cmx,20svh)!important}
+section.work.curtain-base{position:sticky;top:min(0px,calc(100% - var(--wh,1000px)));z-index:3;margin-bottom:var(--cmx,20svh)!important}
 section.clients{position:sticky;top:min(0px,calc(100svh - 100%));z-index:4}
 section.how{position:relative;z-index:5;background:var(--bg)}
 section.about,section.faq,section.contact{position:relative;z-index:5}
@@ -1963,5 +1963,6 @@ var t;function go(){clearTimeout(t);t=setTimeout(fit,60)}
 addEventListener('resize',go);addEventListener('load',go);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-lang]'))setTimeout(fit,250)});
 new MutationObserver(go).observe(document.getElementById('servicos'),{attributes:true,attributeFilter:['class']});go();})();</script>
+<script id="cm-pin">(function(){var w=document.querySelector('section.work.curtain-base');if(!w)return;function f(){w.style.setProperty('--wh',w.offsetHeight+'px')}f();if(window.ResizeObserver)new ResizeObserver(f).observe(w);addEventListener('resize',f);addEventListener('load',f)})();</script>
 </body>
           </html>
