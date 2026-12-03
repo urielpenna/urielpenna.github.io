@@ -1683,11 +1683,15 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
     if(!sq)return;
     var r=sq.getBoundingClientRect(),vh=window.innerHeight;
     if(r.top>vh)return;
-    var lb=sqSteps[sqSteps.length-1].getBoundingClientRect().bottom-r.top,endTop=.7*vh-lb,prog=(vh-r.top)/Math.max(1,vh-endTop);
-    prog=Math.min(1,Math.max(0,prog));
-    var sqk=prog;
-    sq.style.setProperty('--sqp',sqk.toFixed(4));
-    var len=sq._dim*sqk;
+    var LEAD=150,Y0=.5*vh+LEAD,tcs=sqSteps.map(function(st){var n=st.querySelector('b.n'),p=st.querySelector('p');return st.offsetTop+(n.offsetTop+p.offsetTop+p.offsetHeight)/2}),len;
+    if(sq._vert){
+      var d=0;for(var k=0;k<tcs.length;k++)d+=tcs[k]-sqOff[k];d/=tcs.length;
+      len=Math.min(sq._dim,Math.max(0,Y0-d-r.top));
+    }else{
+      var tc=tcs[tcs.length-1],endTop=Y0-tc,pr=(vh-r.top)/Math.max(1,vh-endTop),lastOff=Math.max(1,sqOff[sqOff.length-1]);
+      len=Math.min(sq._dim,Math.max(0,pr*lastOff));
+    }
+    sq.style.setProperty('--sqp',(sq._dim?len/sq._dim:0).toFixed(4));
     for(var i=0;i<sqSteps.length;i++){var on=len>=sqOff[i];sqSteps[i].classList.toggle('lit',on);tcGo(sqSteps[i],on)}
   }
   function spotRect(){
