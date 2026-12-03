@@ -479,7 +479,7 @@ body.lb-open{overflow:hidden}
 .sq .step:not(.lit):not(:first-child)>b.n,.sq .step:not(.lit):not(:first-child)>h3,.sq .step:not(.lit):not(:first-child)>p{opacity:0;transform:translateY(14px);transition-delay:0s}
 .sq::after{z-index:0;box-shadow:0 0 4px .5px rgba(232,120,60,.35),0 0 9px 1.5px rgba(200,90,112,.19)}
 .sq .step::before{z-index:1}
-.sq .step b.n{font-size:.75rem;letter-spacing:.14em}
+.sq .step b.n{font-variant-numeric:tabular-nums;font-size:.75rem;letter-spacing:.14em}
 .sq .step h3{font-family:var(--serif);font-weight:400;font-size:1.65rem;line-height:1.1;margin:.4rem 0 .5rem}
 .sq .step p{font-size:1rem;line-height:1.55}
 @media(max-width:900px){.sq{grid-template-columns:1fr;gap:1.6rem;padding-left:2.2rem}.sq::before{left:8px;top:12px;width:2px;height:calc(100% - 24px)}.sq::after{left:8px;top:12px;width:2px;height:100%;transform:scaleY(var(--sqp,0));transform-origin:center top}.sq .step{padding:0 0 0 .6rem}.sq .step::before{left:calc(-2.2rem - 2px);top:.3rem}}
@@ -1008,10 +1008,10 @@ section.contact{background:var(--bg)}
         <h2 class="sec-title" data-i18n="how.t">Do briefing ao corte final, sem mistério.</h2>
       </div>
       <div class="sq">
-        <div class="step reveal"><b class="n">00:00:00</b><h3 data-i18n="how.1t">Você conta o projeto</h3><p data-i18n="how.1d">Uma mensagem no WhatsApp já basta: o que precisa, para onde vai e para quando.</p></div>
-        <div class="step reveal"><b class="n">00:00:01</b><h3 data-i18n="how.2t">Proposta fechada</h3><p data-i18n="how.2d">Escopo, prazo e valor definidos antes de começar. Sem surpresa, sem compromisso.</p></div>
-        <div class="step reveal"><b class="n">00:00:02</b><h3 data-i18n="how.3t">Primeira versão</h3><p data-i18n="how.3d">Eu edito e entrego a primeira versão no prazo combinado.</p></div>
-        <div class="step reveal"><b class="n">00:00:04</b><h3 data-i18n="how.4t">Revisões até fechar</h3><p data-i18n="how.4d">Ajustamos juntos até o vídeo ficar como você imaginou. Ou melhor.</p></div>
+        <div class="step reveal"><b class="n" data-t="0">00:00.000</b><h3 data-i18n="how.1t">Você conta o projeto</h3><p data-i18n="how.1d">Uma mensagem no WhatsApp já basta: o que precisa, para onde vai e para quando.</p></div>
+        <div class="step reveal"><b class="n" data-t="1000">00:00.000</b><h3 data-i18n="how.2t">Proposta fechada</h3><p data-i18n="how.2d">Escopo, prazo e valor definidos antes de começar. Sem surpresa, sem compromisso.</p></div>
+        <div class="step reveal"><b class="n" data-t="2000">00:00.000</b><h3 data-i18n="how.3t">Primeira versão</h3><p data-i18n="how.3d">Eu edito e entrego a primeira versão no prazo combinado.</p></div>
+        <div class="step reveal"><b class="n" data-t="4000">00:00.000</b><h3 data-i18n="how.4t">Revisões até fechar</h3><p data-i18n="how.4d">Ajustamos juntos até o vídeo ficar como você imaginou. Ou melhor.</p></div>
       </div>
       <p class="avail reveal"><i></i><span data-i18n="how.avail">Agenda aberta para novos projetos · resposta direta no WhatsApp</span></p>
     </div>
@@ -1677,6 +1677,8 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
     sqOff=sqSteps.map(function(st){return vert?(st.offsetTop-7):(st.offsetLeft+5)});
     sq._vert=vert;sq._dim=vert?sq.offsetHeight:sq.offsetWidth;sq._k=(sq._dim>0&&sqOff.length)?Math.min(1,sqOff[sqOff.length-1]/(0.92*sq._dim)):1;
   }
+  function tcFmt(ms){ms=Math.round(ms);var m=Math.floor(ms/60000),s2=Math.floor(ms/1000)%60,x=ms%1000;return (m<10?'0':'')+m+':'+(s2<10?'0':'')+s2+'.'+('00'+x).slice(-3)}
+  function tcGo(st,on){var n=st.querySelector('b.n');if(!n)return;var T=+n.getAttribute('data-t')||0,goal=on?T:0;if(n._g===goal)return;n._g=goal;var from=n._v||0,t0=performance.now(),D=Math.max(250,Math.abs(goal-from)*0.45+300);if(n._r)cancelAnimationFrame(n._r);(function f(now){var k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);n._v=from+(goal-from)*e;n.textContent=tcFmt(n._v);if(k<1)n._r=requestAnimationFrame(f)})(t0)}
   function updateSq(){
     if(!sq)return;
     var r=sq.getBoundingClientRect(),vh=window.innerHeight;
@@ -1686,7 +1688,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
     var sqk=prog;
     sq.style.setProperty('--sqp',sqk.toFixed(4));
     var len=sq._dim*sqk;
-    for(var i=0;i<sqSteps.length;i++)sqSteps[i].classList.toggle('lit',len>=sqOff[i]);
+    for(var i=0;i<sqSteps.length;i++){var on=len>=sqOff[i];sqSteps[i].classList.toggle('lit',on);tcGo(sqSteps[i],on)}
   }
   function spotRect(){
     if(!b0)return{left:0,top:0,width:1,height:1};
