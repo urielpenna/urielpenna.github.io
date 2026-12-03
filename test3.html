@@ -474,6 +474,9 @@ body.lb-open{overflow:hidden}
  78%{transform:rotate(45deg) scale(1.12);animation-timing-function:cubic-bezier(.45,0,.55,1)}
  100%{transform:rotate(45deg) scale(1);box-shadow:0 0 4px 1px rgba(232,120,60,.33),0 0 11px 3px rgba(200,90,112,.2)}}
 .sq{isolation:isolate}
+.sq .step>b.n,.sq .step>h3,.sq .step>p{transition:opacity .6s cubic-bezier(.22,.61,.21,1),transform .6s cubic-bezier(.22,.61,.21,1)}
+.sq .step>h3{transition-delay:.06s}.sq .step>p{transition-delay:.12s}
+.sq .step:not(.lit):not(:first-child)>b.n,.sq .step:not(.lit):not(:first-child)>h3,.sq .step:not(.lit):not(:first-child)>p{opacity:0;transform:translateY(14px);transition-delay:0s}
 .sq::after{z-index:0;box-shadow:0 0 4px .5px rgba(232,120,60,.35),0 0 9px 1.5px rgba(200,90,112,.19)}
 .sq .step::before{z-index:1}
 .sq .step b.n{font-size:.75rem;letter-spacing:.14em}
