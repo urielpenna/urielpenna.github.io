@@ -2104,7 +2104,7 @@ function split(node){
 function paint(){
   if(!built||rm.matches)return;
   var r=h2.getBoundingClientRect(),vh=innerHeight;
-  var p=1-Math.min(1,Math.max(0,(r.top-vh*0.7)/(vh*0.48)));
+  var p=1-Math.min(1,Math.max(0,(r.top-vh*0.33)/(vh*0.45)));
   var N=words.length;
   for(var i=0;i<N;i++){
     var lp=Math.min(1,Math.max(0,(p*(N+2)-i)/2));
