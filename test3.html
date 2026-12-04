@@ -570,6 +570,7 @@ html.edge-light.hn-vis .hero .hero-name{opacity:.85}</style>
 .gate-tag .rw-box{transition:width .55s cubic-bezier(.6,0,.2,1),opacity .5s ease}
 @keyframes triBlink{0%,100%{opacity:1}50%{opacity:.12}}
 .gate-tag .tri{animation:triBlink 1.1s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.gate-tag .tri{animation:none}}
 .gate-tag .rw-box{position:relative;display:inline-block;height:1.5em;overflow:hidden;transition:width .55s cubic-bezier(.6,0,.2,1);vertical-align:middle}
 .gate-tag .rw-w{position:absolute;left:0;top:0;line-height:1.5em;white-space:nowrap;opacity:0;transform:translateY(100%);filter:blur(5px);transition:transform .6s cubic-bezier(.6,0,.2,1),opacity .45s ease,filter .6s ease}
 .gate-tag .rw-w.is-on{opacity:1;transform:none;filter:none}
