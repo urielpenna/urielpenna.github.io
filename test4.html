@@ -2274,5 +2274,17 @@ if(location.search.indexOf('demo=1')>=0){
 }
 })();
 </script>
+
+<style id="tipalign">.gate-tag .tri{position:static!important;transform:none!important}</style>
+<script>(function(){var img=document.querySelector('.gate-logo');if(!img)return;
+function align(){try{var c=document.createElement('canvas');var w=c.width=img.naturalWidth,h=c.height=img.naturalHeight;
+var x2=c.getContext('2d');x2.drawImage(img,0,0);var d=x2.getImageData(0,0,w,h).data;
+var tip=-1;for(var y=h-1;y>=0&&tip<0;y--){for(var x=0;x<w;x++){if(d[(y*w+x)*4+3]>40){tip=x;break}}}
+if(tip<0)return;var r=img.getBoundingClientRect();
+var tag=document.querySelector('.gate-tag');if(!tag)return;
+tag.style.setProperty('left',(r.left+(tip/w)*r.width)+'px','important');
+tag.style.setProperty('transform','none','important');}catch(e){}}
+if(img.complete&&img.naturalWidth)align();else img.addEventListener('load',align);
+addEventListener('resize',align);})()</script>
 </body>
           </html>
