@@ -2703,7 +2703,7 @@ document.addEventListener('pointerdown',down,{passive:true});
 </script>
 <style id="lang-ul-css">
 .langs{position:relative}
-.langs .lang-ul{position:absolute;left:0;bottom:0;height:1px;width:10px;background:var(--accent-hi);pointer-events:none;will-change:transform,width}
+.langs .lang-ul{position:absolute;left:0;bottom:0;height:1px;width:100px;transform-origin:0 0;background:var(--accent-hi);pointer-events:none;will-change:transform;contain:strict}
 .langs.has-ul button[aria-pressed="true"]{border-bottom-color:transparent}
 </style>
 <script id="lang-ul-js">
@@ -2713,14 +2713,15 @@ var box=document.querySelector('.langs');if(!box)return;
 var ul=document.createElement('span');ul.className='lang-ul';ul.setAttribute('aria-hidden','true');box.appendChild(ul);box.classList.add('has-ul');
 var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,x=0,w=10,an=null;
 function target(btn){return {x:btn.offsetLeft,w:btn.offsetWidth}}
-function set(t){x=t.x;w=t.w;ul.style.transform='translateX('+x+'px)';ul.style.width=w+'px'}
+function tf(x,w){return 'translate3d('+x.toFixed(2)+'px,0,0) scaleX('+(w/100).toFixed(4)+')'}
+function set(t){x=t.x;w=t.w;ul.style.transform=tf(x,w)}
 function cur(){var b=box.querySelector('button[aria-pressed="true"]');return b}
 function spring(t){var Z=.62,Wn=7.2,Wd=Wn*Math.sqrt(1-Z*Z),K=Z*Wn/Wd;return 1-Math.exp(-Z*Wn*t)*(Math.cos(Wd*t)+K*Math.sin(Wd*t))}
 function slide(btn,instant){
   var t=target(btn);if(!t.w)return;
   if(instant||rm){if(an)an.cancel();set(t);return}
   var fx=x,fw=w,kf=[],N=24;
-  for(var i=0;i<=N;i++){var p=spring(i/N);kf.push({transform:'translateX('+(fx+(t.x-fx)*p).toFixed(2)+'px)',width:Math.max(4,fw+(t.w-fw)*p).toFixed(2)+'px'})}
+  for(var i=0;i<=N;i++){var p=spring(i/N);kf.push({transform:tf(fx+(t.x-fx)*p,Math.max(4,fw+(t.w-fw)*p))})}
   if(an)an.cancel();
   set(t);
   an=ul.animate(kf,{duration:560,easing:'linear'});
