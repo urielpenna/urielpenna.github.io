@@ -2075,6 +2075,7 @@ paint();
 .btn.tilt:hover{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-2px)}
 .tilt .tilt-glare{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,178,92,.24),rgba(255,105,45,.11) 42%,rgba(180,45,40,.05) 64%,transparent 78%),linear-gradient(115deg,rgba(255,130,60,.05),rgba(142,36,52,.07) 75%);opacity:0;transition:opacity .35s;z-index:3}
 .tilt.is-on .tilt-glare{opacity:1}
+.reveal.in.tilt{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .cta-strip.tilt{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),scale .45s cubic-bezier(.22,.61,.21,1),box-shadow .45s ease}
 .cta-strip.tilt>*{transform:translateZ(30px)}
 .cta-strip.tilt>.btn{transform:translateZ(46px)}
