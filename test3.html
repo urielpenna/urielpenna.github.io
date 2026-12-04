@@ -2128,5 +2128,17 @@ if(orbCore){
   });
 }
 })();</script>
+<script>(function(){
+if(!/[?&]tiltdebug=1/.test(location.search))return;
+var d=document.createElement('div');
+d.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99999;background:#000;color:#0f0;font:12px monospace;padding:8px;border:1px solid #0f0;white-space:pre';
+document.body.appendChild(d);
+function rm(){return matchMedia('(prefers-reduced-motion: reduce)').matches}
+function pf(){return matchMedia('(hover:hover) and (pointer:fine)').matches}
+var pm=0,last='';
+document.addEventListener('pointermove',function(e){pm++;var t=document.querySelector('.cta-strip');if(t){last='rx='+t.style.getPropertyValue('--rx')+' ry='+t.style.getPropertyValue('--ry');}upd();},true);
+function upd(){d.textContent='reducedMotion='+rm()+'\npointerFine='+pf()+'\npointermoves='+pm+'\n'+last;}
+upd();
+})();</script>
 </body>
           </html>
