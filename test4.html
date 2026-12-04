@@ -2349,11 +2349,10 @@ upd();
   #tlbar .rtk.on{background:var(--accent-hi)}
   #tlbar .rnum{position:absolute;top:3px;transform:translateX(-50%);font-size:.5rem;letter-spacing:.06em;color:var(--muted);line-height:1;pointer-events:none;white-space:nowrap}
   #tlbar .rnum.on{color:var(--accent-hi)}
-  #tlbar .tlhint{position:absolute;left:-6px;bottom:calc(100% + 3px);display:flex;flex-direction:column;align-items:flex-start;gap:3px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .5s ease;font-family:var(--mono)}
+  #tlbar .tlhint{position:absolute;left:-6px;bottom:calc(100% + 8px);display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:7px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .5s ease;font-family:var(--mono)}
   #tlbar.on .tlhint:not(.gone){opacity:1}
   #tlbar .tlhint.gone{opacity:0;transition:opacity .45s ease}
-  #tlbar .tlhint .tlh-t{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,239,232,.82);background:none;border:0;padding:0 0 0 2px;text-shadow:0 1px 8px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.7)}
-  #tlbar .tlhint .tlh-t::before{content:'';display:inline-block;width:14px;height:1px;background:var(--accent-hi);opacity:.9;vertical-align:middle;margin-right:.6rem;transform:translateY(-1px)}
+  #tlbar .tlhint .tlh-t{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,239,232,.82);background:none;border:0;padding:0;line-height:1;text-shadow:0 1px 8px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.7)}
   #tlbar .tlhint .tlh-a{display:block;width:12px;text-align:center;font-size:.95rem;line-height:1;color:var(--accent-hi);text-shadow:0 1px 5px rgba(0,0,0,.7);animation:triBlink 1.1s ease-in-out infinite}
   @media(prefers-reduced-motion:reduce){#tlbar .tlhint .tlh-a{animation:none}}
   #tlbar .tclip{position:absolute;height:11px;border-radius:2px;border:1px solid rgba(0,0,0,.35);opacity:.58;transform:scale(.95);cursor:pointer;transition:opacity .35s ease,filter .35s ease,transform .35s cubic-bezier(.22,.61,.21,1)}
