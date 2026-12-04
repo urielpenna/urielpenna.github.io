@@ -2448,12 +2448,12 @@ var drag=false,lastX=0,moved=0,suppress=false,animRaf=0,startX=0;
 function animStop(){if(animRaf){cancelAnimationFrame(animRaf);animRaf=0;deck.style.scrollSnapType='';deck.style.scrollBehavior=''}}
 function goA(i){var w=W();i=Math.max(0,Math.min(n-1,i));var from=deck.scrollLeft,to=(i+1)*w;animStop();
   if(Math.abs(to-from)<2){go(i);return}
-  var dur=Math.min(620,Math.max(300,Math.abs(to-from)/w*95+260)),t0=performance.now();
+  var dur=Math.min(820,Math.max(540,Math.abs(to-from)/w*110+420)),t0=performance.now();
   deck.style.scrollSnapType='none';deck.style.scrollBehavior='auto';
-  /* cubic-bezier(.5,0,.25,1.2): entrada suave, saida com leve overshoot elastico (~2%) */
-  function ease(x){var x1=.5,y1=0,x2=.25,y2=1.2;function B(t,a,b){var u=1-t;return 3*a*u*u*t+3*b*u*t*t+t*t*t}
-    var lo=0,hi=1,t=x;for(var i=0;i<18;i++){t=(lo+hi)/2;if(B(t,x1,x2)<x)lo=t;else hi=t}return B(t,y1,y2)}
-  (function step(now){var k=Math.min(1,(now-t0)/dur);wrapT=now;deck.scrollLeft=from+(to-from)*ease(k);
+  /* mola subamortecida (zeta .72): ~4% de overshoot e assenta com velocidade zero (follow-through + settle suave, sem batida seca) */
+  var Z=.72,Wn=8.6/dur,Wd=Wn*Math.sqrt(1-Z*Z),Kk=Z*Wn/Wd;
+  function ease(ms){return 1-Math.exp(-Z*Wn*ms)*(Math.cos(Wd*ms)+Kk*Math.sin(Wd*ms))}
+  (function step(now){var ms=now-t0,k=Math.min(1,ms/dur);wrapT=now;deck.scrollLeft=from+(to-from)*(k>=1?1:ease(ms));
     if(k<1){animRaf=requestAnimationFrame(step)}else{animRaf=0;deck.scrollLeft=to;deck.style.scrollSnapType='';deck.style.scrollBehavior=''}})(t0);}
 deck.addEventListener('touchstart',animStop,{passive:true});
 function scrubTo(cx){var r=track.getBoundingClientRect();var fr=(cx-r.left)/r.width;deck.style.scrollSnapType='none';deck.style.scrollBehavior='auto';deck.scrollLeft=(fracToPos(fr)+1)*W();}
