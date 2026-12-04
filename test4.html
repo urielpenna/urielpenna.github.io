@@ -290,6 +290,8 @@ figcaption .t b{font-weight:700}</style><style>.about-grid{grid-template-columns
 /* H1: queima de borda no hero (sempre ligada) */
 .hero::after{background:radial-gradient(ellipse 55% 45% at 100% 100%,rgba(214,92,48,.34),rgba(142,36,52,.18) 45%,transparent 72%),radial-gradient(ellipse 40% 35% at 0% 0%,rgba(142,36,52,.30),transparent 70%),linear-gradient(to top,rgba(200,80,40,.22),transparent 14%),linear-gradient(180deg,rgba(11,9,9,.78),rgba(11,9,9,.45) 40%,rgba(11,9,9,.5))}
 /* H2: aro de calor nos quadros, só no hover */
+[data-i18n],[data-i18n-html]{transition:opacity .15s ease}
+html.lf [data-i18n],html.lf [data-i18n-html]{opacity:0}
 .frame{transition:box-shadow .5s ease,scale .5s cubic-bezier(.22,.61,.21,1)}
 #cdeck figure.video:not(.xp) .frame iframe{pointer-events:none}
 .frame:hover{scale:1.05;box-shadow:0 0 0 1px rgba(214,92,48,.69),0 0 18px 2px rgba(214,92,48,.35),0 0 58px 8px rgba(142,36,52,.38)}
@@ -676,7 +678,7 @@ addEventListener('resize',upd,{passive:true});addEventListener('load',upd);upd()
 <style id="proto-expand">
 #cdeck section .videos .video.xp{grid-column:1/-1!important;width:100%!important;justify-self:stretch!important;order:0}
 #cdeck section.danca5 .videos .video.xp.xp{grid-column:1/-1!important;width:100%!important;justify-self:stretch!important;order:0}
-#cdeck section .videos .video.solo.solo{grid-column:1/-1;width:calc(50% - .35rem);justify-self:center}
+#cdeck section .videos .video.solo.solo{grid-column:1/-1!important;width:100%!important;justify-self:stretch!important}
 ::view-transition-old(*),::view-transition-new(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.22,.61,.21,1)}
 ::view-transition-old(root),::view-transition-new(root){animation:none}
 </style>
@@ -696,6 +698,14 @@ html.v3.hdr-off .langs button{pointer-events:auto!important}
 /* durante a abertura (header.gating) o menu ja aparece (fade): tem que ser clicavel, e o painel aberto tem que aparecer */
 html.v3:not(.hdr-off) header.gating .menu-btn{visibility:visible!important;pointer-events:auto!important}
 html.v3 header.gating .nav-links.open{visibility:visible!important;pointer-events:auto!important}
+</style>
+<style id="hero-btn-solid">
+/* botoes do hero: texto solido e legivel (sem shimmer em background-clip), WhatsApp em negrito, VER TRABALHOS branco com borda visivel */
+.hero .cta-row .btn>span{color:#F2EFE8!important;-webkit-text-fill-color:#F2EFE8;background:none!important;-webkit-background-clip:border-box;background-clip:border-box;animation:none!important}
+.hero .cta-row .btn:not(.ghost)>span{font-weight:700}
+.hero .cta-row .btn.ghost{border-color:rgba(242,239,232,.38)}
+.hero .cta-row .btn.ghost:hover{border-color:var(--accent-hi)}
+.hero .cta-row .btn.ghost:hover>span{color:var(--accent-hi)!important;-webkit-text-fill-color:var(--accent-hi)}
 </style>
 </head>
 <body>
@@ -1428,7 +1438,7 @@ function alignStats(){
   g.style.setProperty('--statshift',Math.round(d)+'px');
 }
 window.addEventListener('resize',alignStats);window.addEventListener('resize',centerClients);
-function setLang(l){
+function _setLang(l){
   const dict = I18N[l] || I18N.pt;
   document.documentElement.lang = l === 'pt' ? 'pt-BR' : l;
   document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -1448,10 +1458,20 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fit
   alignStats();
   document.documentElement.dispatchEvent(new Event('langchange'));
 }
+/* fade na troca de idioma (reverter: LANG_FADE=false) */
+const LANG_FADE=true;let _lfT;
+function setLang(l,instant){
+  const cur=document.documentElement.getAttribute('data-ul');
+  if(!LANG_FADE||instant||!cur||cur===l||matchMedia('(prefers-reduced-motion: reduce)').matches){clearTimeout(_lfT);document.documentElement.classList.remove('lf');document.documentElement.setAttribute('data-ul',l);_setLang(l);return}
+  document.documentElement.setAttribute('data-ul',l);
+  document.documentElement.classList.add('lf');
+  clearTimeout(_lfT);
+  _lfT=setTimeout(()=>{_setLang(l);requestAnimationFrame(()=>document.documentElement.classList.remove('lf'))},160);
+}
 document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 let saved = 'pt';
 try { saved = localStorage.getItem('up-lang') || 'pt'; } catch(e) {}
-setLang(saved);
+setLang(saved,true);
 document.fonts.ready.then(function(){fitClientsLabel();centerClients();alignStats();});
 addEventListener('resize', fitClientsLabel);addEventListener('load',function(){fitClientsLabel();setTimeout(fitClientsLabel,500);setTimeout(fitClientsLabel,1500);});
 
@@ -1475,15 +1495,16 @@ document.querySelectorAll('.frame[data-yt], .frame[data-vimeo]').forEach(f => {
     f.classList.add('playing');
     const ifr = document.createElement('iframe');
     if (f.dataset.yt) {
-      ifr.src = 'https://www.youtube-nocookie.com/embed/' + f.dataset.yt + '?autoplay=1&rel=0';
+      ifr.src = 'https://www.youtube-nocookie.com/embed/' + f.dataset.yt + '?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&cc_load_policy=0&enablejsapi=1';
     } else {
-      ifr.src = 'https://player.vimeo.com/video/' + f.dataset.vimeo + '?autoplay=1';
+      ifr.src = 'https://player.vimeo.com/video/' + f.dataset.vimeo + '?autoplay=1&title=0&byline=0&portrait=0&badge=0&dnt=1&playsinline=1';
     }
     ifr.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
     ifr.allowFullscreen = true;
     ifr.title = (f.closest('figure').querySelector('.t') || {}).textContent || 'vídeo';
     f.innerHTML = '';
     f.appendChild(ifr);
+    ifr.addEventListener('load', () => { if (f.dataset.yt) { try { ifr.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}), '*'); } catch(e){} } });
   });
 });
 
@@ -2273,9 +2294,7 @@ upd();
   #cdeck>section.work{display:block}
   #cdeck .reveal{opacity:1!important;transform:none!important}
   #cdeck .video.wide{grid-column:auto!important}
-  #cdeck .videos .video:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - .35rem);justify-self:center}
-  #cdeck section.danca5 .videos .video:nth-child(3){order:-1;grid-column:1/-1!important;width:calc(50% - .35rem)!important;justify-self:center!important}
-  #cdeck section.danca5 .videos .video:last-child:nth-child(odd){grid-column:auto;width:auto;justify-self:auto}
+  #cdeck .videos .video.lead{order:-1!important}
   #tlbar.on ~ .wa-float, .wa-float.wa-hide-carousel{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px)}
   #cdeck .play span{width:32px;height:32px}
   #cdeck .play svg{width:16px;height:16px;margin-left:2px}
@@ -2528,21 +2547,52 @@ tag.style.setProperty('transform','none','important');}catch(e){}}
 if(img.complete&&img.naturalWidth)align();else img.addEventListener('load',align);
 addEventListener('resize',align);})()</script>
 <script id="proto-expand-js">
+/* regra: pequenos sempre em pares lado a lado; quem sobraria sozinho na linha fica grande (solo = largura total) */
+function xpLayout(){
+  document.querySelectorAll('#cdeck .videos').forEach(box=>{
+    const list=[...box.querySelectorAll('.video')];
+    const hasXp=list.some(v=>v.classList.contains('xp'));
+    list.forEach(v=>{v.classList.remove('solo','lead')});
+    const dan=box.closest('section.danca5');
+    let seq=list.slice();
+    if(dan&&!hasXp&&list.length>=5){const l=list[2];l.classList.add('lead','solo');seq=[l].concat(list.filter(v=>v!==l));}
+    let seg=[];
+    const flush=()=>{if(seg.length%2===1)seg[seg.length-1].classList.add('solo');seg=[]};
+    seq.forEach(v=>{
+      if(v.classList.contains('xp')||v.classList.contains('lead')){flush()}
+      else seg.push(v);
+    });
+    flush();
+  });
+}
+document.addEventListener('DOMContentLoaded',xpLayout);xpLayout();
+/* um so video ativo: pausa os demais via API do player (YouTube enablejsapi / Vimeo postMessage) */
+function vidCmd(v,play){
+  const ifr=v.querySelector('.frame iframe');if(!ifr||!ifr.contentWindow)return;
+  const fr=v.querySelector('.frame');
+  try{
+    if(fr.dataset.yt)ifr.contentWindow.postMessage(JSON.stringify({event:'command',func:play?'playVideo':'pauseVideo',args:[]}),'*');
+    else ifr.contentWindow.postMessage(JSON.stringify({method:play?'play':'pause'}),'*');
+  }catch(e){}
+}
+function pauseExcept(keep){document.querySelectorAll('#cdeck .videos .video').forEach(v=>{if(v!==keep)vidCmd(v,false)})}
+(function(){
+  const deck=document.getElementById('cdeck');if(!deck)return;let t;
+  deck.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{
+    const dr=deck.getBoundingClientRect();
+    deck.querySelectorAll(':scope>section.work').forEach(sec=>{
+      const r=sec.getBoundingClientRect();const vis=Math.min(r.right,dr.right)-Math.max(r.left,dr.left);
+      if(vis<dr.width*.5)sec.querySelectorAll('.videos .video').forEach(v=>vidCmd(v,false));
+    });
+  },120)},{passive:true});
+})();
 function xpVideo(fig){
   if(!fig)return;
   const vids=[...document.querySelectorAll('#cdeck .videos .video')];
   const first=new Map(vids.map(v=>[v,v.getBoundingClientRect()]));
   vids.forEach(v=>v.classList.toggle('xp',v===fig&&!v.classList.contains('xp')));
-  vids.forEach(v=>v.classList.remove('solo'));
-  if(fig.classList.contains('xp')){
-    const groups=new Map();
-    vids.forEach(v=>{const p=v.parentElement;if(!groups.has(p))groups.set(p,[]);groups.get(p).push(v)});
-    groups.forEach(list=>{
-      const rows=new Map();
-      list.forEach(v=>{const t=Math.round(v.offsetTop/4);if(!rows.has(t))rows.set(t,[]);rows.get(t).push(v)});
-      rows.forEach(row=>{if(row.length===1&&!row[0].classList.contains('xp'))row[0].classList.add('solo')});
-    });
-  }
+  xpLayout();
+  if(fig.classList.contains('xp')){pauseExcept(fig);vidCmd(fig,true)}
   fig.scrollIntoView({block:'nearest'});
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   vids.forEach(v=>{
