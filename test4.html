@@ -2165,7 +2165,7 @@ function paint(){
   var ci=window.__countIts;
   if(ci&&window.__mesaP!==undefined){
     var mp=window.__mesaP<0?1:window.__mesaP;
-    var sy=scrollY,sect=h2.closest('.stats'),lb=ci[ci.length-1].node.parentElement.getBoundingClientRect(),endS=sy+lb.top+lb.height/2-(vh/2+60);
+    var sy=scrollY,sect=h2.closest('.stats'),lb=ci[ci.length-1].node.parentElement.getBoundingClientRect(),endS=sy+lb.top+lb.height/2-vh*0.86;
     var startS=sy+ci[0].node.parentElement.getBoundingClientRect().top-vh;
     var cp=Math.min(1,Math.max(0,(sy-startS)/Math.max(1,endS-startS)));
     cp=Math.round(cp*36)/36;
