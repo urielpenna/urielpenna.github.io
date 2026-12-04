@@ -705,7 +705,7 @@ html.v3 header.gating .nav-links.open{visibility:visible!important;pointer-event
 :focus,:active{outline:none!important}
 a:focus,button:focus,summary:focus,[role=button]:focus,[tabindex]:focus,input:focus,select:focus,textarea:focus,label:focus,.frame:focus,.btn:focus{outline:none!important;box-shadow:none}
 button,a,summary,[role=button],.frame,.play,.btn,.tclip,#tlbar *,.langs button,.menu-btn{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;touch-action:manipulation}
-:focus-visible{outline:none}
+:is(a,button,summary,[role=button],[tabindex],input,select,textarea,label,.frame,.btn,.menu-btn,.langs button):focus-visible{outline:2px solid rgba(232,120,60,.92)!important;outline-offset:3px;border-radius:inherit}
 </style>
 <style id="hero-btn-solid">
 /* botoes do hero: texto solido e legivel (sem shimmer em background-clip), WhatsApp em negrito, VER TRABALHOS branco com borda visivel */
@@ -2340,7 +2340,7 @@ upd();
   #tlbar .rtk.on{background:var(--accent-hi)}
   #tlbar .rnum{position:absolute;top:3px;transform:translateX(-50%);font-size:.5rem;letter-spacing:.06em;color:var(--muted);line-height:1;pointer-events:none;white-space:nowrap}
   #tlbar .rnum.on{color:var(--accent-hi)}
-  #tlbar .tlhint{position:absolute;left:-6px;bottom:calc(100% + 8px);display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:7px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .5s ease;font-family:var(--mono)}
+  #tlbar .tlhint{position:absolute;left:-6px;bottom:calc(100% + 17px);display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:7px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .5s ease;font-family:var(--mono)}
   #tlbar.on .tlhint.clear:not(.gone){opacity:1}
   #tlbar .tlhint.gone{opacity:0;transition:opacity .45s ease}
   #tlbar .tlhint .tlh-t{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,239,232,.82);background:none;border:0;padding:0;line-height:1;text-shadow:0 1px 8px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.7)}
