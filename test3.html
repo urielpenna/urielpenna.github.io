@@ -560,7 +560,7 @@ section.how::after{content:"";position:absolute;top:100%;left:0;right:0;height:v
 <style id="burn-div-css">.curtain{overflow-x:clip}
 .seam-glow{position:absolute;left:50%;top:-70px;width:130vw;max-width:none;transform:translateX(-50%);height:200px;background:radial-gradient(ellipse 55% 55% at 50% 62%,rgba(255,95,45,.5),rgba(180,40,50,.24) 45%,transparent 72%);pointer-events:none;z-index:1;mix-blend-mode:screen}
 .curtain-about{position:relative}
-.seam-bio{top:auto!important;bottom:-70px;z-index:5;background:radial-gradient(ellipse 55% 55% at 50% 62%,rgba(255,95,45,.48) 0%,rgba(226,80,44,.33) 24%,rgba(180,40,50,.19) 44%,rgba(140,32,32,.08) 58%,transparent 66%);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 78%,transparent 100%)}</style>
+</style>
 <style id="hn-gate">.hero .hero-name{opacity:0;transition:opacity .6s ease,color .3s,text-shadow .3s}
 html.hn-vis .hero .hero-name{opacity:.8}
 html.edge-light.hn-vis .hero .hero-name{opacity:.85}</style>
@@ -1077,8 +1077,8 @@ addEventListener('resize',upd,{passive:true});addEventListener('load',upd);upd()
         <p class="sig" data-i18n-html="about.sig"><span class=tri>▸</span> Uriel Penna</p>
       </div>
     </div>
-  </section><div class="seam-glow seam-bio" aria-hidden="true"></div></div>
-  <section class="faq" aria-label="Perguntas frequentes">
+  </section></div>
+  <section class="faq" aria-label="Perguntas frequentes"><div class="seam-glow" aria-hidden="true"></div>
     <div class="wrap">
       <div class="reel-head reveal">
         <span class="sec-num" data-i18n="faq.k">Perguntas frequentes</span>
