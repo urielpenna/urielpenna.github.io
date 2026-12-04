@@ -2087,11 +2087,15 @@ paint();
 })()</script>
 <style id="tilt-css">.tilt{position:relative}
 @media(hover:hover) and (pointer:fine){
-.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.tilt.is-on{transition:transform .06s linear}
-.btn.tilt:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-2px)}
-.tilt .tilt-glare{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,200,120,.20),rgba(255,120,50,.08) 45%,transparent 70%);opacity:0;transition:opacity .35s;mix-blend-mode:screen;z-index:3}
-.tilt.is-on .tilt-glare{opacity:1}}
+.tilt{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1),scale .35s cubic-bezier(.2,.8,.2,1)}
+.tilt.is-on{transition:transform .06s linear,scale .35s cubic-bezier(.2,.8,.2,1)}
+.btn.tilt:hover{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-2px)}
+.tilt .tilt-glare{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,178,92,.24),rgba(255,105,45,.11) 42%,rgba(180,45,40,.05) 64%,transparent 78%),linear-gradient(115deg,rgba(255,130,60,.05),rgba(142,36,52,.07) 75%);opacity:0;transition:opacity .35s;z-index:3}
+.tilt.is-on .tilt-glare{opacity:1}
+.cta-strip.tilt{transition:transform .35s cubic-bezier(.2,.8,.2,1),scale .45s cubic-bezier(.22,.61,.21,1),box-shadow .45s ease}
+.cta-strip.tilt.is-on{box-shadow:0 0 34px rgba(142,36,52,.36),0 0 110px rgba(142,36,52,.24),0 0 34px rgba(255,110,45,.12)}
+.btn.tilt{transition:transform .35s cubic-bezier(.2,.8,.2,1),scale .25s cubic-bezier(.22,.61,.21,1),box-shadow .35s,background .25s,border-color .25s,color .25s}
+.btn.tilt.is-on{box-shadow:0 0 0 1px rgba(232,120,60,.8),0 0 20px 4px rgba(232,120,60,.5),0 0 60px 12px rgba(142,36,52,.5)}}
 @media(hover:none){.cta-strip.tilt{transition:transform .18s ease}.cta-strip.tilt:active{transform:scale(.98)}}
 @media(prefers-reduced-motion:reduce){.tilt{transform:none!important}.cta-strip.tilt:active{transform:none}}</style>
 <script>(function(){
@@ -2101,7 +2105,8 @@ document.querySelectorAll('.cta-strip,.cta-row .btn,.contact a.btn').forEach(fun
   if(!fine)return;
   var g=document.createElement('span');g.className='tilt-glare';g.setAttribute('aria-hidden','true');el.appendChild(g);
   el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
-    el.classList.add('is-on');el.style.setProperty('--ry',((px-.5)*8).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-py)*6).toFixed(2)+'deg');el.style.setProperty('--gx',(px*100)+'%');el.style.setProperty('--gy',(py*100)+'%');});
+    px=Math.max(-.2,Math.min(1.2,px));py=Math.max(-.2,Math.min(1.2,py));
+    el.classList.add('is-on');el.style.setProperty('--ry',((px-.5)*18).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-py)*14).toFixed(2)+'deg');el.style.setProperty('--gx',(px*100)+'%');el.style.setProperty('--gy',(py*100)+'%');});
   el.addEventListener('pointerleave',function(){el.classList.remove('is-on');el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg');});
 });
 })();</script>
