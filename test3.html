@@ -559,6 +559,7 @@ section.how::after{content:"";position:absolute;top:100%;left:0;right:0;height:v
 <style id="hero-soft-top">section.hero{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 46px);mask-image:linear-gradient(to bottom,transparent 0,#000 46px)}</style>
 <style id="burn-div-css">.curtain{overflow-x:clip}
 .seam-glow{position:absolute;left:50%;top:-70px;width:130vw;max-width:none;transform:translateX(-50%);height:200px;background:radial-gradient(ellipse 55% 55% at 50% 62%,rgba(255,95,45,.5),rgba(180,40,50,.24) 45%,transparent 72%);pointer-events:none;z-index:1;mix-blend-mode:screen}
+.seam-plain{top:-100px!important;background:radial-gradient(ellipse 55% 55% at 50% 50%,rgba(11,9,9,.96) 0%,rgba(11,9,9,.75) 34%,rgba(11,9,9,.4) 55%,transparent 72%);mix-blend-mode:normal}
 .curtain-about{position:relative}
 </style>
 <style id="hn-gate">.hero .hero-name{opacity:0;transition:opacity .6s ease,color .3s,text-shadow .3s}
@@ -1078,7 +1079,7 @@ addEventListener('resize',upd,{passive:true});addEventListener('load',upd);upd()
       </div>
     </div>
   </section></div>
-  <section class="faq" aria-label="Perguntas frequentes">
+  <section class="faq" aria-label="Perguntas frequentes"><div class="seam-glow seam-plain" aria-hidden="true"></div>
     <div class="wrap">
       <div class="reel-head reveal">
         <span class="sec-num" data-i18n="faq.k">Perguntas frequentes</span>
