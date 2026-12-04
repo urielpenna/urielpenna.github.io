@@ -2451,7 +2451,10 @@ function goA(i){var w=W();i=Math.max(0,Math.min(n-1,i));var from=deck.scrollLeft
   var dur=Math.min(820,Math.max(540,Math.abs(to-from)/w*110+420)),t0=performance.now();
   deck.style.scrollSnapType='none';deck.style.scrollBehavior='auto';
   /* mola subamortecida (zeta .72): ~4% de overshoot e assenta com velocidade zero (follow-through + settle suave, sem batida seca) */
-  var Z=.72,Wn=8.6/dur,Wd=Wn*Math.sqrt(1-Z*Z),Kk=Z*Wn/Wd;
+  var Z=.72;
+  /* PREVIA (?spring=1): overshoot cresce com o numero de sessoes saltadas; em px absolutos (1 sessao = como esta, 7 = maior) */
+  if(location.search.indexOf('spring=1')>-1){var dd=Math.max(1,Math.min(7,Math.round(Math.abs(to-from)/w))),OS=[0,14,22,32,44,58,74,92][dd],r=Math.min(.3,OS/Math.abs(to-from)),L=Math.log(r);Z=-L/Math.sqrt(Math.PI*Math.PI+L*L);dur=Math.min(1150,520+dd*90)}
+  var Wn=8.6/dur,Wd=Wn*Math.sqrt(1-Z*Z),Kk=Z*Wn/Wd;
   function ease(ms){return 1-Math.exp(-Z*Wn*ms)*(Math.cos(Wd*ms)+Kk*Math.sin(Wd*ms))}
   (function step(now){var ms=now-t0,k=Math.min(1,ms/dur);wrapT=now;deck.scrollLeft=from+(to-from)*(k>=1?1:ease(ms));
     if(k<1){animRaf=requestAnimationFrame(step)}else{animRaf=0;deck.scrollLeft=to;deck.style.scrollSnapType='';deck.style.scrollBehavior=''}})(t0);}
