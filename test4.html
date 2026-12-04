@@ -446,6 +446,9 @@ body.lb-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.orb-ring{animation:none}
 .orb-pill{animation:none;rotate:calc(-1 * var(--a))}
 .orb-core img{animation:none}}
+.orbit-hint{display:none;margin:1rem auto 0;text-align:center;font-family:var(--mono);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);opacity:.38;line-height:2}
+.orbit-hint .oh-tri{display:block;font-size:.55rem;opacity:.75;margin-bottom:.1rem}
+#servicos.orbiting .orbit-hint{display:block}
 @keyframes travelFly{from{transform:translate(0px,0px) scale(1);animation-timing-function:cubic-bezier(.455,.03,.515,.955)}to{transform:translate(var(--txx,0px),var(--txy,0px)) scale(var(--tss,1))}}
 @keyframes orb-pos-spin{from{transform:rotate(var(--a))}to{transform:rotate(calc(var(--a) + 360deg))}}
 @media(max-width:720px){#servicos.orbiting .svc-orbit{display:block;width:min(320px,86vw);margin:1.8rem auto 0}
@@ -757,6 +760,7 @@ addEventListener('resize',upd,{passive:true});addEventListener('load',upd);upd()
       </div>
       <div class="orb-core"><img src="mark-white.png" alt="" aria-hidden="true"></div>
     </div>
+    <p class="orbit-hint" aria-hidden="true"><span class="oh-tri">▲</span><span data-i18n="orbit.hint">toque na pena</span></p>
     </div>
   </section>
   <section class="reel" id="showreel" aria-label="Showreel">
@@ -1208,7 +1212,7 @@ const I18N = {
     "how.1t":"Você conta o projeto","how.1d":"Uma mensagem no WhatsApp já basta: o que precisa, para onde vai e para quando.",
     "how.2t":"Proposta fechada","how.2d":"Escopo, prazo e valor definidos antes de começar. Sem surpresa, sem compromisso.",
     "how.3t":"Primeira versão","how.3d":"Eu edito e entrego a primeira versão no prazo combinado.",
-    "how.4t":"Revisões até fechar","how.4d":"Ajustamos juntos até o vídeo ficar como você imaginou. Ou melhor.",
+    "how.4t":"Revisões até fechar","how.4d":"Ajustamos juntos até o vídeo ficar como você imaginou. Ou melhor.","orbit.hint":"toque na pena",
     "how.avail":"Agenda aberta para novos projetos · resposta direta no WhatsApp",
     "faq.k":"Perguntas frequentes","faq.t":"Antes de chamar, o que todo mundo pergunta.",
     "lb.close":"Fechar","lb.ig":"ver no Instagram",
@@ -1258,7 +1262,7 @@ const I18N = {
     "how.1t":"You tell me the project","how.1d":"One WhatsApp message is enough: what you need, where it goes and when for.",
     "how.2t":"Closed proposal","how.2d":"Scope, deadline and price defined before starting. No surprises, no commitment.",
     "how.3t":"First version","how.3d":"I edit and deliver the first version on the agreed deadline.",
-    "how.4t":"Revisions until it lands","how.4d":"We adjust together until the video feels like you imagined. Or better.",
+    "how.4t":"Revisions until it lands","how.4d":"We adjust together until the video feels like you imagined. Or better.","orbit.hint":"tap the feather",
     "how.avail":"Open for new projects · direct reply on WhatsApp",
     "faq.k":"FAQ","faq.t":"Before reaching out, what everyone asks.",
     "lb.close":"Close","lb.ig":"view on Instagram",
@@ -1308,7 +1312,7 @@ const I18N = {
     "how.1t":"Me cuentas el proyecto","how.1d":"Un mensaje por WhatsApp ya basta: qué necesitas, para dónde va y para cuándo.",
     "how.2t":"Propuesta cerrada","how.2d":"Alcance, plazo y valor definidos antes de empezar. Sin sorpresas, sin compromiso.",
     "how.3t":"Primera versión","how.3d":"Yo edito y entrego la primera versión en el plazo acordado.",
-    "how.4t":"Revisiones hasta cerrar","how.4d":"Ajustamos juntos hasta que el video quede como lo imaginaste. O mejor.",
+    "how.4t":"Revisiones hasta cerrar","how.4d":"Ajustamos juntos hasta que el video quede como lo imaginaste. O mejor.","orbit.hint":"toca la pluma",
     "how.avail":"Agenda abierta para nuevos proyectos · respuesta directa por WhatsApp",
     "faq.k":"Preguntas frecuentes","faq.t":"Antes de escribir, lo que todos preguntan.",
     "lb.close":"Cerrar","lb.ig":"ver en Instagram",
