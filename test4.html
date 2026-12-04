@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script>(function(){try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash)scrollTo(0,0)}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('gi');setTimeout(function(){d.classList.add('done')},7000)}})()</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script id="v3tiles">if(/[?&]tiles=10/.test(location.search)){document.documentElement.classList.add("tiles10");var _n=0;new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(el){if(el.nodeType===1&&el.classList&&el.classList.contains("tile")){var k=_n++%12;if([0,1,4,6,10].indexOf(k)<0)el.remove();}});});}).observe(document,{childList:true,subtree:true});}</script>
@@ -1826,6 +1827,9 @@ function fin(){if(fin.done)return;fin.done=true;
   if(window.__gateKick)window.__gateKick();
 }
 setTimeout(fin,5150);
+var SY=function(){return window.scrollY||document.documentElement.scrollTop||0};
+if(SY()>40){fin();flick.remove();return}
+addEventListener('scroll',function(){if(!fin.done&&SY()>40){flick.remove();fin()}},{passive:true});
 try{
 var g=document.getElementById('glg');
 svg.style.visibility='visible';
