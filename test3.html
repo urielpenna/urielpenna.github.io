@@ -584,9 +584,10 @@ html.edge-light.hn-vis .hero .hero-name{opacity:.85}</style>
 @media(max-width:720px){.gate-tag{--fs:1.12rem;--lw:311.4px;letter-spacing:.06em!important}}
 .gate-tag .tri{display:inline-block;width:.9em;text-align:center;margin:0}
 .gate-tag .rw-box{transition:width .55s cubic-bezier(.6,0,.2,1),opacity .5s ease}
-.gate-tag.blink .rw-box{opacity:0}
+.gate-tag.pre .tri{opacity:0}
+.gate-tag.pre .rw-box,.gate-tag.blink .rw-box{opacity:0}
 @keyframes triBlink{0%,100%{opacity:1}50%{opacity:.12}}
-.gate-tag.blink .tri{animation:triBlink .5s ease-in-out 3}
+.gate-tag.blink .tri{animation:triBlink .5s ease-in-out 2}
 .gate-tag .rw-box{position:relative;display:inline-block;height:1.5em;overflow:hidden;transition:width .55s cubic-bezier(.6,0,.2,1);vertical-align:middle}
 .gate-tag .rw-w{position:absolute;left:0;top:0;line-height:1.5em;white-space:nowrap;opacity:0;transform:translateY(100%);filter:blur(5px);transition:transform .6s cubic-bezier(.6,0,.2,1),opacity .45s ease,filter .6s ease}
 .gate-tag .rw-w.is-on{opacity:1;transform:none;filter:none}
@@ -1681,7 +1682,9 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
     function fit(){var m=0;els.forEach(function(e){m=Math.max(m,e.offsetWidth)});box.style.width=m+'px'}
     fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
     var delay=0;
-    if(!window.__rwBlinked){window.__rwBlinked=1;tag0.classList.add('blink');delay=1650;setTimeout(function(){tag0.classList.remove('blink')},1600)}
+    if(!window.__rwBlinked){window.__rwBlinked=1;tag0.classList.add('pre');delay=3200;
+      setTimeout(function(){tag0.classList.remove('pre');tag0.classList.add('blink')},2000);
+      setTimeout(function(){tag0.classList.remove('blink')},3050)}
     setTimeout(function(){
     rwT=setInterval(function(){if(document.hidden)return;var cur=els[i];cur.classList.remove('is-on');cur.classList.add('is-out');i=(i+1)%els.length;var nx=els[i];nx.classList.remove('is-out');nx.style.transition='none';nx.style.transform='translateY(100%)';void nx.offsetWidth;nx.style.transition='';nx.style.transform='';nx.classList.add('is-on');fit();setTimeout(function(){cur.classList.remove('is-out')},700)},1500)},delay)}
   paintTag();document.documentElement.addEventListener('langchange',paintTag);
