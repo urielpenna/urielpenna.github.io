@@ -2275,9 +2275,7 @@ fc.setAttribute('aria-hidden','true');lc.setAttribute('aria-hidden','true');
 deck.appendChild(fc);deck.insertBefore(lc,deck.firstChild);
 var W=function(){return deck.clientWidth};
 function go(i){i=Math.max(-1,Math.min(n,i));deck.scrollTo({left:(i+1)*W(),behavior:'smooth'})}
-function snap(){var pos=Math.round(deck.scrollLeft/W());
-  if(pos===0)deck.scrollTo({left:n*W(),behavior:'auto'});
-  else if(pos===n+1)deck.scrollTo({left:W(),behavior:'auto'})}
+
 var scn=document.getElementById('tlscn');
 function setActive(pos){
   var i=((pos-1)%n+n)%n;
@@ -2286,14 +2284,15 @@ function setActive(pos){
   marks.forEach(function(m,k){m.d.classList.toggle('on',k===i);m.l.classList.toggle('on',k===i)});
   scn.textContent='CENA '+labels[i]+' \u25b8 '+titles[i].split('\u25b8').pop().trim().toUpperCase();
 }
-var st;
 deck.addEventListener('scroll',function(){
   requestAnimationFrame(function(){
-    var frac=(deck.scrollLeft/W()-1)/(n-1);
+    var sl=deck.scrollLeft,w=W();
+    if(sl>=(n+1)*w-1){deck.scrollTo({left:sl-n*w,behavior:'auto'});sl=deck.scrollLeft;}
+    else if(sl<=1){deck.scrollTo({left:sl+n*w,behavior:'auto'});sl=deck.scrollLeft;}
+    var frac=(sl/w-1)/(n-1);
     ph.style.left=(frac*100)+'%';
-    setActive(Math.round(deck.scrollLeft/W()));
+    setActive(Math.round(sl/w));
   });
-  clearTimeout(st);st=setTimeout(snap,150);
 },{passive:true});
 requestAnimationFrame(function(){deck.scrollTo({left:W(),behavior:'auto'})});
 addEventListener('resize',function(){deck.scrollTo({left:(cur+1)*W(),behavior:'auto'})});
