@@ -2437,13 +2437,25 @@ if(location.search.includes('xpd=1')){window.addEventListener('load',()=>{
 </script>
 
 <script>
-/* hero: frase "e eu edito essa sensacao" entra em foco de projetor, reversivel com o scroll; texto e botoes na sequencia */
+/* hero: frase "e eu edito essa sensacao" entra em foco de projetor suave, reversivel no scroll; texto e botoes em fade temporal na sequencia */
 (function(){
 var em=document.querySelector('.hero h1 em'),sub=document.querySelector('.hero p[data-i18n-html="hero.sub"]'),cta=document.querySelector('.hero .cta-row');
 if(!em||!sub||!cta)return;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var h1=em.parentElement,btns=[].slice.call(cta.children);
 function ss(p){p=Math.min(1,Math.max(0,p));return p*p*(3-2*p);}
+var T=0,ticking=false;
+function apply(){
+  var p2=ss((T-0.08)/0.42);
+  sub.style.opacity=p2.toFixed(3);
+  sub.style.transform='translateY('+(10*(1-p2)).toFixed(1)+'px)';
+  var p3=ss((T-0.50)/0.42);
+  cta.style.transform='translateY('+(12*(1-p3)).toFixed(1)+'px)';
+  btns.forEach(function(b,i){
+    var q=ss((p3-i*0.28)/(1-i*0.28+0.001));
+    b.style.opacity=q.toFixed(3);
+  });
+}
 var tk=false;
 function paint(){
   tk=false;
@@ -2451,19 +2463,19 @@ function paint(){
   var p=ss((vh*0.88-r.top)/(vh*0.5));
   em.style.opacity=(0.10+0.90*p).toFixed(3);
   em.style.filter='blur('+(12*(1-p)).toFixed(2)+'px) saturate('+(1.5-0.5*p).toFixed(3)+')';
-  var p2=ss((p-0.42)/0.34);
-  sub.style.opacity=p2.toFixed(3);
-  sub.style.transform='translateY('+(10*(1-p2)).toFixed(1)+'px)';
-  var p3=ss((p-0.66)/0.30);
-  cta.style.transform='translateY('+(12*(1-p3)).toFixed(1)+'px)';
-  btns.forEach(function(b,i){
-    var q=ss((p3-i*0.22)/(1-i*0.22+0.001));
-    b.style.opacity=q.toFixed(3);
-  });
+  var tgt=p>=0.95?1:0;
+  if(!ticking&&T!==tgt){ticking=true;step._l=undefined;requestAnimationFrame(step);}
+  function step(t){
+    if(step._l===undefined)step._l=t;
+    var dt=Math.min(64,t-step._l);step._l=t;
+    T=tgt>T?Math.min(tgt,T+dt/1300):Math.max(tgt,T-dt/900);
+    apply();
+    if(T!==tgt){requestAnimationFrame(step);}else{ticking=false;}
+  }
 }
 function onS(){if(!tk){tk=true;requestAnimationFrame(paint)}}
 addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS,{passive:true});addEventListener('load',onS);
-paint();
+paint();apply();
 })();
 </script>
 </body>
