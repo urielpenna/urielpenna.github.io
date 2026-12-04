@@ -183,7 +183,7 @@ section.about{padding:7rem 0}
 .about .sig{margin-top:2rem;font-family:var(--mono);font-size:.9rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-hi)}
 @media(max-width:720px){.about-grid{grid-template-columns:1fr;gap:2rem}
 .about-grid img{width:120px}}
-.contact{padding:8rem 0;text-align:left}
+.contact{padding:calc(8rem + 60px) 0 8rem;margin-top:-60px;text-align:left}
 .contact h2{font-family:var(--sans);font-weight:600;font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.08;letter-spacing:-.025em;max-width:16ch;text-wrap:balance}
 .contact h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--accent-hi);display:inline-block;position:relative;z-index:2;will-change:transform}
 .contact .sign{margin-top:6.5rem;font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.55rem;color:var(--text);letter-spacing:-.01em}
@@ -567,15 +567,17 @@ html.hn-vis .hero .hero-name{opacity:.8}
 html.edge-light.hn-vis .hero .hero-name{opacity:.85}</style>
 <style id="rotword">.gate-tag{--fs:2.45rem;font-size:var(--fs)!important;letter-spacing:.12em!important;left:50%!important;transform:translateX(-50%)!important;display:inline-flex;align-items:center;gap:.35em}
 @media(max-width:720px){.gate-tag{--fs:1.12rem;letter-spacing:.06em!important}}
+.gate-tag{justify-content:center}
 .gate-tag .tri{display:inline-block;width:.9em;text-align:center;margin:0}
+.gate-tag:not(.static) .tri{position:absolute;right:calc(100% + .35em);top:50%;transform:translateY(-50%)}
 .gate-tag .rw-box{transition:width .55s cubic-bezier(.6,0,.2,1),opacity .5s ease}
 @keyframes triBlink{0%,100%{opacity:1}50%{opacity:.12}}
 .gate-tag .tri{animation:triBlink 1.1s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.gate-tag .tri{animation:none}}
 .gate-tag .rw-box{position:relative;display:inline-block;height:1.5em;overflow:hidden;transition:width .55s cubic-bezier(.6,0,.2,1);vertical-align:middle}
-.gate-tag .rw-w{position:absolute;left:0;top:0;line-height:1.5em;white-space:nowrap;opacity:0;transform:translateY(100%);filter:blur(5px);transition:transform .6s cubic-bezier(.6,0,.2,1),opacity .45s ease,filter .6s ease}
-.gate-tag .rw-w.is-on{opacity:1;transform:none;filter:none}
-.gate-tag .rw-w.is-out{opacity:0;transform:translateY(-100%);filter:blur(5px)}</style>
+.gate-tag .rw-w{position:absolute;left:50%;top:0;line-height:1.5em;white-space:nowrap;opacity:0;transform:translate(-50%,100%);filter:blur(5px);transition:transform .6s cubic-bezier(.6,0,.2,1),opacity .45s ease,filter .6s ease}
+.gate-tag .rw-w.is-on{opacity:1;transform:translate(-50%,0);filter:none}
+.gate-tag .rw-w.is-out{opacity:0;transform:translate(-50%,-100%);filter:blur(5px)}</style>
 <style id="round3b">.gate-tag::after{content:""!important}
 .gate-tag .tri{font-size:1.55em;vertical-align:-0.06em}</style>
 <style id="neddev-effects">/* gradient text: títulos vermelho-itálico */
@@ -1648,7 +1650,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
   var tag0=document.querySelector('.gate-tag');
   var tagTexts={pt:'EDITOR DE VÍDEO ▸ MOTION DESIGNER ▸ FILMMAKER',en:'VIDEO EDITOR ▸ MOTION DESIGNER ▸ FILMMAKER',es:'EDITOR DE VIDEO ▸ MOTION DESIGNER ▸ FILMMAKER'},rwT=null,rwReduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function paintTag(){if(!tag0)return;var lang=(document.documentElement.lang||'pt').slice(0,2);var t=tagTexts[lang]||tagTexts.pt;if(rwT){clearInterval(rwT);rwT=null}
-    if(rwReduce){tag0.innerHTML=t.split('▸').join('<span class="tri">▸</span>');return}
+    if(rwReduce){tag0.classList.add('static');tag0.innerHTML=t.split('▸').join('<span class="tri">▸</span>');return}
     var ws=t.split('▸').map(function(x){return x.trim()});
     tag0.innerHTML='<span class="tri">▸</span><span class="rw-box">'+ws.map(function(w,k){return '<span class="rw-w'+(k?'':' is-on')+'">'+w+'</span>'}).join('')+'</span>';
     var box=tag0.querySelector('.rw-box'),els=[].slice.call(box.querySelectorAll('.rw-w')),i=0;
@@ -1656,7 +1658,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
     fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
     var delay=0;
     setTimeout(function(){
-    rwT=setInterval(function(){if(document.hidden)return;var cur=els[i];cur.classList.remove('is-on');cur.classList.add('is-out');i=(i+1)%els.length;var nx=els[i];nx.classList.remove('is-out');nx.style.transition='none';nx.style.transform='translateY(100%)';void nx.offsetWidth;nx.style.transition='';nx.style.transform='';nx.classList.add('is-on');fit();setTimeout(function(){cur.classList.remove('is-out')},700)},1500)},delay)}
+    rwT=setInterval(function(){if(document.hidden)return;var cur=els[i];cur.classList.remove('is-on');cur.classList.add('is-out');i=(i+1)%els.length;var nx=els[i];nx.classList.remove('is-out');nx.style.transition='none';nx.style.transform='translate(-50%,100%)';void nx.offsetWidth;nx.style.transition='';nx.style.transform='';nx.classList.add('is-on');fit();setTimeout(function(){cur.classList.remove('is-out')},700)},1500)},delay)}
   paintTag();document.documentElement.addEventListener('langchange',paintTag);
   if(!gate||!spot||!gl)return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -2102,7 +2104,7 @@ document.querySelectorAll('.cta-strip,.cta-row .btn,.contact a.btn,.svc-orbit .o
 });
 var orbCore=document.querySelector('.orb-core');
 if(orbCore){
-  orbCore.addEventListener('pointerdown',function(){
+  var peckSpin=function(){
     var ring=orbCore.parentElement.querySelector('.orb-ring');
     orbCore.classList.add('peck');
     setTimeout(function(){orbCore.classList.remove('peck')},150);
@@ -2123,7 +2125,10 @@ if(orbCore){
       ring.style.animationPlayState='';pills.forEach(function(p){p.style.animationPlayState='';});
       delete orbCore.dataset.spinning;
     };
-  });
+  };
+  orbCore.addEventListener('pointerdown',peckSpin);
+  var orbRing=orbCore.parentElement.querySelector('.orb-ring');
+  if(orbRing)orbRing.addEventListener('pointerdown',function(e){var im=orbCore.querySelector('img').getBoundingClientRect();if(e.clientX>=im.left&&e.clientX<=im.right&&e.clientY>=im.top&&e.clientY<=im.bottom)peckSpin()});
 }
 })();</script>
 <script>(function(){
