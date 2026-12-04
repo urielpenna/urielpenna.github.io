@@ -2293,7 +2293,7 @@ upd();
   #tlbar .tltop{display:none!important;justify-content:space-between;align-items:baseline;font-size:.58rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
   #tlbar .tc{color:var(--accent-hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #tlbar .track{position:relative;height:53px;margin:0 0 2px;overflow:visible;touch-action:none}
-  #tlbar .track::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;background:rgba(242,239,232,.045);border-top:1px solid rgba(242,239,232,.1);border-bottom:1px solid rgba(242,239,232,.1)}
+  #tlbar .track::before{content:"";position:absolute;left:-16px;right:-16px;top:0;height:26px;background:rgba(242,239,232,.045);border-top:1px solid rgba(242,239,232,.1);border-bottom:1px solid rgba(242,239,232,.1)}
   #tlbar .ph{position:absolute;top:-13px;left:0;transform:translateX(-50%);width:2px;margin-left:-1px;height:66px;background:var(--accent-hi);box-shadow:0 0 6px rgba(232,120,60,.55);pointer-events:auto;cursor:ew-resize}
   #tlbar .ph::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:12px;height:8px;border-radius:2.5px 2.5px 0 0;background:var(--accent-hi);box-shadow:0 0 6px rgba(232,120,60,.55)}
   #tlbar .ph::after{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:5px solid var(--accent-hi)}
@@ -2356,7 +2356,11 @@ labels.forEach(function(lb,i){
   l.textContent=tcf(cum*1);
   var cl=document.createElement('div');cl.className='tclip '+(i%2?'b':'a');
   var lp=p-(i>0?(p-BND[i-1])*0.22:0),rp=BND[i+1]+(i<secs.length-1?(BND[i+2]-BND[i+1])*0.22:0);
-  cl.style.left=(lp*100)+'%';cl.style.width=((rp-lp)*100)+'%';cl.style.background=CLRS[i%CLRS.length];
+  cl.style.left=(lp*100)+'%';cl.style.width=((rp-lp)*100)+'%';
+  if(i===0){cl.style.left='calc(0% - 16px)';cl.style.width='calc('+((rp-lp)*100)+'% + 16px)'}
+  if(i===secs.length-1){cl.style.width='calc('+((rp-lp)*100)+'% + 16px)'}
+  if(i===0)cl.style.transformOrigin='0 50%';
+  if(i===secs.length-1)cl.style.transformOrigin='100% 50%';cl.style.background=CLRS[i%CLRS.length];
   cl.addEventListener('click',function(){goA(i)});
   track.appendChild(cl);
   var fts=Math.max(2,Math.round(DURS[i]/2));
@@ -2502,9 +2506,12 @@ function xpVideo(fig){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   vids.forEach(v=>{
     const f=first.get(v),l=v.getBoundingClientRect();
-    const dx=f.left-l.left,dy=f.top-l.top,sx=f.width/l.width,sy=f.height/l.height;
-    if(dx||dy||Math.abs(sx-1)>.01||Math.abs(sy-1)>.01){
-      v.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',transformOrigin:'top left'},{transform:'none'}],{duration:450,easing:'cubic-bezier(.22,.61,.21,1)'});
+    const dx=f.left-l.left,dy=f.top-l.top,sx=f.width/l.width;
+    if(Math.abs(dx)>.5||Math.abs(dy)>.5||Math.abs(sx-1)>.01){
+      /* translate/scale individuais: '#cdeck .reveal{transform:none!important}' bloqueava animacao via transform (era o salto) */
+      v.style.transformOrigin='0 0';
+      const an=v.animate([{translate:dx+'px '+dy+'px',scale:String(sx)},{translate:'0px 0px',scale:'1'}],{duration:420,easing:'cubic-bezier(.22,.8,.24,1)'});
+      an.onfinish=an.oncancel=()=>{v.style.transformOrigin=''};
     }
   });
 }
