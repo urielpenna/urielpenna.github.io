@@ -676,8 +676,8 @@ fig.style.opacity=p.toFixed(3);fig.style.filter='blur('+((1-p)*14).toFixed(1)+'p
 var t=false;addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(function(){t=false;upd()})}},{passive:true});
 addEventListener('resize',upd,{passive:true});addEventListener('load',upd);upd()});</script>
 <style id="proto-expand">
-#cdeck section .videos .video.xp{grid-column:1/-1!important;width:100%!important;justify-self:stretch!important;order:0}
-#cdeck section.danca5 .videos .video.xp.xp{grid-column:1/-1!important;width:100%!important;justify-self:stretch!important;order:0}
+#cdeck section .videos .video.xp{grid-column:1/-1!important;width:100%!important;justify-self:stretch!important;order:-1}
+#cdeck section.danca5 .videos .video.xp.xp{grid-column:1/-1!important;width:100%!important;justify-self:stretch!important;order:-1}
 #cdeck section .videos .video.solo.solo{grid-column:1/-1!important;width:100%!important;justify-self:stretch!important}
 ::view-transition-old(*),::view-transition-new(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.22,.61,.21,1)}
 ::view-transition-old(root),::view-transition-new(root){animation:none}
@@ -2568,8 +2568,9 @@ function xpLayout(){
     const list=[...box.querySelectorAll('.video')];
     const hasXp=list.some(v=>v.classList.contains('xp'));
     list.forEach(v=>{v.classList.remove('solo','lead')});
+    if(box.closest('section').querySelectorAll('.video').length<=2){list.forEach(v=>v.classList.add('solo'));return}  /* 2 videos: os dois grandes (sessao nao fica vazia) */
     const dan=box.closest('section.danca5');
-    let seq=list.slice();
+    let seq=list.filter(v=>v.classList.contains('xp')).concat(list.filter(v=>!v.classList.contains('xp'))); /* o que toca vai pro topo (order:-1); miniaturas agrupam em pares */
     if(dan&&!hasXp&&list.length>=5){const l=list[2];l.classList.add('lead','solo');seq=[l].concat(list.filter(v=>v!==l));}
     let seg=[];
     const flush=()=>{if(seg.length%2===1)seg[seg.length-1].classList.add('solo');seg=[]};
