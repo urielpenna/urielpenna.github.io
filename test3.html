@@ -2134,11 +2134,23 @@ if(orbCore){
     var ring=orbCore.parentElement.querySelector('.orb-ring');
     orbCore.classList.add('peck');
     setTimeout(function(){orbCore.classList.remove('peck')},150);
-    if(ring){
-      ring.style.transition='rotate 1.1s cubic-bezier(.45,.05,.2,1)';
-      ring.style.rotate='360deg';
-      setTimeout(function(){ring.style.transition='none';ring.style.rotate='0deg';setTimeout(function(){ring.style.transition=''},80);},1160);
-    }
+    if(!ring||orbCore.dataset.spinning)return;
+    orbCore.dataset.spinning='1';
+    var pills=Array.prototype.slice.call(ring.querySelectorAll('.orb-pill'));
+    ring.style.animationPlayState='paused';
+    pills.forEach(function(p){p.style.animationPlayState='paused';});
+    var m=getComputedStyle(ring).transform,ang=0;
+    if(m&&m!=='none'){var v=m.match(/matrix\(([^)]+)\)/)[1].split(',');ang=Math.atan2(parseFloat(v[1]),parseFloat(v[0]))*180/Math.PI;}
+    var D=1400,anims=[ring.animate([{transform:'rotate('+ang+'deg)'},{transform:'rotate('+(ang+360)+'deg)'}],{duration:D,easing:'cubic-bezier(.45,.05,.2,1)',fill:'forwards'})];
+    pills.forEach(function(p){
+      var r=parseFloat(getComputedStyle(p).rotate)||0;
+      anims.push(p.animate([{rotate:r+'deg'},{rotate:(r-360)+'deg'}],{duration:D,easing:'cubic-bezier(.45,.05,.2,1)',fill:'forwards'}));
+    });
+    anims[0].onfinish=function(){
+      anims.forEach(function(a){a.cancel();});
+      ring.style.animationPlayState='';pills.forEach(function(p){p.style.animationPlayState='';});
+      delete orbCore.dataset.spinning;
+    };
   });
 }
 })();</script>
