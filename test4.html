@@ -500,7 +500,8 @@ body.lb-open{overflow:hidden}
 .mt .dup{display:none}
 .mq{-webkit-mask-image:none;mask-image:none}}</style>
 
-<style id="gateintro">#glsvg path{fill:#FFFFFF}#glg{transform-box:fill-box;transform-origin:center}#gflick{position:fixed;inset:0;z-index:46;pointer-events:none;background:radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.9),rgba(255,255,255,.32) 60%,rgba(255,255,255,.1));opacity:0}html.gi:not(.done) .gate-tag{opacity:0!important;transition:opacity .7s ease}html.gi .gate-tag{transition:opacity .7s ease}html.gi .gate-cue,html.gi .loop-rail{opacity:0;transition:opacity .7s ease}html.gi.done .gate-cue,html.gi.done .loop-rail{opacity:1}</style>
+<style id="gateintro">#glsvg path{fill:#FFFFFF}#glg{transform-box:fill-box;transform-origin:center}#gflick{position:fixed;inset:0;z-index:46;pointer-events:none;background:radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.9),rgba(255,255,255,.32) 60%,rgba(255,255,255,.1));opacity:0}html.gi:not(.done) .gate-tag{opacity:0!important;transition:opacity .7s ease}html.gi .gate-tag{transition:opacity .7s ease}html.gi .gate-cue,html.gi .loop-rail{opacity:0;transition:opacity .7s ease}html.gi.done .gate-cue,html.gi.done .loop-rail{opacity:1}
+html.v3:not(.hdr-ready) header .langs,html.v3 header.gating .langs{visibility:visible!important;opacity:1!important;filter:none!important}</style>
 <style id="test1-gate">.gate{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc((100svh - 6.4rem - 96px)/2 - 120px) 0 3rem;position:relative}
 #gateBg{position:fixed;left:0;top:0;width:100%;height:135svh;background:var(--bg);border-bottom:1px solid var(--line);z-index:44;pointer-events:none;display:none;will-change:transform}
 .gate{z-index:45}
@@ -1746,7 +1747,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
       var tc=tcs[tcs.length-1],endTop=Y0-tc,pr=(vh-r.top)/Math.max(1,vh-endTop),lastOff=Math.max(1,sqOff[sqOff.length-1]);
       head=pr*lastOff-(sq._vert?0:0);
     }
-    var now=performance.now(),C=0.5*vh+100,lit0=(C-r.top-sqOff[0])>=0;
+    var now=performance.now(),C=0.5*vh+60,lit0=(C-r.top-sqOff[0])>=0;
     if(lit0){if(sq._t0==null)sq._t0=now}else sq._t0=null;
     var gate=lit0?Math.min(1,Math.max(0,(now-sq._t0-400)/200)):0;
     if(lit0&&gate<1&&!sq._raf){sq._raf=requestAnimationFrame(function(){sq._raf=0;updateSq()})}
@@ -2109,7 +2110,7 @@ function paint(){
   var ci=window.__countIts;
   if(ci&&window.__mesaP!==undefined){
     var mp=window.__mesaP<0?1:window.__mesaP;
-    var sy=scrollY,sect=h2.closest('.stats'),endS=sy+sect.getBoundingClientRect().bottom-vh+30;
+    var sy=scrollY,sect=h2.closest('.stats'),endS=sy+sect.getBoundingClientRect().bottom-vh+70;
     var startS=sy+ci[0].node.parentElement.getBoundingClientRect().top-vh;
     var cp=Math.min(1,Math.max(0,(sy-startS)/Math.max(1,endS-startS)));
     cp=Math.round(cp*36)/36;
