@@ -2302,10 +2302,10 @@ upd();
   #tlbar .rtk.on{background:var(--accent-hi)}
   #tlbar .rnum{position:absolute;top:3px;transform:translateX(-50%);font-size:.5rem;letter-spacing:.06em;color:var(--muted);line-height:1;pointer-events:none;white-space:nowrap}
   #tlbar .rnum.on{color:var(--accent-hi)}
-  #tlbar .tclip{position:absolute;height:11px;border-radius:2px;border:1px solid rgba(0,0,0,.35);opacity:.9;cursor:pointer;transition:opacity .25s,filter .25s}
+  #tlbar .tclip{position:absolute;height:11px;border-radius:2px;border:1px solid rgba(0,0,0,.35);opacity:.58;transform:scale(.95);cursor:pointer;transition:opacity .35s ease,filter .35s ease,transform .35s cubic-bezier(.22,.61,.21,1)}
   #tlbar .tclip.a{top:29px}
   #tlbar .tclip.b{top:41px}
-  #tlbar .tclip.on{opacity:1;filter:brightness(1.3);border-color:var(--accent-hi)}
+  #tlbar .tclip.on{opacity:1;transform:scale(1);filter:brightness(1.3);border-color:var(--accent-hi)}
   #tlbar .mk{position:absolute;top:-4px;transform:translateX(-50%);width:18px;height:30px;background:transparent;cursor:pointer}
 }
 @media(min-width:821px){#tlbar,#carw{display:none!important}}
