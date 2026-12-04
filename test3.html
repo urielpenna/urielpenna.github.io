@@ -2077,8 +2077,8 @@ paint();
 .tilt.is-on .tilt-glare{opacity:1}
 .reveal.in.tilt{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .cta-strip.tilt{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),scale .45s cubic-bezier(.22,.61,.21,1),box-shadow .45s ease}
-.cta-strip.tilt>*{transform:translateZ(30px)}
-.cta-strip.tilt>.btn{transform:translateZ(46px)}
+.cta-strip.tilt>*{transform:translateZ(20px)}
+.cta-strip.tilt>.btn{transform:translateZ(30px)}
 .cta-strip.tilt>.tilt-glare{transform:none}
 .cta-strip.tilt.is-on{box-shadow:0 0 34px rgba(142,36,52,.36),0 0 110px rgba(142,36,52,.24),0 0 34px rgba(255,110,45,.12)}
 .btn.tilt{transition:transform .35s cubic-bezier(.2,.8,.2,1),scale .25s cubic-bezier(.22,.61,.21,1),box-shadow .35s,background .25s,border-color .25s,color .25s}
@@ -2097,7 +2097,7 @@ document.querySelectorAll('.cta-strip,.cta-row .btn,.contact a.btn,.svc-orbit .o
   if(!fine)return;
   var orb=el.classList.contains('orb-pill');
   if(!orb){var g=document.createElement('span');g.className='tilt-glare';g.setAttribute('aria-hidden','true');el.appendChild(g);}
-  var k=el.classList.contains('cta-strip')?13:16,kx=el.classList.contains('cta-strip')?10:12;
+  var k=el.classList.contains('cta-strip')?7:8,kx=el.classList.contains('cta-strip')?5:6;
   el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
     px=Math.max(-.2,Math.min(1.2,px));py=Math.max(-.2,Math.min(1.2,py));
     el.classList.add('is-on');el.style.setProperty('--ry',((px-.5)*k).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-py)*kx).toFixed(2)+'deg');el.style.setProperty('--gx',(px*100)+'%');el.style.setProperty('--gy',(py*100)+'%');});
