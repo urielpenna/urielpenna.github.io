@@ -2668,5 +2668,33 @@ addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS,{pas
 paint();apply();
 })();
 </script>
+<style id="press-css">
+.nav-links a:active,.soc a:active{color:var(--accent-hi)}
+.btn.ghost:active{color:var(--accent-hi);border-color:var(--accent-hi)}
+.menu-btn:active,.langs button:active{color:var(--accent-hi)}
+</style>
+<script id="press-js">
+/* microinteracao de pressionar em todos os botoes: escala leve + brilho, via WAAPI (independe das transicoes de cada botao) */
+(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var SEL='.btn,.menu-btn,.wa-float,.langs button,.nav-links a,.soc a,#cdeck .prv,#cdeck .nxt,.reel-play,.lb-close,.cta-strip,button';
+var cur=null,an=null;
+function down(e){
+  var el=e.target.closest&&e.target.closest(SEL);if(!el||el.disabled)return;
+  var big=el.matches('.cta-strip,.nav-links a'),sc=big?.975:.94;
+  if(el.matches('.nav-links a'))el.style.transformOrigin='left center';
+  cur=el;var hf=getComputedStyle(el).filter!=='none';el._hf=hf;
+  an=el.animate(hf?[{scale:'1'},{scale:String(sc)}]:[{scale:'1',filter:'brightness(1)'},{scale:String(sc),filter:'brightness(1.14)'}],{duration:110,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
+}
+function up(){
+  if(!cur)return;var el=cur,a=an;cur=an=null;
+  var st=getComputedStyle(el),sc=st.scale==='none'?'1':st.scale,fl=st.filter==='none'?'brightness(1)':st.filter;
+  a.cancel();
+  el.animate(el._hf?[{scale:sc},{scale:'1.015',offset:.55},{scale:'1'}]:[{scale:sc,filter:fl},{scale:'1.015',filter:'brightness(1)',offset:.55},{scale:'1',filter:'brightness(1)'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});
+}
+document.addEventListener('pointerdown',down,{passive:true});
+['pointerup','pointercancel','pointerleave','dragstart'].forEach(function(t){document.addEventListener(t,up,{passive:true,capture:true})});
+})();
+</script>
 </body>
           </html>
