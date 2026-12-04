@@ -854,11 +854,11 @@ addEventListener('resize',upd,{passive:true});addEventListener('load',upd);upd()
       <div class="videos">
         <figure class="video reveal">
           <div class="frame" data-vimeo="139595205">
-            <img src="https://i.vimeocdn.com/video/535586610-63fab22fcafd422a2015ff2289395e4f3b02888928fdccce161ff0f6d2c802e1-d_640?region=us" alt="Bradesco Seguros — Calendário Circuito Cultural" loading="lazy">
+            <img src="https://i.vimeocdn.com/video/535586610-63fab22fcafd422a2015ff2289395e4f3b02888928fdccce161ff0f6d2c802e1-d_640?region=us" alt="Bradesco Seguros — Circuito Cultural" loading="lazy">
             <video class="loop" muted loop playsinline preload="none" aria-hidden="true"><source src="1-sc-brad2.mp4" type="video/mp4"></video>
             <div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
           </div>
-          <figcaption><span class="t"><span class="g"><b>Bradesco Seguros</b></span> <span class="g"><span class=tri>▸</span> Calendário Circuito Cultural</span></span> <span class="m" data-i18n="s2.m">motion &amp; animação</span></figcaption>
+          <figcaption><span class="t"><span class="g"><b>Bradesco Seguros</b></span> <span class="g"><span class=tri>▸</span> Circuito Cultural</span></span> <span class="m" data-i18n="s2.m">motion &amp; animação</span></figcaption>
         </figure>
         <figure class="video reveal">
           <div class="frame" data-vimeo="133181445">
@@ -2111,19 +2111,24 @@ if(orbCore){
     setTimeout(function(){orbCore.classList.remove('peck')},150);
     if(!ring||orbCore.dataset.spinning)return;
     orbCore.dataset.spinning='1';
+    var poss=Array.prototype.slice.call(ring.querySelectorAll('.orb-pos'));
     var pills=Array.prototype.slice.call(ring.querySelectorAll('.orb-pill'));
     ring.style.animationPlayState='paused';
-    pills.forEach(function(p){p.style.animationPlayState='paused';});
-    var m=getComputedStyle(ring).transform,ang=0;
-    if(m&&m!=='none'){var v=m.match(/matrix\(([^)]+)\)/)[1].split(',');ang=Math.atan2(parseFloat(v[1]),parseFloat(v[0]))*180/Math.PI;}
-    var D=1400,anims=[ring.animate([{transform:'rotate('+ang+'deg)'},{transform:'rotate('+(ang+360)+'deg)'}],{duration:D,easing:'cubic-bezier(.45,.05,.2,1)',fill:'forwards'})];
+    poss.forEach(function(o){o.style.animationPlayState='paused'});
+    pills.forEach(function(p){p.style.animationPlayState='paused'});
+    var D=1400,anims=[];
+    poss.forEach(function(o){
+      var m=getComputedStyle(o).transform,ang=0;
+      if(m&&m!=='none'){var v=m.match(/matrix\(([^)]+)\)/)[1].split(',');ang=Math.atan2(parseFloat(v[1]),parseFloat(v[0]))*180/Math.PI;}
+      anims.push(o.animate([{transform:'rotate('+ang+'deg)'},{transform:'rotate('+(ang+360)+'deg)'}],{duration:D,easing:'cubic-bezier(.45,.05,.2,1)',fill:'forwards'}));
+    });
     pills.forEach(function(p){
       var r=parseFloat(getComputedStyle(p).rotate)||0;
       anims.push(p.animate([{rotate:r+'deg'},{rotate:(r-360)+'deg'}],{duration:D,easing:'cubic-bezier(.45,.05,.2,1)',fill:'forwards'}));
     });
-    anims[0].onfinish=function(){
+    if(anims.length)anims[0].onfinish=function(){
       anims.forEach(function(a){a.cancel();});
-      ring.style.animationPlayState='';pills.forEach(function(p){p.style.animationPlayState='';});
+      ring.style.animationPlayState='';poss.forEach(function(o){o.style.animationPlayState='';});pills.forEach(function(p){p.style.animationPlayState='';});
       delete orbCore.dataset.spinning;
     };
   };
