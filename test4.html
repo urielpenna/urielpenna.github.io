@@ -500,7 +500,7 @@ body.lb-open{overflow:hidden}
 .mt .dup{display:none}
 .mq{-webkit-mask-image:none;mask-image:none}}</style>
 
-<style id="gateintro">#glsvg path{fill:#FFFFFF}#glg{transform-box:fill-box;transform-origin:center}#gflick{position:fixed;inset:0;z-index:46;pointer-events:none;background:radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.9),rgba(255,255,255,.32) 60%,rgba(255,255,255,.1));opacity:0}html.gi:not(.done) .gate-tag{visibility:hidden}html.gi .gate-cue,html.gi .loop-rail{opacity:0;transition:opacity .9s ease .15s}html.gi.done .gate-cue,html.gi.done .loop-rail{opacity:1}</style>
+<style id="gateintro">#glsvg path{fill:#FFFFFF}#glg{transform-box:fill-box;transform-origin:center}#gflick{position:fixed;inset:0;z-index:46;pointer-events:none;background:radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.9),rgba(255,255,255,.32) 60%,rgba(255,255,255,.1));opacity:0}html.gi:not(.done) .gate-tag{opacity:0!important;transition:opacity .9s ease .1s}html.gi .gate-tag{transition:opacity .9s ease .1s}html.gi .gate-cue,html.gi .loop-rail{opacity:0;transition:opacity .9s ease .15s}html.gi.done .gate-cue,html.gi.done .loop-rail{opacity:1}</style>
 <style id="test1-gate">.gate{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc((100svh - 6.4rem - 96px)/2 - 120px) 0 3rem;position:relative}
 #gateBg{position:fixed;left:0;top:0;width:100%;height:135svh;background:var(--bg);border-bottom:1px solid var(--line);z-index:44;pointer-events:none;display:none;will-change:transform}
 .gate{z-index:45}
@@ -1668,7 +1668,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
     var box=tag0.querySelector('.rw-box'),els=[].slice.call(box.querySelectorAll('.rw-w')),i=0;
     function fit(){var m=0;els.forEach(function(e){m=Math.max(m,e.offsetWidth)});box.style.width=m+'px'}
     fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
-    var delay=paintTag._ran?0:4700;paintTag._ran=true;
+    var delay=paintTag._ran?0:4200;paintTag._ran=true;
     setTimeout(function(){
     rwT=setInterval(function(){if(document.hidden)return;var cur=els[i];cur.classList.remove('is-on');cur.classList.add('is-out');i=(i+1)%els.length;var nx=els[i];nx.classList.remove('is-out');nx.style.transition='none';nx.style.transform='translate(-50%,100%)';void nx.offsetWidth;nx.style.transition='';nx.style.transform='';nx.classList.add('is-on');fit();setTimeout(function(){cur.classList.remove('is-out')},700)},1500)},delay)}
   paintTag();document.documentElement.addEventListener('langchange',paintTag);
@@ -1812,6 +1812,8 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 document.documentElement.classList.add('gi');
 var gate=document.querySelector('.gate');
 var flick=document.createElement('div');flick.id='gflick';(gate||document.body).appendChild(flick);
+function reveal(){if(reveal.done)return;reveal.done=true;document.documentElement.classList.add('done');}
+setTimeout(reveal,3400);
 function fin(){if(fin.done)return;fin.done=true;
   document.documentElement.classList.add('done');
   svg.style.visibility='hidden';
@@ -1822,6 +1824,8 @@ setTimeout(fin,5150);
 try{
 var g=document.getElementById('glg');
 svg.style.visibility='visible';
+svg.style.mixBlendMode='overlay';
+setTimeout(function(){svg.style.mixBlendMode='normal';},2900);
 var paths=[].slice.call(svg.querySelectorAll('path'));
 var lens=[],maxL=1;
 paths.forEach(function(p,i){var L=p.getTotalLength();lens[i]=L;if(L>maxL)maxL=L;
