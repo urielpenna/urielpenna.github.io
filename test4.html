@@ -679,6 +679,23 @@ addEventListener('resize',upd,{passive:true});addEventListener('load',upd);upd()
 ::view-transition-old(*),::view-transition-new(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.22,.61,.21,1)}
 ::view-transition-old(root),::view-transition-new(root){animation:none}
 </style>
+<style id="no-tap-box">
+/* sem marca azul de toque/foco em nada clicavel; foco por teclado so via :focus-visible discreto */
+html,body,*{-webkit-tap-highlight-color:transparent}
+a,button,summary,[role=button],[tabindex],label,input,select,textarea,.btn,.frame,.wa-float,.menu-btn,.langs button{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+a:focus,button:focus,summary:focus,[role=button]:focus,[tabindex]:focus,.btn:focus,.frame:focus,.menu-btn:focus,.langs button:focus{outline:none}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:focus-visible),[role=button]:focus:not(:focus-visible),[tabindex]:focus:not(:focus-visible){outline:none!important;box-shadow:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible{outline:1px solid rgba(232,120,60,.7);outline-offset:3px}
+a,button,.btn,.frame,.menu-btn,.langs button,summary{-webkit-user-select:none;user-select:none}
+</style>
+<style id="hdr-top-touch">
+/* no topo (header 'gating'/hdr-off) os botoes de idioma continuam visiveis: tem que responder ao toque */
+html.v3.hdr-off .langs{pointer-events:auto!important;visibility:visible!important}
+html.v3.hdr-off .langs button{pointer-events:auto!important}
+/* durante a abertura (header.gating) o menu ja aparece (fade): tem que ser clicavel, e o painel aberto tem que aparecer */
+html.v3:not(.hdr-off) header.gating .menu-btn{visibility:visible!important;pointer-events:auto!important}
+html.v3 header.gating .nav-links.open{visibility:visible!important;pointer-events:auto!important}
+</style>
 </head>
 <body>
   <div id="curtainBg" aria-hidden="true"></div>
@@ -2400,9 +2417,11 @@ var drag=false,lastX=0,moved=0,suppress=false,animRaf=0,startX=0;
 function animStop(){if(animRaf){cancelAnimationFrame(animRaf);animRaf=0;deck.style.scrollSnapType='';deck.style.scrollBehavior=''}}
 function goA(i){var w=W();i=Math.max(0,Math.min(n-1,i));var from=deck.scrollLeft,to=(i+1)*w;animStop();
   if(Math.abs(to-from)<2){go(i);return}
-  var dur=Math.min(1100,Math.max(480,Math.abs(to-from)/w*170+380)),t0=performance.now();
+  var dur=Math.min(620,Math.max(300,Math.abs(to-from)/w*95+260)),t0=performance.now();
   deck.style.scrollSnapType='none';deck.style.scrollBehavior='auto';
-  function ease(k){return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2}
+  /* cubic-bezier(.5,0,.25,1.2): entrada suave, saida com leve overshoot elastico (~2%) */
+  function ease(x){var x1=.5,y1=0,x2=.25,y2=1.2;function B(t,a,b){var u=1-t;return 3*a*u*u*t+3*b*u*t*t+t*t*t}
+    var lo=0,hi=1,t=x;for(var i=0;i<18;i++){t=(lo+hi)/2;if(B(t,x1,x2)<x)lo=t;else hi=t}return B(t,y1,y2)}
   (function step(now){var k=Math.min(1,(now-t0)/dur);wrapT=now;deck.scrollLeft=from+(to-from)*ease(k);
     if(k<1){animRaf=requestAnimationFrame(step)}else{animRaf=0;deck.scrollLeft=to;deck.style.scrollSnapType='';deck.style.scrollBehavior=''}})(t0);}
 deck.addEventListener('touchstart',animStop,{passive:true});
