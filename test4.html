@@ -2452,8 +2452,8 @@ function goA(i){var w=W();i=Math.max(0,Math.min(n-1,i));var from=deck.scrollLeft
   deck.style.scrollSnapType='none';deck.style.scrollBehavior='auto';
   /* mola subamortecida (zeta .72): ~4% de overshoot e assenta com velocidade zero (follow-through + settle suave, sem batida seca) */
   var Z=.72;
-  /* PREVIA (?spring=1): overshoot cresce com o numero de sessoes saltadas; em px absolutos (1 sessao = como esta, 7 = maior) */
-  if(location.search.indexOf('spring=1')>-1){var dd=Math.max(1,Math.min(7,Math.round(Math.abs(to-from)/w))),OS=[0,14,22,32,44,58,74,92][dd],r=Math.min(.3,OS/Math.abs(to-from)),L=Math.log(r);Z=-L/Math.sqrt(Math.PI*Math.PI+L*L);dur=Math.min(1150,520+dd*90)}
+  /* APROVADO (default): overshoot cresce com o numero de sessoes saltadas; em px absolutos (1 sessao = como esta, 7 = maior) */
+  if(true){var dd=Math.max(1,Math.min(7,Math.round(Math.abs(to-from)/w))),OS=[0,14,22,32,44,58,74,92][dd],r=Math.min(.3,OS/Math.abs(to-from)),L=Math.log(r);Z=-L/Math.sqrt(Math.PI*Math.PI+L*L);dur=Math.min(1150,520+dd*90)}
   var Wn=8.6/dur,Wd=Wn*Math.sqrt(1-Z*Z),Kk=Z*Wn/Wd;
   function ease(ms){return 1-Math.exp(-Z*Wn*ms)*(Math.cos(Wd*ms)+Kk*Math.sin(Wd*ms))}
   (function step(now){var ms=now-t0,k=Math.min(1,ms/dur);wrapT=now;deck.scrollLeft=from+(to-from)*(k>=1?1:ease(ms));
@@ -2505,7 +2505,7 @@ requestAnimationFrame(function(){deck.scrollTo({left:W(),behavior:'auto'})});
 addEventListener('resize',function(){deck.scrollTo({left:(cur+1)*W(),behavior:'auto'})});
 var waf=document.querySelector('.wa-float');
 var barTk=false;
-function barChk(){barTk=false;var r=stage.getBoundingClientRect(),vh=innerHeight;var on=r.top<=vh*0.7&&r.bottom>=vh-52; /* recolhe so quando a divisa da proxima parte chega ~no meio da barra */var vis=r.top<vh&&r.bottom>0;bar.classList.toggle('on',on);if(waf)waf.classList.toggle('wa-hide-carousel',vis);}
+function barChk(){barTk=false;var r=stage.getBoundingClientRect(),vh=innerHeight;var hr=chead.getBoundingClientRect();var on=hr.top<=vh-24&&r.bottom>=vh-52; /* entra quando o titulo da 1a sessao comeca a aparecer por baixo */ /* recolhe so quando a divisa da proxima parte chega ~no meio da barra */var vis=r.top<vh&&r.bottom>0;bar.classList.toggle('on',on);if(waf)waf.classList.toggle('wa-hide-carousel',vis);}
 addEventListener('scroll',function(){if(!barTk){barTk=true;requestAnimationFrame(barChk)}},{passive:true});
 addEventListener('resize',barChk,{passive:true});barChk();
 setActive(1);
