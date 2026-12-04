@@ -935,7 +935,7 @@ button,a,summary,[role=button],.frame,.play,.btn,.tclip,#tlbar *,.langs button,.
             <video class="loop" muted loop playsinline preload="none" aria-hidden="true"><source src="4-v-loop4.mp4" type="video/mp4"></video>
             <div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
           </div>
-          <figcaption><span class="t"><span class="g"><b>Colégio Batista</b></span> <span class="g"><span class=tri>▸</span> Compartilhe Conhecimento</span></span> <span class="m" data-i18n="s2.m">motion &amp; animação</span></figcaption>
+          <figcaption><span class="t"><span class="g"><b>Colégio Batista</b></span></span> <span class="m" data-i18n="s2.m">motion &amp; animação</span></figcaption>
         </figure>
       </div>
     </div>
@@ -962,7 +962,7 @@ button,a,summary,[role=button],.frame,.play,.btn,.tclip,#tlbar *,.langs button,.
             <video class="loop" muted loop playsinline preload="none" aria-hidden="true"><source src="3-sc-acsp3.mp4" type="video/mp4"></video>
             <div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
           </div>
-          <figcaption><span class="t"><span class="g"><b>ACSP</b></span> <span class="g"><span class=tri>▸</span> Campanha do Agasalho</span></span> <span class="m" data-i18n="s5.m">captação &amp; edição</span></figcaption>
+          <figcaption><span class="t"><span class="g"><b>ACSP</b></span> <span class="g fit-s"><span class=tri>▸</span> Campanha do Agasalho</span></span> <span class="m" data-i18n="s5.m">captação &amp; edição</span></figcaption>
         </figure>
         <figure class="video reveal">
           <div class="frame" data-vimeo="558371173">
@@ -991,11 +991,11 @@ button,a,summary,[role=button],.frame,.play,.btn,.tclip,#tlbar *,.langs button,.
       <div class="videos">
         <figure class="video reveal">
           <div class="frame" data-yt="YeAnBna9EnA">
-            <img src="https://i.ytimg.com/vi/YeAnBna9EnA/hqdefault.jpg" alt="DejaGu — MaguSol e Cuba Mercúrio" loading="lazy">
+            <img src="https://i.ytimg.com/vi/YeAnBna9EnA/hqdefault.jpg" alt="DejaGu — MaguSol e Cuba" loading="lazy">
             <video class="loop" muted loop playsinline preload="none" aria-hidden="true"><source src="10-3-yt-dejagu.mp4" type="video/mp4"></video>
             <div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
           </div>
-          <figcaption><span class="t"><span class="g">DejaGu</span> <span class="g"><span class=tri>▸</span> <b>MaguSol e Cuba Mercúrio</b></span></span> <span class="m" data-i18n="s3.m">direção &amp; edição</span></figcaption>
+          <figcaption><span class="t"><span class="g">DejaGu</span> <span class="g"><span class=tri>▸</span> <b>MaguSol e Cuba</b></span></span> <span class="m" data-i18n="s3.m">direção &amp; edição</span></figcaption>
         </figure>
         <figure class="video reveal">
           <div class="frame" data-yt="HNef9iabx9k">
@@ -1015,11 +1015,11 @@ button,a,summary,[role=button],.frame,.play,.btn,.tclip,#tlbar *,.langs button,.
         </figure>
         <figure class="video reveal">
           <div class="frame" data-yt="GEqNdAtAgA0">
-            <img src="https://i.ytimg.com/vi/GEqNdAtAgA0/hqdefault.jpg" alt="Semente — BICHO, Luciano Pessoa" loading="lazy">
+            <img src="https://i.ytimg.com/vi/GEqNdAtAgA0/hqdefault.jpg" alt="Semente — BICHO" loading="lazy">
             <video class="loop" muted loop playsinline preload="none" aria-hidden="true"><source src="2-sc-bicho2.mp4" type="video/mp4"></video>
             <div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
           </div>
-          <figcaption><span class="t"><span class="g">Semente</span> <span class="g"><span class=tri>▸</span> <b>BICHO</b> · Luciano Pessoa</span></span> <span class="m" data-i18n="s3.m">direção &amp; edição</span></figcaption>
+          <figcaption><span class="t"><span class="g">Semente</span> <span class="g"><span class=tri>▸</span> <b>BICHO</b></span></span> <span class="m" data-i18n="s3.m">direção &amp; edição</span></figcaption>
         </figure>
       </div>
     </div>
@@ -2314,7 +2314,8 @@ upd();
   #chead .sec-head.on{opacity:1}
   #chead .sec-desc br{display:none}
   #cdeck .sec-desc br{display:none}
-  #cdeck .videos{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.7rem;overflow:visible!important;padding:0!important;margin:0!important}
+  #cdeck .videos{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(.7rem + 6px) .7rem;overflow:visible!important;padding:0!important;margin:0!important}
+  #cdeck .videos + .videos{margin-top:calc(.7rem + 6px)!important} /* 2o grupo (ex. dança 3+2) nao encosta no titulo de cima */
   #cdeck .videos .video{margin:0!important;flex:none!important}
   #cdeck .videos figcaption span{white-space:normal!important}
   #cdeck .videos figcaption .m{font-size:.68rem}
@@ -2514,7 +2515,7 @@ requestAnimationFrame(function(){deck.scrollTo({left:W(),behavior:'auto'})});
 addEventListener('resize',function(){deck.scrollTo({left:(cur+1)*W(),behavior:'auto'})});
 var waf=document.querySelector('.wa-float');
 var barTk=false;
-function barChk(){barTk=false;var r=stage.getBoundingClientRect(),vh=innerHeight;var hr=chead.getBoundingClientRect();var on=hr.top<=vh-24&&r.bottom>=vh-52; /* entra quando o titulo da 1a sessao comeca a aparecer por baixo */ /* recolhe so quando a divisa da proxima parte chega ~no meio da barra */var vis=r.top<vh&&r.bottom>0;bar.classList.toggle('on',on);if(waf)waf.classList.toggle('wa-hide-carousel',vis);}
+function barChk(){barTk=false;var r=stage.getBoundingClientRect(),vh=innerHeight;var hr=chead.getBoundingClientRect();var sv=secs[cur]&&secs[cur].querySelectorAll('.video'),lv=sv&&sv.length?sv[sv.length-1].getBoundingClientRect().bottom:r.bottom,gEnd=Math.min(r.bottom,lv+16);var on=hr.top<=vh-24&&gEnd>=vh*0.42; /* a barra fica enquanto o FIM REAL do ultimo video da sessao ativa ainda esta na metade de cima da tela ou abaixo */ /* entra quando o titulo da 1a sessao comeca a aparecer por baixo */ /* recolhe so quando a divisa da proxima parte chega ~no meio da barra */var vis=r.top<vh&&r.bottom>0;bar.classList.toggle('on',on);if(waf)waf.classList.toggle('wa-hide-carousel',vis);}
 addEventListener('scroll',function(){if(!barTk){barTk=true;requestAnimationFrame(barChk)}},{passive:true});
 addEventListener('resize',barChk,{passive:true});barChk();
 setActive(1);
@@ -2763,5 +2764,6 @@ function fix(){
 setTimeout(fix,6500);setTimeout(fix,10000);
 })();
 </script>
+<style id="cap-fit">@media(max-width:820px){figcaption .g.fit-s{font-size:11.4px;white-space:nowrap}}</style>
 </body>
           </html>
