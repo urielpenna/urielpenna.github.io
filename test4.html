@@ -447,8 +447,8 @@ body.lb-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.orb-ring{animation:none}
 .orb-pill{animation:none;rotate:calc(-1 * var(--a))}
 .orb-core img{animation:none}}
-.orbit-hint{display:none;margin:1rem auto 0;text-align:center;font-family:var(--mono);font-size:.56rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);opacity:.24;line-height:2}
-.orbit-hint .oh-tri{display:block;font-size:.55rem;margin-bottom:.1rem;animation:triBlink 1.1s ease-in-out infinite}
+.orbit-hint{display:none;margin:1rem auto 0;text-align:center;font-family:var(--mono);font-size:.56rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);opacity:.9;line-height:2;text-shadow:0 1px 6px rgba(0,0,0,.65)}
+.orbit-hint .oh-tri{display:block;font-size:1.05rem;line-height:1;margin-bottom:.15rem;color:var(--accent-hi);animation:triBlink 1.1s ease-in-out infinite}
 #servicos.orbiting .orbit-hint{display:block}
 @keyframes travelFly{from{transform:translate(0px,0px) scale(1);animation-timing-function:cubic-bezier(.455,.03,.515,.955)}to{transform:translate(var(--txx,0px),var(--txy,0px)) scale(var(--tss,1))}}
 @keyframes orb-pos-spin{from{transform:rotate(var(--a))}to{transform:rotate(calc(var(--a) + 360deg))}}
@@ -2302,6 +2302,12 @@ upd();
   #tlbar .rtk.on{background:var(--accent-hi)}
   #tlbar .rnum{position:absolute;top:3px;transform:translateX(-50%);font-size:.5rem;letter-spacing:.06em;color:var(--muted);line-height:1;pointer-events:none;white-space:nowrap}
   #tlbar .rnum.on{color:var(--accent-hi)}
+  #tlbar .tlhint{position:absolute;left:-6px;bottom:calc(100% + 3px);display:flex;flex-direction:column;align-items:flex-start;gap:3px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .5s ease;font-family:var(--mono)}
+  #tlbar.on .tlhint:not(.gone){opacity:1}
+  #tlbar .tlhint.gone{opacity:0;transition:opacity .45s ease}
+  #tlbar .tlhint .tlh-t{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:#F2EFE8;background:rgba(11,9,9,.82);border:1px solid rgba(232,120,60,.55);border-radius:6px;padding:.32rem .5rem;text-shadow:none}
+  #tlbar .tlhint .tlh-a{display:block;width:12px;text-align:center;font-size:.95rem;line-height:1;color:var(--accent-hi);text-shadow:0 1px 5px rgba(0,0,0,.7);animation:triBlink 1.1s ease-in-out infinite}
+  @media(prefers-reduced-motion:reduce){#tlbar .tlhint .tlh-a{animation:none}}
   #tlbar .tclip{position:absolute;height:11px;border-radius:2px;border:1px solid rgba(0,0,0,.35);opacity:.58;transform:scale(.95);cursor:pointer;transition:opacity .35s ease,filter .35s ease,transform .35s cubic-bezier(.22,.61,.21,1)}
   #tlbar .tclip.a{top:29px}
   #tlbar .tclip.b{top:41px}
@@ -2373,6 +2379,21 @@ labels.forEach(function(lb,i){
 var endt=document.createElement('div');endt.className='rtk';endt.style.left='100%';track.appendChild(endt);
 
 track.appendChild(ph);
+(function(){var KEY='tlhint-done',done=false;try{done=sessionStorage.getItem(KEY)==='1'}catch(e){}
+  var hint=document.createElement('div');hint.className='tlhint'+(done?' gone':'');hint.setAttribute('aria-hidden','true');
+  var tx=document.createElement('span');tx.className='tlh-t';var ar=document.createElement('span');ar.className='tlh-a';ar.textContent='\u25bc';
+  hint.appendChild(tx);hint.appendChild(ar);ph.appendChild(hint);
+  var TXT={pt:'Arraste para o lado',en:'Drag sideways',es:'Arrastra hacia el lado'};
+  function paint(){var l=(document.documentElement.lang||'pt').slice(0,2);tx.textContent=TXT[l]||TXT.pt}
+  paint();document.documentElement.addEventListener('langchange',paint);
+  function dismiss(){if(done)return;done=true;try{sessionStorage.setItem(KEY,'1')}catch(e){}hint.classList.add('gone');setTimeout(function(){hint.remove()},900)}
+  window.__tlHintDismiss=dismiss;
+  if(done){hint.remove();return}
+  track.addEventListener('pointerdown',dismiss);
+  bar.addEventListener('click',dismiss);
+  var base=null;
+  deck.addEventListener('scroll',function(){var w=deck.clientWidth;if(base===null){if(!w)return;base=w}if(Math.abs(deck.scrollLeft-base)>6)dismiss()},{passive:true});
+})();
 function posToFrac(pos){pos=Math.max(0,Math.min(secs.length-1,pos));var si=Math.max(0,Math.min(secs.length-2,Math.floor(pos)));return BND[si]+(pos-si)*(BND[si+1]-BND[si]);}
 function fracToPos(fr){fr=Math.max(0,Math.min(1,fr));var si=0;while(si<secs.length-2&&fr>BND[si+1])si++;return si+Math.max(0,Math.min(1,(fr-BND[si])/(BND[si+1]-BND[si])));}
 var drag=false,lastX=0,moved=0,suppress=false,animRaf=0,startX=0;
