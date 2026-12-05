@@ -518,7 +518,7 @@ section.clients{justify-content:center}
 .gate-tag::after{content:"EDITOR DE VÍDEO ▸ MOTION DESIGNER ▸ FILMMAKER"}
 html[lang="en"] .gate-tag::after{content:"VIDEO EDITOR ▸ MOTION DESIGNER ▸ FILMMAKER"}
 html[lang="es"] .gate-tag::after{content:"EDITOR DE VIDEO ▸ MOTION DESIGNER ▸ FILMMAKER"}
-.gate-logo{height:240px;width:auto;display:block}
+.gate-logo{height:240px;width:auto;display:block;overflow:visible} /* pedido 117: o A (extremo direito) nao pode ser cortado pela caixa invisivel do SVG durante o zoom-out/blur */
 .gate .loop-rail{position:absolute;left:50%;transform:translateX(-50%);bottom:6.4rem}
 .gate .gate-cue{position:absolute;bottom:1.1rem;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:.5rem}
 .gate .gate-cue i{width:1px;height:26px;background:linear-gradient(var(--accent-hi),transparent);display:block}
@@ -1897,10 +1897,26 @@ paths.forEach(function(p,i){var L=p.getTotalLength();lens[i]=L;if(L>maxL)maxL=L;
   p.style.fillOpacity='0';
   if(L>60){p.style.stroke='#FFFFFF';p.style.strokeWidth='14';p.style.strokeLinejoin='round';p.style.strokeLinecap='round';p.style.strokeDasharray=L;p.style.strokeDashoffset=L;}
 });
-g.animate([
-  {filter:'blur(14px)',opacity:.1,transform:'scale(1.7)'},
-  {filter:'blur(0px)',opacity:1,transform:'scale(1)'}
-],{duration:2400,delay:400,easing:'cubic-bezier(.22,.61,.36,1)',fill:'both'});
+/* pedido 116 (PREVIA atras de flag ?ca=1): aberracao cromatica — fantasmas RGB nitidos no grupo (offset grande->0) e o blur vai no SVG pai, assim as franjas coloridas ficam visiveis alem do desfoque; zera ao assentar */
+var _ca=/[?&]ca=1/.test(location.search);
+if(_ca){
+  /* fantasmas DEPOIS do blur na cadeia do SVG, DUPLICADOS com alpha 1: tracos finos desfocados tem alpha baixo e uma sombra so ficava invisivel; duas sombras iguais sobrepostas compoem alpha ~0.75 — franja RGB visivel que zera ao assentar */
+  var svgEl=document.getElementById('glsvg');
+  svgEl.animate([
+    {filter:'blur(10px) drop-shadow(-26px 0 0 rgb(255,0,70)) drop-shadow(-26px 0 0 rgb(255,0,70)) drop-shadow(26px 0 0 rgb(0,220,255)) drop-shadow(26px 0 0 rgb(0,220,255))'},
+    {filter:'blur(2px) drop-shadow(-8px 0 0 rgb(255,0,70)) drop-shadow(-8px 0 0 rgb(255,0,70)) drop-shadow(8px 0 0 rgb(0,220,255)) drop-shadow(8px 0 0 rgb(0,220,255))',offset:.72},
+    {filter:'blur(0px) drop-shadow(0px 0 0 rgba(255,0,70,0)) drop-shadow(0px 0 0 rgba(255,0,70,0)) drop-shadow(0px 0 0 rgba(0,220,255,0)) drop-shadow(0px 0 0 rgba(0,220,255,0))'}
+  ],{duration:2400,delay:400,easing:'cubic-bezier(.22,.61,.36,1)',fill:'both'});
+  g.animate([
+    {opacity:.1,transform:'scale(1.7)'},
+    {opacity:1,transform:'scale(1)'}
+  ],{duration:2400,delay:400,easing:'cubic-bezier(.22,.61,.36,1)',fill:'both'});
+}else{
+  g.animate([
+    {filter:'blur(14px)',opacity:.1,transform:'scale(1.7)'},
+    {filter:'blur(0px)',opacity:1,transform:'scale(1)'}
+  ],{duration:2400,delay:400,easing:'cubic-bezier(.22,.61,.36,1)',fill:'both'});
+}
 paths.forEach(function(p,i){var L=lens[i];
   if(L>60){
     p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:1100+1300*L/maxL,delay:600+(i%11)*70,easing:'cubic-bezier(.5,0,.1,1)',fill:'both'});
@@ -2605,20 +2621,20 @@ function centerGallery(ti,durK,ezK){ /* pedido 109: alvo explicito (a cena de de
   var ez=ezK||cenEase;
   (function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/dur);window.scrollTo({top:start+dist*ez(k),behavior:'instant'});if(k<1)cenAnim=requestAnimationFrame(step);else cenAnim=0})(performance.now());
 }
-/* pedido 112: arrasto do dedo — a centralizacao NAO espera mais o slide acabar: a cada evento de scroll do carrossel (arraste + snap) a pagina ja avanca ~22% em direcao ao alvo da cena no centro; quando o carrossel para, um 'settle' leve (28%/frame) termina o caminho. Cancela no scroll manual (wheel/touchmove), como antes. */
+/* pedido 112+118: acompanhamento vertical durante o arrasto do carrossel. ANTES: cada evento de scroll do deck saltava 22% — no POCO (eventos esparsos) viravam solavancos ('desce tremendo'). AGORA (118): um UNICO loop de requestAnimationFrame avanca ~22% da distancia restante POR FRAME (60fps = aproximacao exponencial continua), lendo o alvo vivo da cena no centro. O evento de scroll so religa o loop; ele mesmo termina quando chega (<1.5px), quando a animacao do go() (pedido 109) assume, ou quando a galeria sai da zona visivel. Sem passos por evento, sem disputar com o arraste. */
+var cenRaf=0;
 function cenVis(){var sr=stage.getBoundingClientRect();return sr.top<innerHeight*0.7&&sr.bottom>innerHeight*0.3}
-function cenFollowStep(){
-  if(!cenVis()||cenAnim)return;
+function cenLoop(){
+  cenRaf=0;
+  if(cenAnim||!cenVis())return;
   var t=cenTarget(cur);if(t===null)return;
   var y=window.scrollY||window.pageYOffset,d=t-y;
-  if(Math.abs(d)<2)return;
+  if(Math.abs(d)<1.5)return;
   lastCen=cur;
   window.scrollTo({top:y+d*0.22,behavior:'instant'});
+  cenRaf=requestAnimationFrame(cenLoop);
 }
-deck.addEventListener('scroll',function(){clearTimeout(cenT);cenFollowStep();cenT=setTimeout(function(){
-  if(!cenVis()||cenAnim)return;
-  (function settle(){var t=cenTarget(cur);if(t===null){cenAnim=0;return}var y=window.scrollY||window.pageYOffset,d=t-y;lastCen=cur;if(Math.abs(d)<1.5){cenAnim=0;return}window.scrollTo({top:y+d*0.28,behavior:'instant'});cenAnim=requestAnimationFrame(settle)})(performance.now());
-},90)},{passive:true});
+deck.addEventListener('scroll',function(){if(!cenRaf&&!cenAnim)cenRaf=requestAnimationFrame(cenLoop)},{passive:true});
 var waf=document.querySelector('.wa-float');
 var barTk=false;
 function barChk(){barTk=false;var r=stage.getBoundingClientRect(),vh=innerHeight;var hr=chead.getBoundingClientRect();var sv=secs[cur]&&secs[cur].querySelectorAll('.video'),lv=sv&&sv.length?sv[sv.length-1].getBoundingClientRect().bottom:r.bottom,gEnd=Math.min(r.bottom,lv+16);var _lk=secs[cur]&&secs[cur].classList.contains('lkd'),on=hr.top<=vh-24&&gEnd>=vh*0.64+(_lk?-40:48); /* a barra fica enquanto o FIM REAL do ultimo video da sessao ativa ainda esta na metade de cima da tela ou abaixo */ /* entra quando o titulo da 1a sessao comeca a aparecer por baixo */ /* recolhe so quando a divisa da proxima parte chega ~no meio da barra */var vis=r.top<vh&&r.bottom>0;bar.classList.toggle('on',on);if(waf)waf.classList.toggle('wa-hide-carousel',vis);}
