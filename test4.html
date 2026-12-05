@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script id="v3tiles">if(/[?&]tiles=10/.test(location.search)){document.documentElement.classList.add("tiles10");var _n=0;new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(el){if(el.nodeType===1&&el.classList&&el.classList.contains("tile")){var k=_n++%12;if([0,1,4,6,10].indexOf(k)<0)el.remove();}});});}).observe(document,{childList:true,subtree:true});}</script>
 <script>document.documentElement.classList.add("v3");if(/[?&]lite=1/.test(location.search))document.documentElement.classList.add("lite");</script>
+<style id="mb-pre">html:not(.mb-ok) .menu-btn{opacity:0!important;visibility:hidden!important;transition:none!important;animation:none!important}</style>
 <style id="hdr-pre">html.v3:not(.hdr-ready) header{visibility:hidden!important}</style>
 <title>Uriel Penna ▸ Editor de Vídeo & Motion Designer</title>
 <meta name="description" content="Edição e motion design para canais, marcas e artistas. Da mesa de montagem do Uriel Penna saíram vídeos com milhões de views, vinhetas para Bradesco Seguros e videoclipes autorais.">
@@ -1481,6 +1482,11 @@ const LANG_FADE=true;let _lfT;
 function setLang(l,instant){
   const cur=document.documentElement.getAttribute('data-ul');
   if(!LANG_FADE||instant||!cur||cur===l||matchMedia('(prefers-reduced-motion: reduce)').matches){clearTimeout(_lfT);document.documentElement.classList.remove('lf');document.documentElement.setAttribute('data-ul',l);_setLang(l);return}
+  if(/[?&]lfx=1/.test(location.search)){ /* previa: crossfade sobreposto, sem momento vazio: baixa a ~40% e o texto novo entra na metade da saida */
+    document.documentElement.setAttribute('data-ul',l);
+    const R=document.documentElement;R.classList.add('lf2');clearTimeout(_lfT);
+    _lfT=setTimeout(()=>{_setLang(l);requestAnimationFrame(()=>requestAnimationFrame(()=>R.classList.remove('lf2')))},110);return;
+  }
   document.documentElement.setAttribute('data-ul',l);
   document.documentElement.classList.add('lf');
   clearTimeout(_lfT);
@@ -2818,5 +2824,7 @@ html.ncD .nav-links a.nav-cta:hover{background:rgba(232,120,60,.24);box-shadow:0
 <style id="menu-noflash">html.v3:not(.hdr-ready) header.gating .menu-btn,html.v3:not(.hdr-ready) header .menu-btn{opacity:0!important;visibility:hidden!important}</style>
 <style id="avail-btn">.avail{background:linear-gradient(180deg,#10241A,#08130D);border-color:rgba(76,175,125,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}.avail.pressing{background:linear-gradient(180deg,#183B29,#0E2419)}.avail.tilt.on{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}.avail.glow{box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 0 26px rgba(76,175,125,.25)}.avail:hover{border-color:rgba(76,175,125,.3)}</style>
 <style id="inplace-css">html.inplace #cdeck section .videos .video.xp,html.inplace #cdeck section.danca5 .videos .video.xp.xp{order:0!important}</style>
+<style id="lfx-css">html.lf2 [data-i18n],html.lf2 [data-i18n-html]{opacity:.4;transition:opacity .11s ease-out}html:not(.lf2) [data-i18n],html:not(.lf2) [data-i18n-html]{transition:opacity .24s ease-in}</style>
+<script id="mb-ok-js">(function(){var d=document.documentElement,done=false;function ok(){if(done)return;done=true;d.classList.add("mb-ok")}function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){if(d.classList.contains("hdr-ready"))ok();else setTimeout(ok,300)})})}if(document.readyState==="complete")go();else addEventListener("load",go);setTimeout(ok,2500)})()</script>
 </body>
           </html>
