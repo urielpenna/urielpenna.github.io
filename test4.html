@@ -678,6 +678,7 @@ addEventListener('resize',upd,{passive:true});addEventListener('load',upd);upd()
 #cdeck section .videos .video.xp{grid-column:1/-1!important;width:100%!important;justify-self:stretch!important}
 #cdeck section.danca5 .videos .video.xp.xp{grid-column:1/-1!important;width:100%!important;justify-self:stretch!important}
 #cdeck section .videos .video.solo.solo{grid-column:1/-1!important;width:100%!important;justify-self:stretch!important}
+#cdeck .videos{grid-auto-flow:dense} /* pares preenchem buracos em volta do grande */
 ::view-transition-old(*),::view-transition-new(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.22,.61,.21,1)}
 ::view-transition-old(root),::view-transition-new(root){animation:none}
 </style>
@@ -2317,6 +2318,10 @@ upd();
   #cdeck .sec-desc br{display:none}
   #cdeck .videos{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(.7rem + 6px) .7rem;overflow:visible!important;padding:0!important;margin:0!important}
   #cdeck .videos + .videos{margin-top:calc(.7rem + 6px)!important} /* 2o grupo (ex. dança 3+2) nao encosta no titulo de cima */
+  #cdeck section.danca5>.wrap{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(.7rem + 6px) .7rem;grid-auto-flow:dense} /* danca vira 1 grade so: pares cruzam os grupos 3+2 */
+  #cdeck section.danca5>.wrap>*{grid-column:1/-1}
+  #cdeck section.danca5 .videos{display:contents!important}
+  #cdeck section.danca5 .sec-head{margin-bottom:0!important}
   #cdeck .videos .video{margin:0!important;flex:none!important}
   #cdeck .videos figcaption span{white-space:normal!important}
   #cdeck .videos figcaption .m{font-size:.68rem}
@@ -2579,11 +2584,13 @@ function xpLayout(){
   document.querySelectorAll('#cdeck section.work').forEach(sec=>{
     const all=[...sec.querySelectorAll('.videos .video')];if(!all.length)return;
     if(all.length<=2){all.forEach(v=>v.classList.add('solo'));return}  /* 2 videos: os dois grandes (sessao nao fica vazia) */
-    /* regra: sempre 1 video grande em destaque por sessao (o que toca, na sua posicao; senao o 1o, ou o 3o na danca comprida); o resto em pares; viuva fica PEQUENA sozinha na linha */
+    /* regra (pedido 80): o que toca SEMPRE grande na posicao (senao o 1o, ou o 3o na danca comprida); TODOS os demais tentam pares pequenos (grid denso pareia ate em volta do grande, inclusive cruzando os grupos da danca no mobile); so fica grande quem nao consegue par (total de pequenos impar => o ultimo vira grande) */
     const dan=sec.classList.contains('danca5');
     let lead=all.find(v=>v.classList.contains('xp'));
     if(!lead)lead=(dan&&all.length>=5)?all[2]:all[0];
     if(!lead.classList.contains('xp'))lead.classList.add('lead','solo');
+    const sm=all.filter(v=>v!==lead);
+    if(sm.length%2===1)sm[sm.length-1].classList.add('solo');
   });
 }
 document.addEventListener('DOMContentLoaded',xpLayout);xpLayout();
@@ -2803,11 +2810,11 @@ html.ncD .nav-links a.nav-cta:hover{background:rgba(232,120,60,.24);box-shadow:0
 <style id="avail-btn">.avail{background:#0C1B13;border-color:rgba(76,175,125,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}.avail.pressing{background:#12301F}.avail.tilt.on{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}.avail.glow{box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 0 26px rgba(76,175,125,.25)}.avail:hover{border-color:rgba(76,175,125,.3)}</style>
 <style id="lfx-css">html.lf2 [data-i18n],html.lf2 [data-i18n-html]{opacity:.4;transition:opacity .11s ease-out}html:not(.lf2) [data-i18n],html:not(.lf2) [data-i18n-html]{transition:opacity .24s ease-in}</style>
 <script id="mb-ok-js">(function(){var d=document.documentElement,done=false;function ok(){if(done)return;done=true;d.classList.add("mb-ok")}function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){if(d.classList.contains("hdr-ready"))ok();else setTimeout(ok,300)})})}if(document.readyState==="complete")go();else addEventListener("load",go);setTimeout(ok,2500)})()</script>
-<style id="nc-soft">html.ncD .nav-links a.nav-cta{border-color:rgba(232,120,60,.42);background:linear-gradient(180deg,rgba(17,13,10,.9),rgba(17,13,10,.84)),linear-gradient(180deg,rgba(232,120,60,.2),rgba(232,120,60,.05));font-weight:500;box-shadow:0 0 12px rgba(232,120,60,.1)}html.ncD .nav-links a.nav-cta:hover{border-color:rgba(232,120,60,.8);background:linear-gradient(180deg,rgba(17,13,10,.86),rgba(17,13,10,.8)),linear-gradient(180deg,rgba(232,120,60,.28),rgba(232,120,60,.08));box-shadow:0 0 16px rgba(232,120,60,.2)}</style>
+<style id="nc-soft">html.ncD .nav-links a.nav-cta{border-color:rgba(232,120,60,.21);background:linear-gradient(180deg,rgba(17,13,10,.9),rgba(17,13,10,.84)),linear-gradient(180deg,rgba(232,120,60,.2),rgba(232,120,60,.05));font-weight:500;box-shadow:0 0 12px rgba(232,120,60,.05)}html.ncD .nav-links a.nav-cta:hover{border-color:rgba(232,120,60,.4);background:linear-gradient(180deg,rgba(17,13,10,.86),rgba(17,13,10,.8)),linear-gradient(180deg,rgba(232,120,60,.28),rgba(232,120,60,.08));box-shadow:0 0 16px rgba(232,120,60,.1)}</style>
 <style id="avail-press">
 /* press do botao verde, padrao (pedido 79, combinacao A+B aprovada por delegacao): borda verde clara + halo largo e fraco + nucleo curto (A) e bolinha acesa + texto clareado (B) */
 .avail{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,border-color .4s ease}
-.avail.pressing{transition:box-shadow .11s ease-out,border-color .11s ease-out,transform .7s cubic-bezier(.2,.7,.2,1);border-color:rgba(120,235,170,.8);color:#EFFFF6;box-shadow:inset 0 0 16px rgba(110,235,165,.2),0 0 12px 1px rgba(120,240,175,.5),0 0 48px 12px rgba(76,175,125,.16)}
+.avail.pressing{transition:box-shadow .11s ease-out,border-color .11s ease-out,transform .7s cubic-bezier(.2,.7,.2,1);border-color:rgba(120,235,170,.8);color:#EFFFF6;box-shadow:inset 0 0 16px rgba(110,235,165,.2),0 0 12px rgba(120,240,175,.5),0 0 48px 12px rgba(76,175,125,.16)} /* sem spread no 2o glow: a linha fica com a mesma 1px do estado parado (pedido 82) */
 .avail.pressing i{background:#8DF5BC;box-shadow:0 0 22px 4px rgba(140,245,190,.95)}
 </style>
 <script id="faq-close">document.querySelectorAll('.faq details').forEach(function(d){d.addEventListener('click',function(e){if(!d.open||e.target.closest('summary')||e.target.closest('a,button,input,textarea,select'))return;var sel=window.getSelection&&String(window.getSelection());if(sel&&sel.length)return;d.open=false})})</script>
