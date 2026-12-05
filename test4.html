@@ -2690,7 +2690,7 @@ function cenLoop(){
 }
 var _cenT=null,_cenTT=0;var _v3t=null;
 /* pedido 124 (PREVIA ?vend=1): centralizacao vertical so assenta ~180ms depois que o carrossel para de rolar. pedido 125 (PREVIA ?vend=2): a vertical comeca no SOLTAR do dedo (nao espera o momentum acabar) e o assentamento usa mola (acelera e chega com leve sobressalto). Sem flag: acompanha o arraste (pedido 118) */
-var _vend=/[?&]vend=1/.test(location.search),_vend2=/[?&]vend=[23]/.test(location.search),_vend3=/[?&]vend=3/.test(location.search),cenVel=0;
+var _vm=(location.search.match(/[?&]vend=(\d)/)||[0,'3'])[1],_vend=_vm==='1',_vend2=_vm==='2'||_vm==='3',_vend3=_vm==='3',cenVel=0;/* pedido 137: vend=3 virou PADRAO (aprovado no POCO). ?vend=0/1/2 voltam aos modos antigos. */
 /* pedido 130: scroll vertical do usuario SEMPRE vence. Roda/toque vertical/teclado param o loop de centralizacao e travam (_vlock) ate o usuario mexer na galeria na horizontal (scrollLeft muda >8px). */
 var _vlock=false,_vlockSL=0,_tx=0,_ty=0;
 function userV(){_vlock=true;_vlockSL=deck.scrollLeft;clearTimeout(cenT);cancelCen();if(cenRaf){cancelAnimationFrame(cenRaf);clearTimeout(cenRaf);cenRaf=0}_v3t=null;cenVel=0}
@@ -2721,6 +2721,31 @@ deck.addEventListener('scroll',function(){
   else{cenStart()}
 },{passive:true});
  /* no soltar: comeca quase ja (60ms so pra ignorar micro-tremor do dedo) */
+/* pedido 136 (PREVIA ?loop=2): fila circular de verdade. Sem clones e sem scroll nativo no deck: cada sessao e posicionada por transform (modulo n), a que sai por um lado reaparece no outro. deck.scrollLeft/scrollTo viram um adaptador (pos continua em unidades de sessao), entao agulha, setas, timeline, vend e warm seguem funcionando. */
+if(/[?&]loop=2/.test(location.search)){(function(){
+  fc.remove();lc.remove();Element.prototype.scrollTo.call(deck,{left:0,behavior:'instant'});
+  var L=[].slice.call(deck.querySelectorAll(':scope>section.work'));if(L.length!==n)return;
+  deck.style.overflowX='hidden';deck.style.scrollSnapType='none';deck.style.scrollBehavior='auto';deck.style.touchAction='pan-y';
+  L.forEach(function(el){el.style.willChange='transform'});
+  var pos=0,ar=0,pid=null,sx=0,sy=0,lx=0,lt=0,v=0,dragging=false,startIdx=0,sup=false;
+  function md(a){return((a%n)+n)%n}
+  function render(){var w=W();for(var k=0;k<n;k++){var d=k-pos;d-=n*Math.round(d/n);L[k].style.transform='translate3d('+(d*w-k*w).toFixed(1)+'px,0,0)';L[k].style.visibility=Math.abs(d)<1.06?'':'hidden'}}
+  function emit(){deck.dispatchEvent(new Event('scroll'))}
+  function stopA(){if(ar){cancelAnimationFrame(ar);ar=0}}
+  function animTo(tgt,dur){stopA();var from=pos,dl=tgt-from;dl-=n*Math.round(dl/n);if(Math.abs(dl)<0.002){pos=from+dl;render();emit();return}
+    var t0=0;(function st(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-k,3);pos=from+dl*e;render();emit();ar=k<1?requestAnimationFrame(st):0})(performance.now())}
+  Object.defineProperty(deck,'scrollLeft',{configurable:true,get:function(){return(md(pos)+1)*W()},set:function(x){pos=x/W()-1;render();emit()}});
+  deck.scrollTo=function(o){var x=(typeof o==='object')?o.left:o;if(x==null)return;var tg=x/W()-1;if(o&&o.behavior==='smooth')animTo(tg,560);else{stopA();pos=tg;render();emit()}};
+  deck.addEventListener('pointerdown',function(e){if(e.button>0)return;stopA();animStop();pid=e.pointerId;sx=lx=e.clientX;sy=e.clientY;lt=e.timeStamp;v=0;dragging=false;startIdx=Math.round(pos)},{passive:true});
+  deck.addEventListener('pointermove',function(e){if(e.pointerId!==pid)return;
+    if(!dragging){var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.2){dragging=true;try{deck.setPointerCapture(pid)}catch(_){}}else return}
+    var dt=Math.max(1,e.timeStamp-lt);v=v*0.7+(-(e.clientX-lx)/W()/dt)*0.3;pos-=(e.clientX-lx)/W();lx=e.clientX;lt=e.timeStamp;render();emit()},{passive:true});
+  function end(e){if(e.pointerId!==pid)return;pid=null;if(!dragging)return;dragging=false;sup=true;setTimeout(function(){sup=false},80);
+    var tg=Math.round(pos+v*220);tg=Math.max(startIdx-1,Math.min(startIdx+1,tg));animTo(tg,Math.min(620,380+Math.abs(tg-pos)*260))}
+  deck.addEventListener('pointerup',end,{passive:true});deck.addEventListener('pointercancel',end,{passive:true});
+  deck.addEventListener('click',function(e){if(sup){e.stopPropagation();e.preventDefault()}},true);
+  render();
+})()}
 var waf=document.querySelector('.wa-float');
 var barTk=false;
 function barChk(){barTk=false;var r=stage.getBoundingClientRect(),vh=innerHeight;var hr=chead.getBoundingClientRect();var sv=secs[cur]&&secs[cur].querySelectorAll('.video'),lv=sv&&sv.length?sv[sv.length-1].getBoundingClientRect().bottom:r.bottom,gEnd=Math.min(r.bottom,lv+16);var _lk=secs[cur]&&secs[cur].classList.contains('lkd'),on=hr.top<=vh-24&&gEnd>=vh*0.64+(_lk?-40:48); /* a barra fica enquanto o FIM REAL do ultimo video da sessao ativa ainda esta na metade de cima da tela ou abaixo */ /* entra quando o titulo da 1a sessao comeca a aparecer por baixo */ /* recolhe so quando a divisa da proxima parte chega ~no meio da barra */var vis=r.top<vh&&r.bottom>0;bar.classList.toggle('on',on);if(waf)waf.classList.toggle('wa-hide-carousel',vis);}
