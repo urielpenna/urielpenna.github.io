@@ -2695,7 +2695,7 @@ function paint(){
   em.style.opacity=(0.10+0.90*p).toFixed(3);
   em.style.filter='saturate('+(1.5-0.5*p).toFixed(3)+')'; /* sem blur: so fade (pesado no celular) */
   var tgt=p>=0.95?1:0;
-  if(!ticking&&T!==tgt){ticking=true;step._l=undefined;requestAnimationFrame(step);}
+  if(tgt===0){if(r.top>vh&&T!==0){T=0;apply();}}else if(!ticking&&T!==tgt){ticking=true;step._l=undefined;requestAnimationFrame(step);} /* sem animacao de saida ao voltar: so a de entrada */
   function step(t){
     if(step._l===undefined)step._l=t;
     var dt=Math.min(64,t-step._l);step._l=t;
@@ -2816,5 +2816,6 @@ html.ncD .nav-links a.nav-cta:hover{background:rgba(232,120,60,.24);box-shadow:0
 </style>
 <script>(function(){var m=/[?&]navcta=([abcd])/i.exec(location.search);document.documentElement.classList.add('nc'+(m?m[1]:'d').toUpperCase())})()</script>
 <style id="menu-seal">@media(max-width:720px){header:has(.nav-links.open){background:#0B0909!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.v3 .nav-links.open{box-shadow:0 -28px 0 #0B0909}}</style>
+<style id="menu-noflash">html.v3:not(.hdr-ready) header.gating .menu-btn,html.v3:not(.hdr-ready) header .menu-btn{opacity:0!important;visibility:hidden!important}</style>
 </body>
           </html>
