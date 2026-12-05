@@ -2866,6 +2866,7 @@ html.ncD .nav-links a.nav-cta:hover{background:rgba(232,120,60,.24);box-shadow:0
 <script id="nc-align2-js">(function(){var p=document.getElementById('menuPanel');if(!p)return;function al(){if(innerWidth>720){p.style.removeProperty('--cx');return}var as=p.querySelectorAll('a'),c=p.querySelector('.nav-cta'),f=as[0];if(!c||!f)return;p.style.removeProperty('--cx');var n=[].find.call(c.childNodes,function(x){return x.nodeType==3&&x.textContent.trim()});if(!n)return;var r=document.createRange();r.selectNodeContents(n);var x=r.getBoundingClientRect().left-f.getBoundingClientRect().left;if(x>0)p.style.setProperty('--cx',x.toFixed(1)+'px')}
 al();addEventListener('load',al);addEventListener('resize',al);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(al);document.documentElement.addEventListener('langchange',function(){setTimeout(al,60)});var b=document.getElementById('menuBtn');if(b)b.addEventListener('click',al);setTimeout(al,400)})()</script>
 <style id="tl-variants">
+#cdeck section.work>.wrap{padding-bottom:60px!important} /* pedido 102: area limpa maior abaixo do ultimo video, pra dica + faixa */
 #tlbar.tl-a .tltop{display:flex!important;margin:7px 0 3px;font-size:.62rem}
 #tlbar.tl-a .tltop .tc{transition:opacity .45s ease;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 #tlbar.tl-a .tltop .tc.fade{opacity:0}
@@ -2878,7 +2879,9 @@ al();addEventListener('load',al);addEventListener('resize',al);if(document.fonts
 .tlstrip{position:fixed;left:0;right:0;bottom:84px;text-align:center;pointer-events:none;z-index:79;opacity:0;transition:opacity .45s ease,bottom .45s cubic-bezier(.2,.8,.2,1)}
 .tlstrip.show{opacity:1}
 .tlstrip.lift{bottom:118px} /* sobe quando a dica da agulha esta visivel, pra nao sobrepor */
-.tlstrip .ts-i{display:inline-block;background:rgba(11,9,9,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(242,239,232,.14);border-radius:999px;padding:7px 16px;font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#F2EFE8;transition:opacity .45s ease}
+.tlstrip .ts-i{display:inline-block;background:rgba(11,9,9,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(242,239,232,.14);border-radius:999px;padding:7px 16px;font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#F2EFE8;transition:opacity .45s ease;white-space:nowrap;box-sizing:border-box;overflow:hidden}
+.tlstrip .ts-i .ts-t{display:inline-block;transition:opacity .19s ease}
+.tlstrip .ts-i.tx-fade .ts-t{opacity:0}
 .tlstrip .ts-i .tg-l{color:var(--accent-hi)}
 .tlstrip .ts-i.fade{opacity:0}
 </style>
@@ -2894,7 +2897,7 @@ var el=null,strip=null;
 if(v==='a'){barEl.classList.add('tl-a')}
 if(v==='b'){el=document.createElement('div');el.className='tltag';track.appendChild(el)}
 if(v==='c'){el=document.createElement('div');el.className='tlbig';document.body.appendChild(el)}
-if(v==='d'){strip=document.createElement('div');strip.className='tlstrip';strip.innerHTML='<span class="ts-i"></span>';document.body.appendChild(strip);el=strip.firstChild;
+if(v==='d'){strip=document.createElement('div');strip.className='tlstrip';strip.innerHTML='<span class="ts-i"><span class="ts-t"></span></span>';document.body.appendChild(strip);el=strip.firstChild;el._txt=el.firstChild;
   var hintEl=null,deckEl=document.getElementById('cdeck');
   /* a faixa sobe acima da dica quando ela aparece e nunca cobre legendas/textos (pedido 97/98): se um texto estiver na faixa, ela sobe pra cima dele (fica sobre o video, que eh vidro OK) */
   var layoutStrip=function(){if(!hintEl)hintEl=barEl.querySelector('.tlhint');
@@ -2923,12 +2926,27 @@ function render(){
   var p=parts();
   if(v==='b'){el.innerHTML='<span class="tg-l">'+p[0]+'</span> \u25b8 '+p[1]}
   else if(v==='c'){el.innerHTML='<span class="tb-k">'+p[0]+'</span>'+p[1].charAt(0)+p[1].slice(1).toLowerCase()}
-  else if(v==='d'){el.innerHTML='<span class="tg-l">'+p[0]+'</span> &nbsp;\u25b8&nbsp; '+p[1]}
+  else if(v==='d'){el._txt.innerHTML='<span class="tg-l">'+p[0]+'</span> &nbsp;\u25b8&nbsp; '+p[1]}
 }
 render();
 var last=scn.textContent;
 new MutationObserver(function(){
   if(scn.textContent===last)return;last=scn.textContent;
+  if(v==='d'){ /* pedido 100: UMA caixa persistente; largura anima com mola sutil, texto troca em crossfade */
+    el.classList.add('tx-fade');clearTimeout(fadeT);
+    fadeT=setTimeout(function(){
+      el.getAnimations().forEach(function(a){a.cancel()}); /* sem cancelar, o fill antigo trava a largura */
+      var oldW=el.offsetWidth;
+      el.style.width='auto';
+      render();
+      var newW=el.offsetWidth;
+      el.style.width=oldW+'px';void el.offsetWidth;
+      el.animate([{width:oldW+'px'},{width:newW+'px'}],{duration:420,easing:'cubic-bezier(.34,1.25,.4,1)'});
+      setTimeout(function(){el.style.width='auto'},430);
+      setTimeout(function(){el.classList.remove('tx-fade')},390); /* crossfade de entrada so depois da caixa ter largura (pedido 101: texto nunca vaza) */
+    },190);
+    return;
+  }
   var t=(v==='a')?scn:el;
   t.classList.add('fade');clearTimeout(fadeT);
   fadeT=setTimeout(function(){render();t.classList.remove('fade');
