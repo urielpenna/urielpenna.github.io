@@ -1523,7 +1523,10 @@ document.querySelectorAll('.frame[data-yt], .frame[data-vimeo]').forEach(f => {
     ifr.title = (f.closest('figure').querySelector('.t') || {}).textContent || 'vídeo';
     f.innerHTML = '';
     f.appendChild(ifr);
-    ifr.addEventListener('load', () => { try { if (f.dataset.yt) ifr.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}), '*'); else ifr.contentWindow.postMessage(JSON.stringify({method:'addEventListener',value:'timeupdate'}), '*'); } catch(e){} });
+    f._got = false;
+    /* registra o ouvinte de tempo; o player pode ainda nao estar pronto no 'load', entao repete ate chegar o 1o tempo (resume-ping) */
+    const ping = () => { try { if (f.dataset.yt) ifr.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}), '*'); else { ifr.contentWindow.postMessage(JSON.stringify({method:'addEventListener',value:'timeupdate'}), '*'); ifr.contentWindow.postMessage(JSON.stringify({method:'addEventListener',value:'pause'}), '*'); } } catch(e){} };
+    ifr.addEventListener('load', () => { let n = 0; ping(); const iv = setInterval(() => { n++; if (f._got || !ifr.isConnected || n > 30) { clearInterval(iv); return; } ping(); }, 400); });
   });
 });
 
@@ -2625,7 +2628,8 @@ addEventListener('message',e=>{
   let t=null;
   if(d.event==='infoDelivery'&&d.info&&typeof d.info.currentTime==='number')t=d.info.currentTime;
   else if(d.event==='timeupdate'&&d.data&&typeof d.data.seconds==='number')t=d.data.seconds;
-  if(t!==null)fr._t=t;
+  if(t!==null){if(t>0.5||!(fr._t>1))fr._t=t;fr._got=true} /* ignora o 0 inicial do player enquanto ele ainda busca o start */
+  else if(d.event==='pause'&&d.data&&typeof d.data.seconds==='number'){fr._t=d.data.seconds}
 });
 /* quem deixa de ser o principal volta pra thumbnail animada (sem player) e guarda o tempo */
 function demoteOthers(keep){
@@ -2713,7 +2717,7 @@ paint();apply();
 .nav-links a:active,.soc a:active,.nav-links a.pressing,.soc a.pressing{color:#E8783C}
 .btn.ghost:active,.btn.ghost.pressing{color:#E8783C;border-color:#E8783C}
 .hero .cta-row .btn.ghost:active>span,.hero .cta-row .btn.ghost.pressing>span{color:#E8783C!important;-webkit-text-fill-color:#E8783C}
-.faq details.pressing{border-color:#E8783C!important;box-shadow:0 0 12px 1px rgba(232,120,60,.28)!important}
+.faq details.pressing{border-color:#E8783C!important}
 .menu-btn:active,.langs button:active,.menu-btn.pressing,.langs button.pressing{color:#E8783C}
 </style>
 <script id="press-js">
@@ -2729,11 +2733,14 @@ function down(e){
   if(el.matches('.nav-links a'))el.style.transformOrigin='left center';
   cur=el;el.classList.add('pressing');var hf=getComputedStyle(el).filter!=='none';el._hf=hf;
   an=el.animate(hf?[{scale:'1'},{scale:String(sc)}]:[{scale:'1',filter:'brightness(1)'},{scale:String(sc),filter:'brightness(1.14)'}],{duration:110,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
+  /* glow: escala reduzida => glow laranja maior (soma uma camada ao glow existente); ao soltar volta ao anterior */
+  var bs=getComputedStyle(el).boxShadow,bb=bs==='none'?'':bs+',';el._g0=bb+'0 0 0 0 rgba(232,120,60,0)';el._g1=bb+'0 0 16px 3px rgba(232,120,60,.42)';
+  el._gl=el.animate([{boxShadow:el._g0},{boxShadow:el._g1}],{duration:110,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
 }
 function up(){
   if(!cur)return;var el=cur,a=an;cur=an=null;el.classList.remove('pressing');
   var st=getComputedStyle(el),sc=st.scale==='none'?'1':st.scale,fl=st.filter==='none'?'brightness(1)':st.filter;
-  a.cancel();
+  a.cancel();if(el._gl){el._gl.cancel();el.animate([{boxShadow:el._g1},{boxShadow:el._g0}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});el._gl=null}
   el.animate(el._hf?[{scale:sc},{scale:'1.015',offset:.55},{scale:'1'}]:[{scale:sc,filter:fl},{scale:'1.015',filter:'brightness(1)',offset:.55},{scale:'1',filter:'brightness(1)'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});
 }
 document.addEventListener('pointerdown',down,{passive:true});
