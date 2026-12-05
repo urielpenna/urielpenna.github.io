@@ -2221,7 +2221,7 @@ paint();
 @media(prefers-reduced-motion:reduce){.tilt{transform:none!important}.cta-strip.tilt:active{transform:none}}</style>
 <script>(function(){
 var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-document.querySelectorAll('.cta-strip,.cta-row .btn,.contact a.btn,.svc-orbit .orb-pill').forEach(function(el){
+document.querySelectorAll('.cta-strip,.cta-row .btn,.contact a.btn,.svc-orbit .orb-pill,.avail').forEach(function(el){
   el.classList.add('tilt');
   if(!fine)return;
   var orb=el.classList.contains('orb-pill');
@@ -2709,12 +2709,12 @@ paint();apply();
 /* microinteracao de pressionar em todos os botoes: escala leve + brilho, via WAAPI (independe das transicoes de cada botao) */
 (function(){
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var SEL='.btn,.menu-btn,.wa-float,.langs button,.nav-links a,.soc a,#cdeck .prv,#cdeck .nxt,.reel-play,.lb-close,.cta-strip,.faq summary,button';
+var SEL='.btn,.menu-btn,.wa-float,.langs button,.nav-links a,.soc a,#cdeck .prv,#cdeck .nxt,.reel-play,.lb-close,.cta-strip,.faq summary,.avail,button';
 var cur=null,an=null;
 function down(e){
   var el=e.target.closest&&e.target.closest(SEL);if(!el||el.disabled)return;
   if(el.matches('.faq summary'))el=el.parentElement;
-  var big=el.matches('.cta-strip,.nav-links a,.faq details'),sc=big?.975:.94;
+  var big=el.matches('.cta-strip,.nav-links a,.faq details,.avail'),sc=big?.975:.94;
   if(el.matches('.nav-links a'))el.style.transformOrigin='left center';
   cur=el;el.classList.add('pressing');var hf=getComputedStyle(el).filter!=='none';el._hf=hf;
   an=el.animate(hf?[{scale:'1'},{scale:String(sc)}]:[{scale:'1',filter:'brightness(1)'},{scale:String(sc),filter:'brightness(1.14)'}],{duration:110,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
@@ -2809,5 +2809,6 @@ html.ncD .nav-links a.nav-cta:hover{background:rgba(232,120,60,.24);box-shadow:0
 <script>(function(){var m=/[?&]navcta=([abcd])/i.exec(location.search);document.documentElement.classList.add('nc'+(m?m[1]:'d').toUpperCase())})()</script>
 <style id="menu-seal">@media(max-width:720px){header:has(.nav-links.open){background:#0B0909!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.v3 .nav-links.open{box-shadow:0 -28px 0 #0B0909}}</style>
 <style id="menu-noflash">html.v3:not(.hdr-ready) header.gating .menu-btn,html.v3:not(.hdr-ready) header .menu-btn{opacity:0!important;visibility:hidden!important}</style>
+<style id="avail-btn">.avail{background:linear-gradient(180deg,#10241A,#08130D);border-color:rgba(76,175,125,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}.avail.tilt.on{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}.avail.glow{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 0 26px rgba(76,175,125,.25)}.avail:hover{border-color:rgba(76,175,125,.55)}</style>
 </body>
           </html>
