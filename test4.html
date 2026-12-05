@@ -2543,7 +2543,8 @@ function goA(i){var w=W();i=Math.max(0,Math.min(n-1,i));var from=deck.scrollLeft
   (function step(now){var ms=now-t0,k=Math.min(1,ms/dur);wrapT=now;deck.scrollLeft=from+(to-from)*(k>=1?1:ease(ms));
     if(k<1){animRaf=requestAnimationFrame(step)}else{animRaf=0;deck.scrollLeft=to;deck.style.scrollSnapType='';deck.style.scrollBehavior=''}})(t0);}
 deck.addEventListener('touchstart',animStop,{passive:true});
-function scrubTo(cx){var r=track.getBoundingClientRect();var fr=(cx-r.left)/r.width;deck.style.scrollSnapType='none';deck.style.scrollBehavior='auto';deck.scrollLeft=(fracToPos(fr)+1)*W();}
+var _scrCx=0,_scrRaf=0;
+function scrubTo(cx){_scrCx=cx;if(_scrRaf)return;_scrRaf=requestAnimationFrame(function(){_scrRaf=0;var r=track.getBoundingClientRect();var fr=(_scrCx-r.left)/r.width;deck.style.scrollSnapType='none';deck.style.scrollBehavior='auto';deck.scrollLeft=(fracToPos(fr)+1)*W();});} /* pedido 123: scrub da agulha coalescido por rAF (1 escrita por frame, sem layout forcado por evento) */
 track.addEventListener('pointerdown',function(e){animStop();drag=true;lastX=e.clientX;startX=e.clientX;moved=0;if(track.setPointerCapture)try{track.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();});
 track.addEventListener('pointermove',function(e){if(!drag)return;moved+=Math.abs(e.clientX-lastX);lastX=e.clientX;if(moved>6)scrubTo(e.clientX);});
 track.addEventListener('pointerup',function(e){if(!drag)return;drag=false;deck.style.scrollSnapType='';deck.style.scrollBehavior='';var r=track.getBoundingClientRect();var fr=(e.clientX-r.left)/r.width;if(moved>6){suppress=true;setTimeout(function(){suppress=false},80);}goA(Math.round(fracToPos(fr)));});
@@ -2576,6 +2577,10 @@ function setActive(pos){
   marks.forEach(function(m,k){m.d.classList.toggle('on',k===i);m.l.classList.toggle('on',k===i);m.t.classList.toggle('on',k===i);m.c.classList.toggle('on',k===i)});
   scn.textContent='CENA '+labels[i]+' \u25b8 '+titles[i].split('\u25b8').pop().trim().toUpperCase();
 }
+/* pedido 123: agulha via transform (compositado, sem layout) em vez de left+clamp por frame; setActive so quando o indice muda; largura do trilho cacheada */
+var _tlW=0,_lastAi=-1;
+function _tlWid(){var tw=track.getBoundingClientRect().width;if(tw>0)_tlW=tw;return _tlW}
+addEventListener('resize',function(){_tlW=0},{passive:true});
 deck.addEventListener('scroll',function(){
   requestAnimationFrame(function(){
     var sl=deck.scrollLeft,w=W(),guard=performance.now()-wrapT<700;
@@ -2583,8 +2588,10 @@ deck.addEventListener('scroll',function(){
       if(sl>=(n+1)*w-2){deck.style.scrollSnapType='none';deck.scrollLeft=sl-n*w;void deck.offsetWidth;deck.style.scrollSnapType='';sl=deck.scrollLeft;}
       else if(sl<=2){deck.style.scrollSnapType='none';deck.scrollLeft=sl+n*w;void deck.offsetWidth;deck.style.scrollSnapType='';sl=deck.scrollLeft;}
     }
-    ph.style.left='clamp(7px,'+(posToFrac(sl/w-1)*100)+'%,calc(100% - 7px))';
-    setActive(Math.round(sl/w));
+    var tw=_tlWid();var px=7+posToFrac(sl/w-1)*(tw-14);
+    ph.style.transform='translateX('+px.toFixed(1)+'px) translateX(-50%)';
+    var ai=Math.round(sl/w);
+    if(ai!==_lastAi){_lastAi=ai;setActive(ai)}
   });
 },{passive:true});
 requestAnimationFrame(function(){deck.scrollTo({left:W(),behavior:'auto'})});
@@ -2629,13 +2636,17 @@ function cenVis(){var sr=stage.getBoundingClientRect();return sr.top<innerHeight
 function cenLoop(){
   cenRaf=0;
   if(cenAnim||!cenVis())return;
-  var t=cenTarget(cur);if(t===null)return;
+  var now=performance.now();
+  if(now-_cenTT>100){_cenTT=now;_cenT=cenTarget(cur)} /* pedido 123: alvo recalculado no maximo a cada 100ms (leituras de layout nao rodam todo frame durante o arraste) */
+  var t=_cenT;if(t===null||t===undefined)return;
   var y=window.scrollY||window.pageYOffset,d=t-y;
   if(Math.abs(d)<1.5)return;
+  if(d>14)d=14;else if(d<-14)d=-14; /* pedido 123: passo limitado — acompanha sem solavanco nem disputa com o arraste horizontal */
   lastCen=cur;
-  window.scrollTo({top:y+d*0.22,behavior:'instant'});
+  window.scrollTo({top:y+d,behavior:'instant'});
   cenRaf=requestAnimationFrame(cenLoop);
 }
+var _cenT=null,_cenTT=0;
 deck.addEventListener('scroll',function(){if(!cenRaf&&!cenAnim)cenRaf=requestAnimationFrame(cenLoop)},{passive:true});
 var waf=document.querySelector('.wa-float');
 var barTk=false;
