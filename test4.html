@@ -2800,7 +2800,16 @@ html.ncA .nav-links a.nav-cta:hover{background:none;color:#E8783C}
 html.ncB .nav-links a.nav-cta{color:#F2EFE8;border:1px solid rgba(232,120,60,.4);border-radius:999px;padding:.32rem .85rem;font-weight:400;font-size:.72rem;background:none}
 html.ncB .nav-links a.nav-cta:hover{background:rgba(232,120,60,.08);border-color:rgba(232,120,60,.8)}
 @media(max-width:720px){html.ncB .nav-links a.nav-cta{display:block;width:max-content;margin:.8rem 0 .1rem;padding:.5rem 1.05rem}}
+/* C: botao cheio vinho (igual ao "Orcar projeto"), pequeno, borda laranja fina */
+html.ncC .nav-links a.nav-cta{color:#F2EFE8;background:var(--accent);border:1px solid rgba(232,120,60,.7);border-radius:999px;padding:.5rem 1.1rem;font-weight:600;font-size:.74rem;letter-spacing:.12em}
+html.ncC .nav-links a.nav-cta:hover{background:var(--accent-hi);color:#F2EFE8}
+@media(max-width:720px){html.ncC .nav-links a.nav-cta{display:block;width:max-content;margin:.8rem 0 .1rem;padding:.62rem 1.25rem}}
+/* D: contorno laranja nitido com fundo levemente tingido e triangulo */
+html.ncD .nav-links a.nav-cta{color:#F2EFE8;background:rgba(232,120,60,.12);border:1px solid #E8783C;border-radius:999px;padding:.5rem 1.1rem;font-weight:600;font-size:.74rem;letter-spacing:.12em}
+html.ncD .nav-links a.nav-cta::before{content:"\25B8";color:#E8783C;margin-right:.5em}
+html.ncD .nav-links a.nav-cta:hover{background:rgba(232,120,60,.24)}
+@media(max-width:720px){html.ncD .nav-links a.nav-cta{display:block;width:max-content;margin:.8rem 0 .1rem;padding:.62rem 1.25rem}}
 </style>
-<script>(function(){var m=/[?&]navcta=([ab])/i.exec(location.search);if(m)document.documentElement.classList.add('nc'+m[1].toUpperCase())})()</script>
+<script>(function(){var m=/[?&]navcta=([abcd])/i.exec(location.search);if(m)document.documentElement.classList.add('nc'+m[1].toUpperCase())})()</script>
 </body>
           </html>
