@@ -2578,21 +2578,21 @@ addEventListener('resize',align);})()</script>
 <script id="proto-expand-js">
 /* regra: pequenos sempre em pares lado a lado; quem sobraria sozinho na linha fica grande (solo = largura total) */
 function xpLayout(){
-  document.querySelectorAll('#cdeck .videos').forEach(box=>{
-    const list=[...box.querySelectorAll('.video')];
-    const hasXp=list.some(v=>v.classList.contains('xp'));
-    list.forEach(v=>{v.classList.remove('solo','lead')});
-    if(box.closest('section').querySelectorAll('.video').length<=2){list.forEach(v=>v.classList.add('solo'));return}  /* 2 videos: os dois grandes (sessao nao fica vazia) */
-    const dan=box.closest('section.danca5');
-    let seq=list.filter(v=>v.classList.contains('xp')).concat(list.filter(v=>!v.classList.contains('xp'))); /* o que toca vai pro topo (order:-1); miniaturas agrupam em pares */
-    if(dan&&!hasXp&&list.length>=5){const l=list[2];l.classList.add('lead','solo');seq=[l].concat(list.filter(v=>v!==l));}
-    let seg=[];
-    const flush=()=>{if(seg.length%2===1)seg[seg.length-1].classList.add('solo');seg=[]};
-    seq.forEach(v=>{
-      if(v.classList.contains('xp')||v.classList.contains('lead')){flush()}
-      else seg.push(v);
+  document.querySelectorAll('#cdeck .videos').forEach(box=>box.querySelectorAll('.video').forEach(v=>v.classList.remove('solo','lead')));
+  document.querySelectorAll('#cdeck section.work').forEach(sec=>{
+    const all=[...sec.querySelectorAll('.videos .video')];if(!all.length)return;
+    if(all.length<=2){all.forEach(v=>v.classList.add('solo'));return}  /* 2 videos: os dois grandes (sessao nao fica vazia) */
+    /* regra: sempre 1 video grande em destaque por sessao (o que toca; senao o 1o, ou o 3o na danca comprida); o resto em pares; viuva fica grande */
+    const dan=sec.classList.contains('danca5');
+    let lead=all.find(v=>v.classList.contains('xp'));
+    const hasXp=!!lead;
+    if(!lead)lead=(dan&&all.length>=5)?all[2]:all[0];
+    if(!hasXp)lead.classList.add('lead','solo');
+    sec.querySelectorAll('.videos').forEach(box=>{
+      let seg=[];
+      [...box.querySelectorAll('.video')].forEach(v=>{if(v!==lead)seg.push(v)});
+      if(seg.length%2===1)seg[seg.length-1].classList.add('solo');
     });
-    flush();
   });
 }
 document.addEventListener('DOMContentLoaded',xpLayout);xpLayout();
