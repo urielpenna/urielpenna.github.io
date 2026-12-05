@@ -2875,7 +2875,9 @@ al();addEventListener('load',al);addEventListener('resize',al);if(document.fonts
 .tlbig{position:fixed;left:0;right:0;bottom:96px;text-align:center;pointer-events:none;z-index:79;font-family:var(--serif,serif);font-size:1.45rem;color:#F2EFE8;text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 4px rgba(0,0,0,.7);opacity:0;transition:opacity .5s ease;padding:0 20px}
 .tlbig.show{opacity:1}
 .tlbig .tb-k{display:block;font-family:var(--mono);font-size:.55rem;letter-spacing:.3em;color:var(--accent-hi);margin-bottom:5px}
-.tlstrip{position:fixed;left:0;right:0;bottom:84px;text-align:center;pointer-events:none;z-index:79}
+.tlstrip{position:fixed;left:0;right:0;bottom:84px;text-align:center;pointer-events:none;z-index:79;opacity:0;transition:opacity .45s ease,bottom .45s cubic-bezier(.2,.8,.2,1)}
+.tlstrip.show{opacity:1}
+.tlstrip.lift{bottom:118px} /* sobe quando a dica da agulha esta visivel, pra nao sobrepor */
 .tlstrip .ts-i{display:inline-block;background:rgba(11,9,9,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(242,239,232,.14);border-radius:999px;padding:7px 16px;font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#F2EFE8;transition:opacity .45s ease}
 .tlstrip .ts-i .tg-l{color:var(--accent-hi)}
 .tlstrip .ts-i.fade{opacity:0}
@@ -2883,15 +2885,24 @@ al();addEventListener('load',al);addEventListener('resize',al);if(document.fonts
 <script id="tl-variants-js">
 /* previas ?tl=a|b|c|d do nome da sessao na timeline (pedido 90/93); sem flag, nada muda */
 (function(){
-var q=new URLSearchParams(location.search),v=q.get('tl');if(!v||'abcd'.indexOf(v)<0)return;
-function boot(){
+var q=new URLSearchParams(location.search),v=q.get('tl')||'d'; /* padrao aprovado: faixa D (pedido 97); ?tl=a/b/c continuam disponiveis */
+if('abcd'.indexOf(v)<0)v='d';
+function boot(tries){
 var barEl=document.getElementById('tlbar'),track=document.getElementById('tltrack'),scn=document.getElementById('tlscn');
-if(!barEl||!track||!scn){setTimeout(boot,300);return}
+if(!barEl||!track||!scn){if((tries||0)<40)setTimeout(function(){boot((tries||0)+1)},300);return}
 var el=null,strip=null;
 if(v==='a'){barEl.classList.add('tl-a')}
 if(v==='b'){el=document.createElement('div');el.className='tltag';track.appendChild(el)}
 if(v==='c'){el=document.createElement('div');el.className='tlbig';document.body.appendChild(el)}
-if(v==='d'){strip=document.createElement('div');strip.className='tlstrip';strip.innerHTML='<span class="ts-i"></span>';document.body.appendChild(strip);el=strip.firstChild}
+if(v==='d'){strip=document.createElement('div');strip.className='tlstrip';strip.innerHTML='<span class="ts-i"></span>';document.body.appendChild(strip);el=strip.firstChild;
+  var hintEl=null;
+  var syncLift=function(){if(!hintEl)hintEl=barEl.querySelector('.tlhint');if(!hintEl)return;
+    var on=barEl.classList.contains('on');
+    strip.classList.toggle('show',on);
+    strip.classList.toggle('lift',on&&hintEl.classList.contains('clear')&&!hintEl.classList.contains('gone'))};
+  new MutationObserver(syncLift).observe(barEl,{attributes:true,attributeFilter:['class']});
+  setTimeout(function(){var h=barEl.querySelector('.tlhint');if(h){hintEl=h;new MutationObserver(syncLift).observe(h,{attributes:true,attributeFilter:['class']});syncLift()}},400);
+  syncLift();}
 function parts(){var t=scn.textContent||'';var i=t.indexOf('\u25b8');return i<0?['',t]:[t.slice(0,i).trim(),t.slice(i+1).trim()]}
 var fadeT=null,hideT=null;
 function render(){
