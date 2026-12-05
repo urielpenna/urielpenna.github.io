@@ -2356,7 +2356,7 @@ upd();
   #tlbar .rnum{position:absolute;top:3px;transform:translateX(-50%);font-size:.5rem;letter-spacing:.06em;color:var(--muted);line-height:1;pointer-events:none;white-space:nowrap}
   #tlbar .rnum.on{color:var(--accent-hi)}
   #tlbar .tlhint{position:absolute;left:-6px;bottom:calc(100% + 17px);display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:7px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .5s ease;font-family:var(--mono)}
-  #tlbar.on .tlhint:not(.gone){opacity:1}
+  #tlbar.on .tlhint.clear:not(.gone){opacity:1}
   #tlbar .tlhint.gone{opacity:0;transition:opacity .45s ease}
   #tlbar .tlhint .tlh-t{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,239,232,.82);background:none;border:0;padding:0;line-height:1;text-shadow:0 1px 8px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.7);transform:translateY(3px)} /* pedido 95: frase fica estatica na altura do triangulo no ponto maximo da descida */
   #tlbar .tlhint .tlh-a{display:block;width:12px;text-align:center;font-size:.95rem;line-height:1;color:var(--accent-hi);text-shadow:0 1px 5px rgba(0,0,0,.7);animation:triBlink 1.1s ease-in-out infinite}
@@ -2441,6 +2441,23 @@ track.appendChild(ph);
   paint();document.documentElement.addEventListener('langchange',paint);
   function dismiss(){if(done)return;done=true;hint.classList.add('gone')}
   window.__tlHintDismiss=dismiss;
+  /* pedido 96: a frase nunca cobre legenda nem sai da tela. 1) so aparece sobre fundo limpo (abaixo do ultimo item da galeria); 2) presa na horizontal: perto da borda direita a frase inverte pra esquerda da seta (a seta fica sempre junto da agulha) */
+  function placeHint(){
+    hint.style.flexDirection='';hint.style.left='-6px';
+    var hr=hint.getBoundingClientRect(),br=bar.getBoundingClientRect();
+    if(hr.right>br.right-14){hint.style.flexDirection='row';hint.style.left=(6-hint.offsetWidth)+'px'}
+    else if(hr.left<br.left+2){hint.style.left=(br.left-hr.left-4)+'px'}
+  }
+  function clr(){
+    if(done)return;var dr=deck.getBoundingClientRect(),cx=dr.left+dr.width/2,bot=0;
+    var secs2=deck.querySelectorAll(':scope>section.work');
+    for(var i=0;i<secs2.length;i++){var r=secs2[i].getBoundingClientRect();if(r.left<=cx&&r.right>=cx){
+      secs2[i].querySelectorAll('h2,p,.videos,.video,figcaption').forEach(function(e){var b=e.getBoundingClientRect().bottom;if(b>bot&&e.getBoundingClientRect().height>0)bot=b});break}}
+    var tt=tx.getBoundingClientRect(),ta=ar.getBoundingClientRect();
+    hint.classList.toggle('clear',Math.min(tt.top,ta.top)>=bot+5);
+    placeHint();
+  }
+  setInterval(clr,150);addEventListener('scroll',clr,{passive:true});deck.addEventListener('scroll',clr,{passive:true});addEventListener('resize',placeHint,{passive:true});clr();
   /* pedido 94: se a timeline recolher e voltar, a dica rearma (frase + seta + pulso) na posicao atual da agulha, mesmo apos interacao */
   var wasOn=bar.classList.contains('on');
   new MutationObserver(function(){
