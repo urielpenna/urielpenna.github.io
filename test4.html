@@ -2712,18 +2712,18 @@ paint();apply();
 /* microinteracao de pressionar em todos os botoes: escala leve + brilho, via WAAPI (independe das transicoes de cada botao) */
 (function(){
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var SEL='.btn,.menu-btn,.wa-float,.langs button,.nav-links a,.soc a,#cdeck .prv,#cdeck .nxt,.reel-play,.lb-close,.cta-strip,.faq summary,.avail,button';
+var SEL='.btn,.menu-btn,.wa-float,.langs button,.nav-links a,.soc a,#cdeck .prv,#cdeck .nxt,.reel-play,.lb-close,.cta-strip,.faq summary,.faq details[open] p,.avail,button';
 var cur=null,an=null;
 function down(e){
   var el=e.target.closest&&e.target.closest(SEL);if(!el||el.disabled)return;
-  if(el.matches('.faq summary'))el=el.parentElement;
+  if(el.matches('.faq summary'))el=el.parentElement;else if(el.matches('.faq details p'))el=el.closest('details');
   var big=el.matches('.cta-strip,.nav-links a,.faq details,.avail'),sc=big?.975:.94;
   if(el.matches('.nav-links a'))el.style.transformOrigin='left center';
   cur=el;el.classList.add('pressing');var hf=getComputedStyle(el).filter!=='none'||el.matches('.avail');el._hf=hf;
   an=el.animate(hf?[{scale:'1'},{scale:String(sc)}]:[{scale:'1',filter:'brightness(1)'},{scale:String(sc),filter:'brightness(1.14)'}],{duration:110,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
   /* glow: escala reduzida => glow laranja maior (soma uma camada ao glow existente); ao soltar volta ao anterior */
   var bs=getComputedStyle(el).boxShadow,bb=bs==='none'?'':bs+',';el._g0=bb+(el.matches('.avail')?'0 0 0 0 rgba(76,175,125,0)':'0 0 0 0 rgba(232,120,60,0)');el._g1=bb+(el.matches('.avail')?'0 0 38px 9px rgba(76,175,125,.2)':'0 0 30px 6px rgba(232,120,60,.16)');
-  el._gl=el.animate([{boxShadow:el._g0},{boxShadow:el._g1}],{duration:110,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
+  el._gl=(el.matches('.avail')&&/glow[AB]/.test(document.documentElement.className))?null:el.animate([{boxShadow:el._g0},{boxShadow:el._g1}],{duration:110,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'}); /* previas ?glow=a/b: glow do botao verde via CSS */
 }
 function up(){
   if(!cur)return;var el=cur,a=an;cur=an=null;el.classList.remove('pressing');
@@ -2817,5 +2817,16 @@ html.ncD .nav-links a.nav-cta:hover{background:rgba(232,120,60,.24);box-shadow:0
 <script id="mb-ok-js">(function(){var d=document.documentElement,done=false;function ok(){if(done)return;done=true;d.classList.add("mb-ok")}function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){if(d.classList.contains("hdr-ready"))ok();else setTimeout(ok,300)})})}if(document.readyState==="complete")go();else addEventListener("load",go);setTimeout(ok,2500)})()</script>
 <style id="nc-soft">html.ncD .nav-links a.nav-cta{border-color:rgba(232,120,60,.42);background:linear-gradient(180deg,rgba(17,13,10,.9),rgba(17,13,10,.84)),linear-gradient(180deg,rgba(232,120,60,.2),rgba(232,120,60,.05));font-weight:500;box-shadow:0 0 12px rgba(232,120,60,.1)}html.ncD .nav-links a.nav-cta:hover{border-color:rgba(232,120,60,.8);background:linear-gradient(180deg,rgba(17,13,10,.86),rgba(17,13,10,.8)),linear-gradient(180deg,rgba(232,120,60,.28),rgba(232,120,60,.08));box-shadow:0 0 16px rgba(232,120,60,.2)}</style>
 <style id="nc-align">@media(max-width:720px){html.ncD .nav-links a.nav-cta{padding:.62rem 1.1rem .62rem .8rem;margin-left:calc(.2rem - .8rem - 1px)}}</style>
+<style id="glow-prev">
+html.glowA .avail,html.glowB .avail{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,border-color .4s ease}
+html.glowA .avail.pressing,html.glowB .avail.pressing{transition:box-shadow .11s ease-out,border-color .11s ease-out,transform .7s cubic-bezier(.2,.7,.2,1);border-color:rgba(120,235,170,.8)}
+/* A: duas camadas: halo largo e fraco + nucleo curto e mais claro, mais luz por dentro da borda */
+html.glowA .avail.pressing{box-shadow:inset 0 0 16px rgba(110,235,165,.2),0 0 12px 1px rgba(120,240,175,.5),0 0 48px 12px rgba(76,175,125,.16)}
+/* B: "luz acesa": o ponto verde acende, o texto clareia, nucleo curto e halo medio */
+html.glowB .avail.pressing{color:#EFFFF6;box-shadow:inset 0 0 10px rgba(110,235,165,.14),0 0 18px 3px rgba(110,235,165,.32),0 0 36px 6px rgba(76,175,125,.14)}
+html.glowB .avail.pressing i{background:#8DF5BC;box-shadow:0 0 22px 4px rgba(140,245,190,.95)}
+</style>
+<script>(function(){var m=/[?&]glow=([ab])/i.exec(location.search);if(m)document.documentElement.classList.add('glow'+m[1].toUpperCase())})()</script>
+<script id="faq-close">document.querySelectorAll('.faq details').forEach(function(d){d.addEventListener('click',function(e){if(!d.open||e.target.closest('summary')||e.target.closest('a,button,input,textarea,select'))return;var sel=window.getSelection&&String(window.getSelection());if(sel&&sel.length)return;d.open=false})})</script>
 </body>
           </html>
