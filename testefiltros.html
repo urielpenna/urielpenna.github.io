@@ -1,0 +1,41 @@
+<!doctype html><html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Teste de renderizacao de filtros</title>
+<style>
+body{background:#0C0A09;color:#F2EFE8;font-family:ui-monospace,monospace;margin:0;padding:24px 18px;line-height:1.5}
+h1{font-size:1.05rem;font-weight:600}
+p{font-size:.82rem;color:#B8AE9C;max-width:34rem}
+.t{display:flex;align-items:center;gap:16px;margin:26px 0;padding:14px;border:1px solid #2A2522;border-radius:12px}
+.t .box{flex:none;width:84px;height:84px;background:#fff;border-radius:10px}
+.t .lbl{font-size:.78rem}
+.t .lbl b{display:block;color:#F2EFE8;font-size:.86rem;margin-bottom:4px}
+.blur-css .box{filter:blur(6px)}
+.shadow-css .box{box-shadow:0 0 30px 6px rgba(76,175,125,.5)}
+.dropshad-css .box{filter:drop-shadow(-16px 0 0 rgba(255,0,70,.9)) drop-shadow(16px 0 0 rgba(0,220,255,.9))}
+.blur-svg svg{filter:blur(6px)}
+.dropshad-svg svg{filter:blur(3px) drop-shadow(-16px 0 0 rgba(255,0,70,.9)) drop-shadow(16px 0 0 rgba(0,220,255,.9))}
+.svgfilter rect{filter:url(#fbl)}
+.zoom-blur .box{animation:zb 2.2s ease-in-out infinite}
+@keyframes zb{0%{filter:blur(10px);transform:scale(1.5)}100%{filter:blur(0);transform:scale(1)}}
+</style></head><body>
+<h1>Teste de filtros do navegador</h1>
+<p>Me diz o que voce ve em cada linha (pode ser por audio). Se alguma linha estiver "lisa" (sem o efeito descrito), e ela que esta falhando no seu navegador.</p>
+
+<div class="t blur-css"><div class="box"></div><div class="lbl"><b>1. Desfoque (quadrado branco borrado)</b>Voce deve ver o quadrado com as bordas borradas, desfocado.</div></div>
+
+<div class="t shadow-css"><div class="box"></div><div class="lbl"><b>2. Brilho verde ao redor</b>Voce deve ver um halo verde em volta do quadrado.</div></div>
+
+<div class="t dropshad-css"><div class="box"></div><div class="lbl"><b>3. Franjas de cor (vermelho e ciano)</b>Voce deve ver uma sombra vermelha a esquerda e uma ciano a direita do quadrado.</div></div>
+
+<div class="t blur-svg"><svg width="84" height="84" viewBox="0 0 84 84"><rect x="4" y="4" width="76" height="76" rx="10" fill="#fff"/></svg><div class="lbl"><b>4. Desfoque em desenho (borrado)</b>Igual ao 1, mas o quadrado e um desenho vetorial. Deve estar borrado.</div></div>
+
+<div class="t dropshad-svg"><svg width="116" height="84" viewBox="0 0 116 84"><rect x="20" y="4" width="76" height="76" rx="10" fill="#fff"/></svg><div class="lbl"><b>5. Desfoque + franjas no desenho</b>Quadrado borrado com sombra vermelha a esquerda e ciano a direita (igual a animacao do logo).</div></div>
+
+<div class="t zoom-blur"><div class="box"></div><div class="lbl"><b>6. Animacao (zoom saindo do desfoque)</b>O quadrado deve alternar entre borrado/grande e nitido/normal, sem parar.</div></div>
+
+<div class="t svgfilter"><svg width="84" height="84" viewBox="0 0 84 84"><defs><filter id="fbl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter></defs><rect x="4" y="4" width="76" height="76" rx="10" fill="#fff"/></svg><div class="lbl"><b>7. Desfoque via filtro SVG interno</b>Outro jeito de borrar o desenho. Deve estar borrado como o 4.</div></div>
+
+<p style="margin-top:28px">Me diz o numero de cada linha que NAO aparece como descrito. Se TODAS estiverem visiveis, os filtros funcionam e o problema e outro. Se a 2 falhar, e o dark mode forcado. Se a 1, 4, 5, 6 ou 7 falharem, e o suporte a filtro do navegador.</p>
+</body></html>
