@@ -2606,7 +2606,7 @@ function setActive(pos){
   scn.textContent='CENA '+labels[i]+' \u25b8 '+titles[i].split('\u25b8').pop().trim().toUpperCase();
 }
 /* pedido 123: agulha via transform (compositado, sem layout) em vez de left+clamp por frame; setActive so quando o indice muda; largura do trilho cacheada */
-var _tlW=0,_lastAi=-1;var _loop2=/[?&]loop=2/.test(location.search);
+var _tlW=0,_lastAi=-1;var _loop2=!/[?&]loop=[01]/.test(location.search); /* pedido 142: fila circular virou PADRAO (aprovada no POCO); ?loop=0 volta ao carrossel antigo com clones */
 function _tlWid(){var tw=track.getBoundingClientRect().width;if(tw>0)_tlW=tw;return _tlW}
 addEventListener('resize',function(){_tlW=0},{passive:true});
 deck.addEventListener('scroll',function(){
@@ -2726,7 +2726,7 @@ deck.addEventListener('scroll',function(){
 },{passive:true});
  /* no soltar: comeca quase ja (60ms so pra ignorar micro-tremor do dedo) */
 /* pedido 136 (PREVIA ?loop=2): fila circular de verdade. Sem clones e sem scroll nativo no deck: cada sessao e posicionada por transform (modulo n), a que sai por um lado reaparece no outro. deck.scrollLeft/scrollTo viram um adaptador (pos continua em unidades de sessao), entao agulha, setas, timeline, vend e warm seguem funcionando. */
-if(/[?&]loop=2/.test(location.search)){(function(){
+if(_loop2){(function(){
   fc.remove();lc.remove();Element.prototype.scrollTo.call(deck,{left:0,behavior:'instant'});
   var L=[].slice.call(deck.querySelectorAll(':scope>section.work'));if(L.length!==n)return;
   document.documentElement.style.overscrollBehaviorX='none';document.body.style.overscrollBehaviorX='none'; /* pedido 138: gesto de voltar do Android (arrastar pra direita) nao pode roubar o arrasto pra tras */
