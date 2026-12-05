@@ -2564,6 +2564,12 @@ var fc=secs[0].cloneNode(true),lc=secs[n-1].cloneNode(true);
 fc.classList.add('clone');lc.classList.add('clone');
 fc.setAttribute('aria-hidden','true');lc.setAttribute('aria-hidden','true');
 deck.appendChild(fc);deck.insertBefore(lc,deck.firstChild);
+/* pedido 133: os clones nascem DEPOIS do observer dos loops, entao seus videos nunca tocavam (thumbs pausadas no clone do 1o). Observer proprio pros videos dos clones. */
+(function(){var cv=[].slice.call(fc.querySelectorAll('video.loop')).concat([].slice.call(lc.querySelectorAll('video.loop')));
+  if(!cv.length||!('IntersectionObserver' in window))return;
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p&&p.catch)p.catch(function(){})}else e.target.pause()})},{threshold:0,rootMargin:'10px'});
+  cv.forEach(function(v){io2.observe(v)});
+})();
 var W=function(){return deck.clientWidth};
 var wrapT=0;
 window.__cgo=function(i){go(i)};
@@ -2690,7 +2696,19 @@ function cenStart(){if(!cenRaf&&!cenAnim){cenVel=0;cenRaf=requestAnimationFrame(
 var _held=false; /* pedido 127: dedo na galeria = vertical congelada, mesmo parando no meio do arrasto (antes os 180ms sem scroll com o dedo parado disparavam o ajuste) */
 if(_vend||_vend2){deck.addEventListener('touchstart',function(){_held=true;clearTimeout(cenT);cenVel=0},{passive:true});
 ['touchend','touchcancel'].forEach(function(t){deck.addEventListener(t,function(){_held=false;clearTimeout(cenT);cenT=setTimeout(cenStart,_vend2?60:180)},{passive:true})})}
+/* pedido 133: salto clone->original ROBUSTO. O salto antigo exigia sl>=(n+1)*w-2 num evento de scroll; no Android (w fracionario, snap) o repouso cai fora dessa tolerancia e ficava preso no clone. Agora: 140ms sem scroll e sem dedo na tela, se o repouso esta mais perto de um clone (pos 0 ou n+1) que de um original, salta pelo mesmo offset. */
+var _touchD=false,_fixT=0;
+deck.addEventListener('touchstart',function(){_touchD=true},{passive:true});
+['touchend','touchcancel'].forEach(function(t){deck.addEventListener(t,function(){_touchD=false;clearTimeout(_fixT);_fixT=setTimeout(fixWrap,220)},{passive:true})});
+function fixWrap(){
+  if(_touchD||drag||animRaf){_fixT=setTimeout(fixWrap,200);return}
+  var w=W(),sl=deck.scrollLeft,pos=sl/w,tgt=null;
+  if(pos>=n+0.5)tgt=sl-n*w;else if(pos<=0.5)tgt=sl+n*w;
+  if(tgt===null)return;
+  deck.style.scrollSnapType='none';deck.style.scrollBehavior='auto';deck.scrollTo({left:tgt,behavior:'instant'});void deck.offsetWidth;deck.style.scrollSnapType='';deck.style.scrollBehavior='';
+}
 deck.addEventListener('scroll',function(){
+  clearTimeout(_fixT);_fixT=setTimeout(fixWrap,140);
   if(_vlock){if(Math.abs(deck.scrollLeft-_vlockSL)>8)_vlock=false;else return}
   if(_held){clearTimeout(cenT);return}
   if(_vend||_vend2){clearTimeout(cenT);cenT=setTimeout(function(){cenStart()},180);}
