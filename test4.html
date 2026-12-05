@@ -2731,11 +2731,11 @@ if(/[?&]loop=2/.test(location.search)){(function(){
   var L=[].slice.call(deck.querySelectorAll(':scope>section.work'));if(L.length!==n)return;
   document.documentElement.style.overscrollBehaviorX='none';document.body.style.overscrollBehaviorX='none'; /* pedido 138: gesto de voltar do Android (arrastar pra direita) nao pode roubar o arrasto pra tras */
   deck.style.overflowX='hidden';deck.style.scrollSnapType='none';deck.style.scrollBehavior='auto';deck.style.touchAction='pan-y';
-  L.forEach(function(el){el.style.willChange='transform'});
   var pos=0,ar=0,pid=null,sx=0,sy=0,lx=0,lt=0,v=0,dragging=false,startIdx=0,sup=false;
   function md(a){return((a%n)+n)%n}
-  function render(){var w=W();for(var k=0;k<n;k++){var d=k-pos;d-=n*Math.round(d/n);L[k].style.transform='translate3d('+(d*w-k*w).toFixed(1)+'px,0,0)';L[k].style.visibility=Math.abs(d)<1.06?'':'hidden'}}
-  function emit(){deck.dispatchEvent(new Event('scroll'))}
+  function render(){var w=W();for(var k=0;k<n;k++){var d=k-pos;d-=n*Math.round(d/n);L[k].style.transform='translateX('+(d*w-k*w).toFixed(1)+'px)'}} /* pedido 140: sem translate3d/will-change/visibility — no POCO o palco ficava em branco ao voltar (sessoes 4-6); 7 camadas compostas pesadas + visibility sao os suspeitos */
+  function emit(){deck.dispatchEvent(new Event('scroll'));clearTimeout(heal);heal=setTimeout(function(){render()},260)} /* re-assenta os transforms 260ms depois do ultimo movimento (autocura se o navegador perdeu um repaint) */
+  var heal=0;
   function stopA(){if(ar){cancelAnimationFrame(ar);ar=0}}
   function animTo(tgt,dur){stopA();var from=pos,dl=tgt-from;dl-=n*Math.round(dl/n);if(Math.abs(dl)<0.002){pos=from+dl;render();emit();return}
     var t0=0;(function st(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-k,3);pos=from+dl*e;render();emit();ar=k<1?requestAnimationFrame(st):0})(performance.now())}
