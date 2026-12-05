@@ -2810,10 +2810,11 @@ html.ncC .nav-links a.nav-cta:hover{background:var(--accent-hi);color:#F2EFE8}
 /* D: contorno laranja nitido com fundo levemente tingido e triangulo */
 html.ncD .nav-links a.nav-cta{color:#F2EFE8;background:rgba(232,120,60,.12);border:1px solid #E8783C;border-radius:999px;padding:.5rem 1.1rem;font-weight:600;font-size:.74rem;letter-spacing:.12em}
 html.ncD .nav-links a.nav-cta::before{content:"\25B8";color:#E8783C;margin-right:.5em}
-html.ncD .nav-links a.nav-cta:hover{background:rgba(232,120,60,.24)}
+html.ncD .nav-links a.nav-cta{box-shadow:0 0 10px rgba(232,120,60,.30),0 0 22px rgba(232,120,60,.12)}
+html.ncD .nav-links a.nav-cta:hover{background:rgba(232,120,60,.24);box-shadow:0 0 12px rgba(232,120,60,.42),0 0 26px rgba(232,120,60,.18)}
 @media(max-width:720px){html.ncD .nav-links a.nav-cta{display:block;width:max-content;margin:.8rem 0 .1rem;padding:.62rem 1.25rem}}
 </style>
-<script>(function(){var m=/[?&]navcta=([abcd])/i.exec(location.search);if(m)document.documentElement.classList.add('nc'+m[1].toUpperCase())})()</script>
+<script>(function(){var m=/[?&]navcta=([abcd])/i.exec(location.search);document.documentElement.classList.add('nc'+(m?m[1]:'d').toUpperCase())})()</script>
 <style id="menu-seal">@media(max-width:720px){header:has(.nav-links.open){background:#0B0909!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.v3 .nav-links.open{box-shadow:0 -28px 0 #0B0909}}</style>
 </body>
           </html>
