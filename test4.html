@@ -1235,7 +1235,8 @@ function setWa(l){
     /* o painel aberto nunca fica preso: fecha (com a animacao de fade) quando a barra some, ao tocar fora, no Esc e ao trocar idioma */
     const R=document.documentElement,shut=()=>{if(!n.classList.contains('open'))return;n.classList.remove('open');b.setAttribute('aria-expanded','false')};
     const hidden=()=>R.classList.contains('hdr-off')||getComputedStyle(b).visibility==='hidden';
-    let tk=false;addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;if(n.classList.contains('open')&&hidden())shut()})},{passive:true});
+    let tk=false,pRf=1;const rfv=()=>parseFloat(getComputedStyle(R).getPropertyValue('--rf'))||0;
+    addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;const rf=rfv();/* fecha junto com o inicio do desfoque da barra ao voltar pro topo (--rf cai abaixo de 1) */if(n.classList.contains('open')&&(hidden()||(rf<pRf-.002&&rf<.999)))shut();pRf=rf})},{passive:true});
     new MutationObserver(()=>{if(hidden())shut()}).observe(R,{attributes:true,attributeFilter:['class']});
     document.addEventListener('pointerdown',e=>{if(n.classList.contains('open')&&!n.contains(e.target)&&!b.contains(e.target))shut()},true);
     addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
@@ -2768,5 +2769,16 @@ setTimeout(fix,6500);setTimeout(fix,10000);
 </script>
 <style id="cap-fit">@media(max-width:820px){figcaption .g.fit-s{font-size:11.4px;white-space:nowrap}}</style>
 <style id="nav-cta">.nav-links a.nav-cta{color:#E8783C;border:1px solid rgba(232,120,60,.75);border-radius:999px;padding:.45rem 1.05rem;font-weight:600}.nav-links a.nav-cta:hover{background:rgba(232,120,60,.12);color:#F2EFE8}@media(max-width:720px){.nav-links a.nav-cta{display:block;width:max-content;margin:.85rem 0 .1rem;padding:.7rem 1.3rem}}</style>
+<style id="nav-cta-prev">
+/* PREVIAS do item Contato (?navcta=a ou ?navcta=b); padrao continua o atual ate ele escolher */
+html.ncA .nav-links a.nav-cta{color:#F2EFE8;border:0;border-radius:0;padding:.9rem .2rem;font-weight:400;background:none}
+html.ncA .nav-links a.nav-cta::before{content:"\25B8";color:#E8783C;margin-right:.55em}
+html.ncA .nav-links a.nav-cta:hover{background:none;color:#E8783C}
+@media(max-width:720px){html.ncA .nav-links a.nav-cta{display:block;width:auto;margin:0;border-bottom:0}}
+html.ncB .nav-links a.nav-cta{color:#F2EFE8;border:1px solid rgba(232,120,60,.4);border-radius:999px;padding:.32rem .85rem;font-weight:400;font-size:.72rem;background:none}
+html.ncB .nav-links a.nav-cta:hover{background:rgba(232,120,60,.08);border-color:rgba(232,120,60,.8)}
+@media(max-width:720px){html.ncB .nav-links a.nav-cta{display:block;width:max-content;margin:.8rem 0 .1rem;padding:.5rem 1.05rem}}
+</style>
+<script>(function(){var m=/[?&]navcta=([ab])/i.exec(location.search);if(m)document.documentElement.classList.add('nc'+m[1].toUpperCase())})()</script>
 </body>
           </html>
