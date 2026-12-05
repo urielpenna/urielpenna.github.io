@@ -525,7 +525,7 @@ html[lang="es"] .gate-tag::after{content:"EDITOR DE VIDEO ▸ MOTION DESIGNER �
 .loop-rail{position:relative;left:50%;transform:translateX(-50%);width:100vw;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .loop-rail .track{display:flex;gap:14px;width:max-content;animation:railx 48s linear infinite}
 .loop-rail .tile{width:170px;height:96px;flex:none;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#141010} /* pedido 106: sem fundo preto; a thumbnail (poster no fundo do tile) cobre o carregamento */
-.loop-rail .tile video{width:100%;height:100%;object-fit:cover;display:block}
+.loop-rail .tile video{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04)} /* pedido 113: o video cobre a thumb estatica por todos os lados — a estatica nunca extrapola o video, nem durante o crossfade */
 @keyframes railx{to{transform:translateX(-50%)}}
 .gate.railcov .loop-rail .track{animation-play-state:paused}
 @media(max-width:720px){.gate-logo{height:144px}
@@ -1715,7 +1715,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
   if(mobile.matches){if(!('IntersectionObserver' in window)||!targets.length)setHidden(false);}
   else desktopCheck();
 })();</script>
-<script>(()=>{const h=document.querySelector('.hero h1'),em=h?.querySelector('em'),p=h?.parentElement.querySelector('p[data-i18n-html="hero.sub"]');if(!h||!em||!p)return;let done=false;const show=()=>{em.style.visibility='visible';p.style.visibility='visible'};const measure=()=>{const n=h.firstChild;if(!n||n.nodeType!==3)return;const r=document.createRange();r.setStart(n,0);r.setEnd(n,n.textContent.trimEnd().length);const w=r.getBoundingClientRect().width;if(!w)return;h.style.setProperty('--hero-line1-width',w+'px');if(matchMedia('(max-width:720px)').matches){em.style.removeProperty('font-size');const er=document.createRange();er.selectNodeContents(em);const ew=er.getBoundingClientRect().width,efs=parseFloat(getComputedStyle(em).fontSize);if(ew>0&&Math.abs(ew-w)>1)em.style.setProperty('font-size',(efs*w/ew)+'px','important');p.style.setProperty('width',w+'px','important')}else{em.style.removeProperty('font-size');p.style.removeProperty('width')}show();done=true};const run=()=>{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);else measure()};let tries=0;const retry=()=>{if(done)return;tries++;run();if(!done&&tries<24)setTimeout(retry,120)};retry();setTimeout(()=>{if(!done)show()},2500);window.addEventListener('resize',()=>{done=false;run()},{passive:true});document.documentElement.addEventListener('langchange',()=>{done=false;run()})})();</script>
+<script>(()=>{const h=document.querySelector('.hero h1'),em=h?.querySelector('em'),p=h?.parentElement.querySelector('p[data-i18n-html="hero.sub"]');if(!h||!em||!p)return;let done=false;const show=()=>{em.style.visibility='visible';p.style.visibility='visible'};const measure=()=>{const n=h.firstChild;if(!n||n.nodeType!==3)return;const r=document.createRange();r.setStart(n,0);r.setEnd(n,n.textContent.trimEnd().length);const w=r.getBoundingClientRect().width;if(!w)return;h.style.setProperty('--hero-line1-width',w+'px');if(matchMedia('(max-width:720px)').matches){em.style.removeProperty('font-size');const er=document.createRange();er.selectNodeContents(em);const ew=er.getBoundingClientRect().width,efs=parseFloat(getComputedStyle(em).fontSize);if(ew>0&&Math.abs(ew-w)>1)em.style.setProperty('font-size',(efs*w/ew)+'px','important');p.style.setProperty('width',w+'px','important')}else{em.style.removeProperty('font-size');p.style.removeProperty('width')}show();done=true};const run=()=>{measure();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){done=false;measure()})}; /* pedido 114: tenta medir na hora — o texto entra junto com o resto do hero */let tries=0;const retry=()=>{if(done)return;tries++;run();if(!done&&tries<24)setTimeout(retry,120)};retry();setTimeout(()=>{if(!done)show()},1400);window.addEventListener('resize',()=>{done=false;run()},{passive:true});document.documentElement.addEventListener('langchange',()=>{done=false;run()})})();</script>
 <script>(function(){var h=document.querySelector('.reel .sec-title'),f=document.querySelector('.reel .reel-fig'),st=document.getElementById('stripReel');if(!h||!f)return;function a(){var rn=document.querySelector('.lka .sec-num'),sn=document.querySelector('.reel .sec-num');if(rn&&sn&&innerWidth>820){sn.style.minWidth='0px';var w=rn.getBoundingClientRect().width;if(w)sn.style.minWidth=w+'px'}else if(sn){sn.style.minWidth=''}if(innerWidth<=820){f.style.marginLeft='';f.style.marginRight='';if(st){st.style.marginLeft='';st.style.marginRight=''}return}f.style.marginLeft='0px';f.style.marginRight='0px';var d=h.getBoundingClientRect().left-f.getBoundingClientRect().left;f.style.marginLeft=Math.max(0,d)+'px';f.style.marginRight=Math.max(0,d)+'px';if(st){st.style.marginLeft=Math.max(0,d)+'px';st.style.marginRight=Math.max(0,d)+'px'}}a();addEventListener('resize',a);addEventListener('load',a);var n=document.querySelector('.reel .sec-num');if(window.ResizeObserver&&n)new ResizeObserver(a).observe(n);new MutationObserver(a).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})()</script>
 
 <script>
@@ -2761,7 +2761,7 @@ var h1=em.parentElement,btns=[].slice.call(cta.children);
 function ss(p){p=Math.min(1,Math.max(0,p));return p*p*(3-2*p);}
 var T=0,ticking=false;
 function apply(){
-  var p2=ss((T-0.08)/0.42);
+  var p2=ss((T-0.0)/0.55); /* pedido 114: paragrafo comeca junto com o titulo e completa aos 55% da sequencia */
   sub.style.opacity=p2.toFixed(3);
   sub.style.transform='translateY('+(10*(1-p2)).toFixed(1)+'px)';
   var p3=ss((T-0.50)/0.42);
@@ -2775,10 +2775,11 @@ var tk=false;
 function paint(){
   tk=false;
   var r=h1.getBoundingClientRect(),vh=innerHeight;
-  var p=ss((vh*0.88-r.top)/(vh*0.5));
+  /* pedido 114: o texto entra cedo e continuo — o fade comeca assim que o h1 aparece (95% da tela) e completa na metade; a sequencia do paragrafo dispara aos 60% (antes esperava 95% + atrasos, dava sensacao de vazio e susto) */
+  var p=ss((vh*0.95-r.top)/(vh*0.45));
   em.style.opacity=(0.10+0.90*p).toFixed(3);
   em.style.filter='saturate('+(1.5-0.5*p).toFixed(3)+')'; /* sem blur: so fade (pesado no celular) */
-  var tgt=p>=0.95?1:0;
+  var tgt=p>=0.6?1:0;
   if(tgt===0){if(r.top>vh&&T!==0){T=0;apply();}}else if(!ticking&&T!==tgt){ticking=true;step._l=undefined;requestAnimationFrame(step);} /* sem animacao de saida ao voltar: so a de entrada */
   function step(t){
     if(step._l===undefined)step._l=t;
