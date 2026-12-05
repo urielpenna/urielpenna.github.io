@@ -2895,14 +2895,28 @@ if(v==='a'){barEl.classList.add('tl-a')}
 if(v==='b'){el=document.createElement('div');el.className='tltag';track.appendChild(el)}
 if(v==='c'){el=document.createElement('div');el.className='tlbig';document.body.appendChild(el)}
 if(v==='d'){strip=document.createElement('div');strip.className='tlstrip';strip.innerHTML='<span class="ts-i"></span>';document.body.appendChild(strip);el=strip.firstChild;
-  var hintEl=null;
-  var syncLift=function(){if(!hintEl)hintEl=barEl.querySelector('.tlhint');if(!hintEl)return;
+  var hintEl=null,deckEl=document.getElementById('cdeck');
+  /* a faixa sobe acima da dica quando ela aparece e nunca cobre legendas/textos (pedido 97/98): se um texto estiver na faixa, ela sobe pra cima dele (fica sobre o video, que eh vidro OK) */
+  var layoutStrip=function(){if(!hintEl)hintEl=barEl.querySelector('.tlhint');
     var on=barEl.classList.contains('on');
     strip.classList.toggle('show',on);
-    strip.classList.toggle('lift',on&&hintEl.classList.contains('clear')&&!hintEl.classList.contains('gone'))};
-  new MutationObserver(syncLift).observe(barEl,{attributes:true,attributeFilter:['class']});
-  setTimeout(function(){var h=barEl.querySelector('.tlhint');if(h){hintEl=h;new MutationObserver(syncLift).observe(h,{attributes:true,attributeFilter:['class']});syncLift()}},400);
-  syncLift();}
+    if(!on)return;
+    var vh=innerHeight,h=strip.offsetHeight||34;
+    var hintV=hintEl&&hintEl.classList.contains('clear')&&!hintEl.classList.contains('gone');
+    var hintTop=hintV?hintEl.getBoundingClientRect().top:barEl.getBoundingClientRect().top-6;
+    var top=vh-84-h;
+    if(hintV)top=Math.min(top,hintTop-8-h);
+    if(deckEl){var dr=deckEl.getBoundingClientRect(),cx=dr.left+dr.width/2,secs2=deckEl.querySelectorAll(':scope>section.work');
+      for(var i=0;i<secs2.length;i++){var r=secs2[i].getBoundingClientRect();if(r.left<=cx&&r.right>=cx){
+        var els=secs2[i].querySelectorAll('h2,p,figcaption');
+        for(var j=0;j<els.length;j++){var er=els[j].getBoundingClientRect();if(er.height>0&&er.bottom>0&&er.top<vh&&er.top<top+h&&er.bottom>top){top=Math.min(top,er.top-6-h)}}
+        break}}}
+    top=Math.max(top,70);
+    strip.style.bottom=Math.max(8,vh-top-h)+'px'};
+  new MutationObserver(layoutStrip).observe(barEl,{attributes:true,attributeFilter:['class']});
+  setTimeout(function(){var h=barEl.querySelector('.tlhint');if(h){hintEl=h;new MutationObserver(layoutStrip).observe(h,{attributes:true,attributeFilter:['class']});layoutStrip()}},400);
+  setInterval(layoutStrip,300);addEventListener('scroll',layoutStrip,{passive:true});if(deckEl)deckEl.addEventListener('scroll',layoutStrip,{passive:true});addEventListener('resize',layoutStrip,{passive:true});
+  layoutStrip();}
 function parts(){var t=scn.textContent||'';var i=t.indexOf('\u25b8');return i<0?['',t]:[t.slice(0,i).trim(),t.slice(i+1).trim()]}
 var fadeT=null,hideT=null;
 function render(){
