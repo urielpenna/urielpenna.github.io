@@ -2577,6 +2577,7 @@ if(img.complete&&img.naturalWidth)align();else img.addEventListener('load',align
 addEventListener('resize',align);})()</script>
 <script id="proto-expand-js">
 /* regra: pequenos sempre em pares lado a lado; quem sobraria sozinho na linha fica grande (solo = largura total) */
+const INPL=/[?&]inplace=1/.test(location.search);if(INPL)document.documentElement.classList.add('inplace'); /* previa: video ativo cresce na posicao */
 function xpLayout(){
   document.querySelectorAll('#cdeck .videos').forEach(box=>box.querySelectorAll('.video').forEach(v=>v.classList.remove('solo','lead')));
   document.querySelectorAll('#cdeck section.work').forEach(sec=>{
@@ -2588,6 +2589,12 @@ function xpLayout(){
     const hasXp=!!lead;
     if(!lead)lead=(dan&&all.length>=5)?all[2]:all[0];
     if(!hasXp)lead.classList.add('lead','solo');
+    if(INPL&&hasXp){ /* previa ?inplace=1: o que toca cresce NA posicao original; os grupos antes e depois dele se organizam em pares (viuva grande) */
+      sec.querySelectorAll('.videos').forEach(box=>{
+        let seg=[];const flush=()=>{if(seg.length%2===1)seg[seg.length-1].classList.add('solo');seg=[]};
+        [...box.querySelectorAll('.video')].forEach(v=>{if(v===lead)flush();else seg.push(v)});flush();
+      });return;
+    }
     sec.querySelectorAll('.videos').forEach(box=>{
       let seg=[];
       [...box.querySelectorAll('.video')].forEach(v=>{if(v!==lead)seg.push(v)});
@@ -2716,10 +2723,10 @@ function down(e){
   if(el.matches('.faq summary'))el=el.parentElement;
   var big=el.matches('.cta-strip,.nav-links a,.faq details,.avail'),sc=big?.975:.94;
   if(el.matches('.nav-links a'))el.style.transformOrigin='left center';
-  cur=el;el.classList.add('pressing');var hf=getComputedStyle(el).filter!=='none';el._hf=hf;
+  cur=el;el.classList.add('pressing');var hf=getComputedStyle(el).filter!=='none'||el.matches('.avail');el._hf=hf;
   an=el.animate(hf?[{scale:'1'},{scale:String(sc)}]:[{scale:'1',filter:'brightness(1)'},{scale:String(sc),filter:'brightness(1.14)'}],{duration:110,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
   /* glow: escala reduzida => glow laranja maior (soma uma camada ao glow existente); ao soltar volta ao anterior */
-  var bs=getComputedStyle(el).boxShadow,bb=bs==='none'?'':bs+',';el._g0=bb+'0 0 0 0 rgba(232,120,60,0)';el._g1=bb+'0 0 30px 6px rgba(232,120,60,.16)';
+  var bs=getComputedStyle(el).boxShadow,bb=bs==='none'?'':bs+',';el._g0=bb+(el.matches('.avail')?'0 0 0 0 rgba(76,175,125,0)':'0 0 0 0 rgba(232,120,60,0)');el._g1=bb+(el.matches('.avail')?'0 0 38px 9px rgba(76,175,125,.2)':'0 0 30px 6px rgba(232,120,60,.16)');
   el._gl=el.animate([{boxShadow:el._g0},{boxShadow:el._g1}],{duration:110,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
 }
 function up(){
@@ -2809,6 +2816,7 @@ html.ncD .nav-links a.nav-cta:hover{background:rgba(232,120,60,.24);box-shadow:0
 <script>(function(){var m=/[?&]navcta=([abcd])/i.exec(location.search);document.documentElement.classList.add('nc'+(m?m[1]:'d').toUpperCase())})()</script>
 <style id="menu-seal">@media(max-width:720px){header:has(.nav-links.open){background:#0B0909!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.v3 .nav-links.open{box-shadow:0 -28px 0 #0B0909}}</style>
 <style id="menu-noflash">html.v3:not(.hdr-ready) header.gating .menu-btn,html.v3:not(.hdr-ready) header .menu-btn{opacity:0!important;visibility:hidden!important}</style>
-<style id="avail-btn">.avail{background:linear-gradient(180deg,#10241A,#08130D);border-color:rgba(76,175,125,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}.avail.tilt.on{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}.avail.glow{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 0 26px rgba(76,175,125,.25)}.avail:hover{border-color:rgba(76,175,125,.55)}</style>
+<style id="avail-btn">.avail{background:linear-gradient(180deg,#10241A,#08130D);border-color:rgba(76,175,125,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}.avail.pressing{background:linear-gradient(180deg,#183B29,#0E2419)}.avail.tilt.on{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}.avail.glow{box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 0 26px rgba(76,175,125,.25)}.avail:hover{border-color:rgba(76,175,125,.3)}</style>
+<style id="inplace-css">html.inplace #cdeck section .videos .video.xp,html.inplace #cdeck section.danca5 .videos .video.xp.xp{order:0!important}</style>
 </body>
           </html>
