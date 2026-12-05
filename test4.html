@@ -2635,7 +2635,7 @@ var cenRaf=0;
 function cenVis(){var sr=stage.getBoundingClientRect();return sr.top<innerHeight*0.7&&sr.bottom>innerHeight*0.3}
 function cenLoop(){
   cenRaf=0;
-  if(cenAnim||!cenVis()){cenVel=0;return}
+  if(cenAnim||!cenVis()||_held){cenVel=0;return}
   var now=performance.now();
   if(now-_cenTT>100){_cenTT=now;_cenT=cenTarget(cur)} /* pedido 123: alvo recalculado no maximo a cada 100ms */
   var t=_cenT;if(t===null||t===undefined){cenVel=0;return}
@@ -2657,11 +2657,15 @@ var _cenT=null,_cenTT=0;
 /* pedido 124 (PREVIA ?vend=1): centralizacao vertical so assenta ~180ms depois que o carrossel para de rolar. pedido 125 (PREVIA ?vend=2): a vertical comeca no SOLTAR do dedo (nao espera o momentum acabar) e o assentamento usa mola (acelera e chega com leve sobressalto). Sem flag: acompanha o arraste (pedido 118) */
 var _vend=/[?&]vend=1/.test(location.search),_vend2=/[?&]vend=2/.test(location.search),cenVel=0;
 function cenStart(){if(!cenRaf&&!cenAnim){cenVel=0;cenRaf=requestAnimationFrame(cenLoop)}}
+var _held=false; /* pedido 127: dedo na galeria = vertical congelada, mesmo parando no meio do arrasto (antes os 180ms sem scroll com o dedo parado disparavam o ajuste) */
+if(_vend||_vend2){deck.addEventListener('touchstart',function(){_held=true;clearTimeout(cenT);cenVel=0},{passive:true});
+['touchend','touchcancel'].forEach(function(t){deck.addEventListener(t,function(){_held=false;clearTimeout(cenT);cenT=setTimeout(cenStart,_vend2?60:180)},{passive:true})})}
 deck.addEventListener('scroll',function(){
+  if(_held){clearTimeout(cenT);return}
   if(_vend||_vend2){clearTimeout(cenT);cenT=setTimeout(function(){cenStart()},180);}
   else{cenStart()}
 },{passive:true});
-if(_vend2)deck.addEventListener('touchend',function(){clearTimeout(cenT);cenT=setTimeout(cenStart,60)},{passive:true}); /* no soltar: comeca quase ja (60ms so pra ignorar micro-tremor do dedo) */
+ /* no soltar: comeca quase ja (60ms so pra ignorar micro-tremor do dedo) */
 var waf=document.querySelector('.wa-float');
 var barTk=false;
 function barChk(){barTk=false;var r=stage.getBoundingClientRect(),vh=innerHeight;var hr=chead.getBoundingClientRect();var sv=secs[cur]&&secs[cur].querySelectorAll('.video'),lv=sv&&sv.length?sv[sv.length-1].getBoundingClientRect().bottom:r.bottom,gEnd=Math.min(r.bottom,lv+16);var _lk=secs[cur]&&secs[cur].classList.contains('lkd'),on=hr.top<=vh-24&&gEnd>=vh*0.64+(_lk?-40:48); /* a barra fica enquanto o FIM REAL do ultimo video da sessao ativa ainda esta na metade de cima da tela ou abaixo */ /* entra quando o titulo da 1a sessao comeca a aparecer por baixo */ /* recolhe so quando a divisa da proxima parte chega ~no meio da barra */var vis=r.top<vh&&r.bottom>0;bar.classList.toggle('on',on);if(waf)waf.classList.toggle('wa-hide-carousel',vis);}
