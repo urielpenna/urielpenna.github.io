@@ -2356,7 +2356,7 @@ upd();
   #tlbar .rnum{position:absolute;top:3px;transform:translateX(-50%);font-size:.5rem;letter-spacing:.06em;color:var(--muted);line-height:1;pointer-events:none;white-space:nowrap}
   #tlbar .rnum.on{color:var(--accent-hi)}
   #tlbar .tlhint{position:absolute;left:-6px;bottom:calc(100% + 17px);display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:7px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .5s ease;font-family:var(--mono)}
-  #tlbar.on .tlhint.clear:not(.gone){opacity:1}
+  #tlbar.on .tlhint:not(.gone){opacity:1}
   #tlbar .tlhint.gone{opacity:0;transition:opacity .45s ease}
   #tlbar .tlhint .tlh-t{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,239,232,.82);background:none;border:0;padding:0;line-height:1;text-shadow:0 1px 8px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.7)}
   #tlbar .tlhint .tlh-a{display:block;width:12px;text-align:center;font-size:.95rem;line-height:1;color:var(--accent-hi);text-shadow:0 1px 5px rgba(0,0,0,.7);animation:triBlink 1.1s ease-in-out infinite}
@@ -2439,19 +2439,20 @@ track.appendChild(ph);
   var TXT={pt:'Arraste para o lado',en:'Drag sideways',es:'Arrastra hacia el lado'};
   function paint(){var l=(document.documentElement.lang||'pt').slice(0,2);tx.textContent=TXT[l]||TXT.pt}
   paint();document.documentElement.addEventListener('langchange',paint);
-  function dismiss(){if(done)return;done=true;hint.classList.add('gone');setTimeout(function(){hint.remove()},900)}
+  function dismiss(){if(done)return;done=true;hint.classList.add('gone')}
   window.__tlHintDismiss=dismiss;
-  /* a dica so aparece (fade) quando esta ~5px abaixo do ultimo item da galeria, sobre o fundo limpo */
-  function clr(){
-    if(done)return;var dr=deck.getBoundingClientRect(),cx=dr.left+dr.width/2,bot=0;
-    var secs2=deck.querySelectorAll(':scope>section.work');
-    for(var i=0;i<secs2.length;i++){var r=secs2[i].getBoundingClientRect();if(r.left<=cx&&r.right>=cx){
-      secs2[i].querySelectorAll('h2,p,.videos,.video,figcaption').forEach(function(e){var b=e.getBoundingClientRect().bottom;if(b>bot&&e.getBoundingClientRect().height>0)bot=b});break}}
-    var tt=tx.getBoundingClientRect(),ta=ar.getBoundingClientRect();
-    hint.classList.toggle('clear',Math.min(tt.top,ta.top)>=bot+5);
-  }
-  setInterval(clr,150);addEventListener('scroll',clr,{passive:true});deck.addEventListener('scroll',clr,{passive:true});clr();
-  if(done){hint.remove();return}
+  /* pedido 94: se a timeline recolher e voltar, a dica rearma (frase + seta + pulso) na posicao atual da agulha, mesmo apos interacao */
+  var wasOn=bar.classList.contains('on');
+  new MutationObserver(function(){
+    var on=bar.classList.contains('on');
+    if(on&&!wasOn&&done){
+      done=false;hint.classList.remove('gone');bar.classList.remove('touched');
+      ph.getAnimations({subtree:true}).forEach(function(a){if(!a.animationName)a.cancel()});
+      ph.style.animation='none';ar.style.animation='none';void ph.offsetWidth;ph.style.animation='';ar.style.animation='';
+    }
+    wasOn=on;
+  }).observe(bar,{attributes:true,attributeFilter:['class']});
+  if(done){hint.classList.add('gone')}
   function smoothStop(){ /* pedido 88: o glow nao corta seco; transiciona do valor corrente ao minimo em 420ms */
     var phEl=bar.querySelector('.ph'),arr=bar.querySelector('.tlh-a'),D=420,E='cubic-bezier(.2,.7,.2,1)';
     var pre=phEl?[getComputedStyle(phEl).boxShadow,getComputedStyle(phEl,'::before').boxShadow,getComputedStyle(phEl,'::after').opacity,getComputedStyle(phEl,'::after').filter]:null;
