@@ -2635,24 +2635,33 @@ var cenRaf=0;
 function cenVis(){var sr=stage.getBoundingClientRect();return sr.top<innerHeight*0.7&&sr.bottom>innerHeight*0.3}
 function cenLoop(){
   cenRaf=0;
-  if(cenAnim||!cenVis())return;
+  if(cenAnim||!cenVis()){cenVel=0;return}
   var now=performance.now();
-  if(now-_cenTT>100){_cenTT=now;_cenT=cenTarget(cur)} /* pedido 123: alvo recalculado no maximo a cada 100ms (leituras de layout nao rodam todo frame durante o arraste) */
-  var t=_cenT;if(t===null||t===undefined)return;
+  if(now-_cenTT>100){_cenTT=now;_cenT=cenTarget(cur)} /* pedido 123: alvo recalculado no maximo a cada 100ms */
+  var t=_cenT;if(t===null||t===undefined){cenVel=0;return}
   var y=window.scrollY||window.pageYOffset,d=t-y;
-  if(Math.abs(d)<1.5)return;
-  if(d>14)d=14;else if(d<-14)d=-14; /* pedido 123: passo limitado — acompanha sem solavanco nem disputa com o arraste horizontal */
+  if(_vend2){ /* pedido 125: mola — acelera rumo ao alvo e chega com leve sobressalto; passo limitado a 18px/frame */
+    cenVel=cenVel*0.86+d*0.045;
+    if(cenVel>18)cenVel=18;else if(cenVel<-18)cenVel=-18;
+    if(Math.abs(d)<1.5&&Math.abs(cenVel)<0.6){cenVel=0;return}
+    d=cenVel;
+  }else{
+    if(Math.abs(d)<1.5)return;
+    if(d>14)d=14;else if(d<-14)d=-14;
+  }
   lastCen=cur;
   window.scrollTo({top:y+d,behavior:'instant'});
   cenRaf=requestAnimationFrame(cenLoop);
 }
 var _cenT=null,_cenTT=0;
-/* pedido 124 (PREVIA atras de flag ?vend=1): a centralizacao vertical NAO acompanha o arraste — so assenta ~180ms depois que o carrossel para de rolar (dedo solto + fim do momentum). Sem o flag, comportamento do pedido 118 (acompanha por rAF continuo) */
-var _vend=/[?&]vend=1/.test(location.search);
+/* pedido 124 (PREVIA ?vend=1): centralizacao vertical so assenta ~180ms depois que o carrossel para de rolar. pedido 125 (PREVIA ?vend=2): a vertical comeca no SOLTAR do dedo (nao espera o momentum acabar) e o assentamento usa mola (acelera e chega com leve sobressalto). Sem flag: acompanha o arraste (pedido 118) */
+var _vend=/[?&]vend=1/.test(location.search),_vend2=/[?&]vend=2/.test(location.search),cenVel=0;
+function cenStart(){if(!cenRaf&&!cenAnim){cenVel=0;cenRaf=requestAnimationFrame(cenLoop)}}
 deck.addEventListener('scroll',function(){
-  if(_vend){clearTimeout(cenT);cenT=setTimeout(function(){if(!cenRaf&&!cenAnim)cenRaf=requestAnimationFrame(cenLoop)},180);}
-  else{if(!cenRaf&&!cenAnim)cenRaf=requestAnimationFrame(cenLoop)}
+  if(_vend||_vend2){clearTimeout(cenT);cenT=setTimeout(function(){cenStart()},180);}
+  else{cenStart()}
 },{passive:true});
+if(_vend2)deck.addEventListener('touchend',function(){clearTimeout(cenT);cenT=setTimeout(cenStart,60)},{passive:true}); /* no soltar: comeca quase ja (60ms so pra ignorar micro-tremor do dedo) */
 var waf=document.querySelector('.wa-float');
 var barTk=false;
 function barChk(){barTk=false;var r=stage.getBoundingClientRect(),vh=innerHeight;var hr=chead.getBoundingClientRect();var sv=secs[cur]&&secs[cur].querySelectorAll('.video'),lv=sv&&sv.length?sv[sv.length-1].getBoundingClientRect().bottom:r.bottom,gEnd=Math.min(r.bottom,lv+16);var _lk=secs[cur]&&secs[cur].classList.contains('lkd'),on=hr.top<=vh-24&&gEnd>=vh*0.64+(_lk?-40:48); /* a barra fica enquanto o FIM REAL do ultimo video da sessao ativa ainda esta na metade de cima da tela ou abaixo */ /* entra quando o titulo da 1a sessao comeca a aparecer por baixo */ /* recolhe so quando a divisa da proxima parte chega ~no meio da barra */var vis=r.top<vh&&r.bottom>0;bar.classList.toggle('on',on);if(waf)waf.classList.toggle('wa-hide-carousel',vis);}
