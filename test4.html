@@ -2640,9 +2640,9 @@ function cenLoop(){
   if(now-_cenTT>100){_cenTT=now;_cenT=cenTarget(cur)} /* pedido 123: alvo recalculado no maximo a cada 100ms */
   var t=_cenT;if(t===null||t===undefined){cenVel=0;return}
   var y=window.scrollY||window.pageYOffset,d=t-y;
-  if(_vend2){ /* pedido 125: mola — acelera rumo ao alvo e chega com leve sobressalto; passo limitado a 18px/frame */
-    cenVel=cenVel*0.86+d*0.045;
-    if(cenVel>18)cenVel=18;else if(cenVel<-18)cenVel=-18;
+  if(_vend2){ /* pedido 125+126: mola mais amortecida e deslocamento mais rapido (era 0.86/0.045 com passo 18 — ele achou que esticava demais) */
+    cenVel=cenVel*0.70+d*0.11;
+    if(cenVel>22)cenVel=22;else if(cenVel<-22)cenVel=-22;
     if(Math.abs(d)<1.5&&Math.abs(cenVel)<0.6){cenVel=0;return}
     d=cenVel;
   }else{
