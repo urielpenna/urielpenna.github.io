@@ -2654,6 +2654,7 @@ function centerGallery(ti,durK,ezK){ /* pedido 109: alvo explicito (a cena de de
   var start=window.scrollY||window.pageYOffset;
   var dist=target-start;
   if(Math.abs(dist)<4)return;
+  if(_vend3){window.scrollTo({top:target,behavior:'smooth'});return} /* pedido 135 (PREVIA ?vend=3): scroll nativo suave (roda no compositor, nao depende da main thread do POCO) em vez de scrollTo por frame */
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){window.scrollTo({top:target,behavior:'instant'});return}
   var dur=durK||Math.min(1000,Math.max(350,Math.abs(dist)*0.45)),t0=0;
   var ez=ezK||cenEase;
@@ -2669,6 +2670,11 @@ function cenLoop(){
   if(now-_cenTT>100){_cenTT=now;_cenT=cenTarget(cur)} /* pedido 123: alvo recalculado no maximo a cada 100ms */
   var t=_cenT;if(t===null||t===undefined){cenVel=0;return}
   var y=window.scrollY||window.pageYOffset,d=t-y;
+  if(_vend3){ /* pedido 135: UM scrollTo smooth nativo por alvo; o loop so reconfere a cada 120ms (re-emite se o alvo mudou >4px) */
+    if(Math.abs(d)<2){cenVel=0;_v3t=null;return}
+    if(_v3t===null||Math.abs(t-_v3t)>4){_v3t=t;lastCen=cur;window.scrollTo({top:t,behavior:'smooth'})}
+    cenRaf=setTimeout(cenLoop,120);return;
+  }
   if(_vend2){ /* pedido 125+126: mola mais amortecida e deslocamento mais rapido (era 0.86/0.045 com passo 18 — ele achou que esticava demais) */
     cenVel=cenVel*0.70+d*0.11;
     if(cenVel>22)cenVel=22;else if(cenVel<-22)cenVel=-22;
@@ -2682,17 +2688,17 @@ function cenLoop(){
   window.scrollTo({top:y+d,behavior:'instant'});
   cenRaf=requestAnimationFrame(cenLoop);
 }
-var _cenT=null,_cenTT=0;
+var _cenT=null,_cenTT=0;var _v3t=null;
 /* pedido 124 (PREVIA ?vend=1): centralizacao vertical so assenta ~180ms depois que o carrossel para de rolar. pedido 125 (PREVIA ?vend=2): a vertical comeca no SOLTAR do dedo (nao espera o momentum acabar) e o assentamento usa mola (acelera e chega com leve sobressalto). Sem flag: acompanha o arraste (pedido 118) */
-var _vend=/[?&]vend=1/.test(location.search),_vend2=/[?&]vend=2/.test(location.search),cenVel=0;
+var _vend=/[?&]vend=1/.test(location.search),_vend2=/[?&]vend=[23]/.test(location.search),_vend3=/[?&]vend=3/.test(location.search),cenVel=0;
 /* pedido 130: scroll vertical do usuario SEMPRE vence. Roda/toque vertical/teclado param o loop de centralizacao e travam (_vlock) ate o usuario mexer na galeria na horizontal (scrollLeft muda >8px). */
 var _vlock=false,_vlockSL=0,_tx=0,_ty=0;
-function userV(){_vlock=true;_vlockSL=deck.scrollLeft;clearTimeout(cenT);cancelCen();if(cenRaf){cancelAnimationFrame(cenRaf);cenRaf=0}cenVel=0}
+function userV(){_vlock=true;_vlockSL=deck.scrollLeft;clearTimeout(cenT);cancelCen();if(cenRaf){cancelAnimationFrame(cenRaf);clearTimeout(cenRaf);cenRaf=0}_v3t=null;cenVel=0}
 addEventListener('wheel',userV,{passive:true});
 addEventListener('keydown',function(e){if(/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key))userV()},{passive:true});
 addEventListener('touchstart',function(e){var t=e.touches[0];if(t){_tx=t.clientX;_ty=t.clientY}},{passive:true});
 addEventListener('touchmove',function(e){var t=e.touches[0];if(!t)return;var dx=Math.abs(t.clientX-_tx),dy=Math.abs(t.clientY-_ty);if(dy>8&&dy>dx)userV()},{passive:true});
-function cenStart(){if(!cenRaf&&!cenAnim){cenVel=0;cenRaf=requestAnimationFrame(cenLoop)}}
+function cenStart(){if(!cenRaf&&!cenAnim){cenVel=0;_v3t=null;cenRaf=requestAnimationFrame(cenLoop)}}
 var _held=false; /* pedido 127: dedo na galeria = vertical congelada, mesmo parando no meio do arrasto (antes os 180ms sem scroll com o dedo parado disparavam o ajuste) */
 if(_vend||_vend2){deck.addEventListener('touchstart',function(){_held=true;clearTimeout(cenT);cenVel=0},{passive:true});
 ['touchend','touchcancel'].forEach(function(t){deck.addEventListener(t,function(){_held=false;clearTimeout(cenT);cenT=setTimeout(cenStart,_vend2?60:180)},{passive:true})})}
