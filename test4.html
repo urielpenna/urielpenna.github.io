@@ -1896,16 +1896,17 @@ var paths=[].slice.call(svg.querySelectorAll('path'));
 var lens=[],maxL=1;
 paths.forEach(function(p,i){var L=p.getTotalLength();lens[i]=L;if(L>maxL)maxL=L;
   p.style.fillOpacity='0';
-  if(L>60){p.style.stroke='#FFFFFF';p.style.strokeWidth='14';p.style.strokeLinejoin='round';p.style.strokeLinecap='round';p.style.strokeDasharray=L;p.style.strokeDashoffset=L;}
+  if(L>60){p.style.stroke='#FFFFFF';p.style.strokeWidth='30';p.style.strokeLinejoin='round';p.style.strokeLinecap='round';p.style.strokeDasharray=L;p.style.strokeDashoffset=L;}
 });
 /* pedido 116 (PREVIA atras de flag ?ca=1): aberracao cromatica — fantasmas RGB nitidos no grupo (offset grande->0) e o blur vai no SVG pai, assim as franjas coloridas ficam visiveis alem do desfoque; zera ao assentar */
 var _ca=/[?&]ca=1/.test(location.search);
 if(_ca){
   /* fantasmas DEPOIS do blur na cadeia do SVG, DUPLICADOS com alpha 1: tracos finos desfocados tem alpha baixo e uma sombra so ficava invisivel; duas sombras iguais sobrepostas compoem alpha ~0.75 — franja RGB visivel que zera ao assentar */
+  /* pedido 122: forca reduzida pra ~metade (ele pediu mais sutil, mas ainda perceptivel) — offsets 26->13 / 8->4, alpha 1->.55 duplicado (compoe ~0.8) */
   var svgEl=document.getElementById('glsvg');
   svgEl.animate([
-    {filter:'blur(10px) drop-shadow(-26px 0 0 rgb(255,0,70)) drop-shadow(-26px 0 0 rgb(255,0,70)) drop-shadow(26px 0 0 rgb(0,220,255)) drop-shadow(26px 0 0 rgb(0,220,255))'},
-    {filter:'blur(2px) drop-shadow(-8px 0 0 rgb(255,0,70)) drop-shadow(-8px 0 0 rgb(255,0,70)) drop-shadow(8px 0 0 rgb(0,220,255)) drop-shadow(8px 0 0 rgb(0,220,255))',offset:.72},
+    {filter:'blur(10px) drop-shadow(-13px 0 0 rgba(255,0,70,.55)) drop-shadow(-13px 0 0 rgba(255,0,70,.55)) drop-shadow(13px 0 0 rgba(0,220,255,.55)) drop-shadow(13px 0 0 rgba(0,220,255,.55))'},
+    {filter:'blur(2px) drop-shadow(-4px 0 0 rgba(255,0,70,.45)) drop-shadow(-4px 0 0 rgba(255,0,70,.45)) drop-shadow(4px 0 0 rgba(0,220,255,.45)) drop-shadow(4px 0 0 rgba(0,220,255,.45))',offset:.72},
     {filter:'blur(0px) drop-shadow(0px 0 0 rgba(255,0,70,0)) drop-shadow(0px 0 0 rgba(255,0,70,0)) drop-shadow(0px 0 0 rgba(0,220,255,0)) drop-shadow(0px 0 0 rgba(0,220,255,0))'}
   ],{duration:2400,delay:400,easing:'cubic-bezier(.22,.61,.36,1)',fill:'both'});
   g.animate([
