@@ -958,11 +958,11 @@ button,a,summary,[role=button],.frame,.play,.btn,.tclip,#tlbar *,.langs button,.
         </figure>
         <figure class="video reveal">
           <div class="frame" data-vimeo="383435230">
-            <img src="https://i.vimeocdn.com/video/844872170-7d89c6cef3de81e6fba666bfab936e00416fc76d200e2d4899355d3318ccf340-d_640?region=us" alt="ACSP — Campanha do Agasalho 2019" loading="lazy">
+            <img src="https://i.vimeocdn.com/video/844872170-7d89c6cef3de81e6fba666bfab936e00416fc76d200e2d4899355d3318ccf340-d_640?region=us" alt="ACSP — Campanha 2019" loading="lazy">
             <video class="loop" muted loop playsinline preload="none" aria-hidden="true"><source src="3-sc-acsp3.mp4" type="video/mp4"></video>
             <div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
           </div>
-          <figcaption><span class="t"><span class="g"><b>ACSP</b></span> <span class="g fit-s"><span class=tri>▸</span> Campanha do Agasalho</span></span> <span class="m" data-i18n="s5.m">captação &amp; edição</span></figcaption>
+          <figcaption><span class="t"><span class="g"><b>ACSP</b></span> <span class="g"><span class=tri>▸</span> Campanha</span></span> <span class="m" data-i18n="s5.m">captação &amp; edição</span></figcaption>
         </figure>
         <figure class="video reveal">
           <div class="frame" data-vimeo="558371173">
@@ -2519,7 +2519,7 @@ requestAnimationFrame(function(){deck.scrollTo({left:W(),behavior:'auto'})});
 addEventListener('resize',function(){deck.scrollTo({left:(cur+1)*W(),behavior:'auto'})});
 var waf=document.querySelector('.wa-float');
 var barTk=false;
-function barChk(){barTk=false;var r=stage.getBoundingClientRect(),vh=innerHeight;var hr=chead.getBoundingClientRect();var sv=secs[cur]&&secs[cur].querySelectorAll('.video'),lv=sv&&sv.length?sv[sv.length-1].getBoundingClientRect().bottom:r.bottom,gEnd=Math.min(r.bottom,lv+16);var on=hr.top<=vh-24&&gEnd>=vh*0.42; /* a barra fica enquanto o FIM REAL do ultimo video da sessao ativa ainda esta na metade de cima da tela ou abaixo */ /* entra quando o titulo da 1a sessao comeca a aparecer por baixo */ /* recolhe so quando a divisa da proxima parte chega ~no meio da barra */var vis=r.top<vh&&r.bottom>0;bar.classList.toggle('on',on);if(waf)waf.classList.toggle('wa-hide-carousel',vis);}
+function barChk(){barTk=false;var r=stage.getBoundingClientRect(),vh=innerHeight;var hr=chead.getBoundingClientRect();var sv=secs[cur]&&secs[cur].querySelectorAll('.video'),lv=sv&&sv.length?sv[sv.length-1].getBoundingClientRect().bottom:r.bottom,gEnd=Math.min(r.bottom,lv+16);var on=hr.top<=vh-24&&gEnd>=vh*0.64; /* a barra fica enquanto o FIM REAL do ultimo video da sessao ativa ainda esta na metade de cima da tela ou abaixo */ /* entra quando o titulo da 1a sessao comeca a aparecer por baixo */ /* recolhe so quando a divisa da proxima parte chega ~no meio da barra */var vis=r.top<vh&&r.bottom>0;bar.classList.toggle('on',on);if(waf)waf.classList.toggle('wa-hide-carousel',vis);}
 addEventListener('scroll',function(){if(!barTk){barTk=true;requestAnimationFrame(barChk)}},{passive:true});
 addEventListener('resize',barChk,{passive:true});barChk();
 setActive(1);
