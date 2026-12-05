@@ -2647,7 +2647,12 @@ function cenLoop(){
   cenRaf=requestAnimationFrame(cenLoop);
 }
 var _cenT=null,_cenTT=0;
-deck.addEventListener('scroll',function(){if(!cenRaf&&!cenAnim)cenRaf=requestAnimationFrame(cenLoop)},{passive:true});
+/* pedido 124 (PREVIA atras de flag ?vend=1): a centralizacao vertical NAO acompanha o arraste — so assenta ~180ms depois que o carrossel para de rolar (dedo solto + fim do momentum). Sem o flag, comportamento do pedido 118 (acompanha por rAF continuo) */
+var _vend=/[?&]vend=1/.test(location.search);
+deck.addEventListener('scroll',function(){
+  if(_vend){clearTimeout(cenT);cenT=setTimeout(function(){if(!cenRaf&&!cenAnim)cenRaf=requestAnimationFrame(cenLoop)},180);}
+  else{if(!cenRaf&&!cenAnim)cenRaf=requestAnimationFrame(cenLoop)}
+},{passive:true});
 var waf=document.querySelector('.wa-float');
 var barTk=false;
 function barChk(){barTk=false;var r=stage.getBoundingClientRect(),vh=innerHeight;var hr=chead.getBoundingClientRect();var sv=secs[cur]&&secs[cur].querySelectorAll('.video'),lv=sv&&sv.length?sv[sv.length-1].getBoundingClientRect().bottom:r.bottom,gEnd=Math.min(r.bottom,lv+16);var _lk=secs[cur]&&secs[cur].classList.contains('lkd'),on=hr.top<=vh-24&&gEnd>=vh*0.64+(_lk?-40:48); /* a barra fica enquanto o FIM REAL do ultimo video da sessao ativa ainda esta na metade de cima da tela ou abaixo */ /* entra quando o titulo da 1a sessao comeca a aparecer por baixo */ /* recolhe so quando a divisa da proxima parte chega ~no meio da barra */var vis=r.top<vh&&r.bottom>0;bar.classList.toggle('on',on);if(waf)waf.classList.toggle('wa-hide-carousel',vis);}
