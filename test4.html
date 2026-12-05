@@ -291,8 +291,6 @@ figcaption .t b{font-weight:700}</style><style>.about-grid{grid-template-columns
 /* H1: queima de borda no hero (sempre ligada) */
 .hero::after{background:radial-gradient(ellipse 55% 45% at 100% 100%,rgba(214,92,48,.34),rgba(142,36,52,.18) 45%,transparent 72%),radial-gradient(ellipse 40% 35% at 0% 0%,rgba(142,36,52,.30),transparent 70%),linear-gradient(to top,rgba(200,80,40,.22),transparent 14%),linear-gradient(180deg,rgba(11,9,9,.78),rgba(11,9,9,.45) 40%,rgba(11,9,9,.5))}
 /* H2: aro de calor nos quadros, só no hover */
-[data-i18n],[data-i18n-html]{transition:opacity .15s ease}
-html.lf [data-i18n],html.lf [data-i18n-html]{opacity:0}
 .frame{transition:box-shadow .5s ease,scale .5s cubic-bezier(.22,.61,.21,1)}
 #cdeck figure.video:not(.xp) .frame iframe{pointer-events:none}
 .frame:hover{scale:1.05;box-shadow:0 0 0 1px rgba(214,92,48,.69),0 0 18px 2px rgba(214,92,48,.35),0 0 58px 8px rgba(142,36,52,.38)}
@@ -1477,20 +1475,13 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fit
   alignStats();
   document.documentElement.dispatchEvent(new Event('langchange'));
 }
-/* fade na troca de idioma (reverter: LANG_FADE=false) */
-const LANG_FADE=true;let _lfT;
+/* troca de idioma: crossfade sobreposto (baixa a ~40% e o texto novo entra na metade da saida; nunca fica vazio) */
+let _lfT;
 function setLang(l,instant){
-  const cur=document.documentElement.getAttribute('data-ul');
-  if(!LANG_FADE||instant||!cur||cur===l||matchMedia('(prefers-reduced-motion: reduce)').matches){clearTimeout(_lfT);document.documentElement.classList.remove('lf');document.documentElement.setAttribute('data-ul',l);_setLang(l);return}
-  if(/[?&]lfx=1/.test(location.search)){ /* previa: crossfade sobreposto, sem momento vazio: baixa a ~40% e o texto novo entra na metade da saida */
-    document.documentElement.setAttribute('data-ul',l);
-    const R=document.documentElement;R.classList.add('lf2');clearTimeout(_lfT);
-    _lfT=setTimeout(()=>{_setLang(l);requestAnimationFrame(()=>requestAnimationFrame(()=>R.classList.remove('lf2')))},110);return;
-  }
-  document.documentElement.setAttribute('data-ul',l);
-  document.documentElement.classList.add('lf');
-  clearTimeout(_lfT);
-  _lfT=setTimeout(()=>{_setLang(l);requestAnimationFrame(()=>document.documentElement.classList.remove('lf'))},160);
+  const R=document.documentElement,cur=R.getAttribute('data-ul');
+  if(instant||!cur||cur===l||matchMedia('(prefers-reduced-motion: reduce)').matches){clearTimeout(_lfT);R.classList.remove('lf2');R.setAttribute('data-ul',l);_setLang(l);return}
+  R.setAttribute('data-ul',l);R.classList.add('lf2');clearTimeout(_lfT);
+  _lfT=setTimeout(()=>{_setLang(l);requestAnimationFrame(()=>requestAnimationFrame(()=>R.classList.remove('lf2')))},110);
 }
 document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 let saved = 'pt';
