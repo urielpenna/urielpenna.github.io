@@ -619,7 +619,7 @@ header::before{top:0!important;bottom:auto!important;height:82px}
 .orb-pill{pointer-events:auto}</style>
 <style id="avail-gate">.avail{opacity:0;transform:translateY(12px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .9s ease}
 .avail.on{opacity:1;transform:none}
-.avail.glow{box-shadow:0 0 26px rgba(76,175,125,.25)}
+.avail.glow{box-shadow:0 0 34px rgba(76,175,125,.45),0 0 12px rgba(120,240,175,.3)} /* pedido 119: brilho maior de volta */
 .avail.on i{animation:availPulse 1.6s ease-in-out infinite}
 @keyframes availPulse{0%,100%{opacity:1;box-shadow:0 0 14px rgba(76,175,125,.95)}50%{opacity:.78;box-shadow:0 0 7px rgba(76,175,125,.55)}}</style>
 <script>document.addEventListener('DOMContentLoaded',function(){var av=document.querySelector('.avail');var steps=document.querySelectorAll('.sq .step');var last=steps.length?steps[steps.length-1]:null;if(!av)return;
@@ -2925,7 +2925,7 @@ html.ncD .nav-links a.nav-cta:hover{background:rgba(232,120,60,.24);box-shadow:0
 <script>(function(){var m=/[?&]navcta=([abcd])/i.exec(location.search);document.documentElement.classList.add('nc'+(m?m[1]:'d').toUpperCase())})()</script>
 <style id="menu-seal">@media(max-width:720px){header:has(.nav-links.open){background:#0B0909!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.v3 .nav-links.open{box-shadow:0 -28px 0 #0B0909}}</style>
 <style id="menu-noflash">html.v3:not(.hdr-ready) header.gating .menu-btn,html.v3:not(.hdr-ready) header .menu-btn{opacity:0!important;visibility:hidden!important}</style>
-<style id="avail-btn">.avail{background:#0C1B13;border-color:rgba(76,175,125,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}.avail.pressing{background:#12301F}.avail.tilt.on{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}.avail.glow{box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 0 26px rgba(76,175,125,.25)}.avail:hover{border-color:rgba(76,175,125,.3)}</style>
+<style id="avail-btn">.avail{background:#0C1B13;border-color:rgba(76,175,125,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}.avail.pressing{background:#12301F}.avail.tilt.on{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}.avail.glow{box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 0 34px rgba(76,175,125,.45),0 0 12px rgba(120,240,175,.3)} /* pedido 119: brilho maior de volta */.avail:hover{border-color:rgba(76,175,125,.3)}</style>
 <style id="lfx-css">html.lf2 [data-i18n],html.lf2 [data-i18n-html]{opacity:.4;transition:opacity .11s ease-out}html:not(.lf2) [data-i18n],html:not(.lf2) [data-i18n-html]{transition:opacity .24s ease-in}</style>
 <script id="mb-ok-js">(function(){var d=document.documentElement,done=false;function ok(){if(done)return;done=true;d.classList.add("mb-ok")}function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){if(d.classList.contains("hdr-ready"))ok();else setTimeout(ok,300)})})}if(document.readyState==="complete")go();else addEventListener("load",go);setTimeout(ok,2500)})()</script>
 <style id="nc-soft">html.ncD .nav-links a.nav-cta{border-color:rgba(232,120,60,.31);background:linear-gradient(180deg,rgba(17,13,10,.9),rgba(17,13,10,.84)),linear-gradient(180deg,rgba(232,120,60,.2),rgba(232,120,60,.05));font-weight:500;box-shadow:0 0 12px rgba(232,120,60,.075)}html.ncD .nav-links a.nav-cta:hover{border-color:rgba(232,120,60,.6);background:linear-gradient(180deg,rgba(17,13,10,.86),rgba(17,13,10,.8)),linear-gradient(180deg,rgba(232,120,60,.28),rgba(232,120,60,.08));box-shadow:0 0 16px rgba(232,120,60,.15)}</style>
@@ -2948,7 +2948,7 @@ html.ncD .nav-links a.nav-cta:hover{background:rgba(232,120,60,.24);box-shadow:0
 <style id="avail-press">
 /* press do botao verde, padrao (pedido 79, combinacao A+B aprovada por delegacao): borda verde clara + halo largo e fraco + nucleo curto (A) e bolinha acesa + texto clareado (B) */
 .avail{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,border-color .4s ease}
-.avail.pressing{transition:box-shadow .11s ease-out,border-color .11s ease-out,transform .7s cubic-bezier(.2,.7,.2,1);border-color:rgba(120,235,170,.8);color:#EFFFF6;box-shadow:inset 0 0 16px rgba(110,235,165,.2),0 0 22px rgba(120,240,175,.4),0 0 48px 12px rgba(76,175,125,.16)} /* anel mais difuso e a 80% (pedido 85), sem spread: a linha fica com a mesma 1px do estado parado (pedido 82) */
+.avail.pressing{transition:box-shadow .11s ease-out,border-color .11s ease-out,transform .7s cubic-bezier(.2,.7,.2,1);border-color:rgba(120,235,170,.8);color:#EFFFF6;box-shadow:inset 0 0 16px rgba(110,235,165,.2),0 0 14px 1px rgba(120,240,175,.55),0 0 56px 14px rgba(76,175,125,.28)} /* pedido 119: anel forte de volta (desfaz o '80% mais difuso' do pedido 85, a pedido dele) */
 .avail.pressing i{background:#8DF5BC;box-shadow:0 0 22px 4px rgba(140,245,190,.95)}
 </style>
 <script id="faq-close">document.querySelectorAll('.faq details').forEach(function(d){d.addEventListener('click',function(e){if(!d.open||e.target.closest('summary')||e.target.closest('a,button,input,textarea,select'))return;var sel=window.getSelection&&String(window.getSelection());if(sel&&sel.length)return;d.open=false})})</script>
