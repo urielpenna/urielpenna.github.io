@@ -2569,6 +2569,23 @@ function go(i){var w=W();wrapT=performance.now();
   deck.scrollTo({left:(i+1)*w,behavior:'smooth'});
   var _sr=stage.getBoundingClientRect();if(_sr.top<innerHeight*0.7&&_sr.bottom>innerHeight*0.3)centerGallery(i); /* pedido 109: botoes/setas tambem centralizam junto (se o deck ja esta visivel; pelo menu ancora, quem rola e a ancora) */}
 
+/* pedido 129: pre-aquece as cenas vizinhas (atual +-1, inclusive clones) ANTES de entrarem na tela: videos dos tiles saem de preload=none pra auto (dados + 1o frame ja decodificados) e as thumbs saem de lazy pra eager. Sem custo durante o arrasto: so troca atributos quando o indice muda. */
+var _warmed=new Set();
+function warm(ai){
+  var kids=deck.children;
+  for(var k=ai-1;k<=ai+1;k++){
+    var sec=kids[((k%kids.length)+kids.length)%kids.length];
+    if(!sec||_warmed.has(sec))continue;_warmed.add(sec);
+    sec.querySelectorAll('img[loading="lazy"]').forEach(function(im){im.loading='eager'});
+    sec.querySelectorAll('video.loop').forEach(function(v){
+      if(v.preload!=='auto'){v.preload='auto'}
+      if(v.readyState===0)try{v.load()}catch(_){}
+      var prime=function(){try{if(v.paused&&v.currentTime<0.05)v.currentTime=0.05}catch(_){}};
+      v.addEventListener('loadeddata',prime,{once:true});
+    });
+  }
+}
+setTimeout(function(){warm(1)},1200);
 var scn=document.getElementById('tlscn');
 function setActive(pos){
   var i=((pos-1)%n+n)%n;
@@ -2592,7 +2609,7 @@ deck.addEventListener('scroll',function(){
     var tw=_tlWid();var px=7+posToFrac(sl/w-1)*(tw-14);
     ph.style.transform='translateX('+px.toFixed(1)+'px) translateX(-50%)';
     var ai=Math.round(sl/w);
-    if(ai!==_lastAi){_lastAi=ai;setActive(ai)}
+    if(ai!==_lastAi){_lastAi=ai;setActive(ai);warm(ai)}
   });
 },{passive:true});
 requestAnimationFrame(function(){deck.scrollTo({left:W(),behavior:'auto'})});
