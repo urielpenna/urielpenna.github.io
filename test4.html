@@ -2530,6 +2530,10 @@ function fracToPos(fr){fr=Math.max(0,Math.min(1,fr));var si=0;while(si<secs.leng
 var drag=false,lastX=0,moved=0,suppress=false,animRaf=0,startX=0;
 function animStop(){if(animRaf){cancelAnimationFrame(animRaf);animRaf=0;deck.style.scrollSnapType='';deck.style.scrollBehavior=''}}
 function goA(i){var w=W();i=Math.max(0,Math.min(n-1,i));var from=deck.scrollLeft,to=(i+1)*w;animStop();
+  /* pedido 132: loop infinito tambem pela agulha/timeline: escolhe o caminho mais curto passando pelos clones (7o -> 1o vai pra frente ate o clone do 1o em vez de rebobinar as 7) */
+  var _wrapEnd=false;
+  if(to-from>n*w/2){to-=n*w;if(to<0)to=0}else if(from-to>n*w/2){to+=n*w;if(to>(n+1)*w)to=(n+1)*w}
+  var _jumpTo=(to>=(n+1)*w-2)?to-n*w:(to<=2?to+n*w:-1);
   if(Math.abs(to-from)<2){go(i);return}
   var dur=Math.min(820,Math.max(540,Math.abs(to-from)/w*110+420)),t0=performance.now();
   deck.style.scrollSnapType='none';deck.style.scrollBehavior='auto';
@@ -2541,7 +2545,7 @@ function goA(i){var w=W();i=Math.max(0,Math.min(n-1,i));var from=deck.scrollLeft
   function ease(ms){return 1-Math.exp(-Z*Wn*ms)*(Math.cos(Wd*ms)+Kk*Math.sin(Wd*ms))}
   centerGallery(i,dur,function(k){return ease(k*dur)}); /* pedido 109: o ajuste vertical comeca JUNTO com o slide da agulha, mesma duracao e mesma mola (sobressalto ~4%, sem travamento — e so um rAF por frame) */
   (function step(now){var ms=now-t0,k=Math.min(1,ms/dur);wrapT=now;deck.scrollLeft=from+(to-from)*(k>=1?1:ease(ms));
-    if(k<1){animRaf=requestAnimationFrame(step)}else{animRaf=0;deck.scrollLeft=to;deck.style.scrollSnapType='';deck.style.scrollBehavior=''}})(t0);}
+    if(k<1){animRaf=requestAnimationFrame(step)}else{animRaf=0;deck.scrollLeft=to;if(_jumpTo>=0){deck.scrollTo({left:_jumpTo,behavior:'instant'})}deck.style.scrollSnapType='';deck.style.scrollBehavior=''}})(t0);}
 deck.addEventListener('touchstart',animStop,{passive:true});
 var _scrCx=0,_scrRaf=0;
 function scrubTo(cx){_scrCx=cx;if(_scrRaf)return;_scrRaf=requestAnimationFrame(function(){_scrRaf=0;var r=track.getBoundingClientRect();var fr=(_scrCx-r.left)/r.width;deck.style.scrollSnapType='none';deck.style.scrollBehavior='auto';deck.scrollLeft=(fracToPos(fr)+1)*W();});} /* pedido 123: scrub da agulha coalescido por rAF (1 escrita por frame, sem layout forcado por evento) */
@@ -2564,8 +2568,9 @@ var W=function(){return deck.clientWidth};
 var wrapT=0;
 window.__cgo=function(i){go(i)};
 function go(i){var w=W();wrapT=performance.now();
-  if(i>=n){deck.scrollTo({left:deck.scrollLeft-n*w,behavior:'auto'});i=0;}
-  else if(i<0){deck.scrollTo({left:deck.scrollLeft+n*w,behavior:'auto'});i=n-1;}
+  /* pedido 132: behavior:'auto' obedece o CSS scroll-behavior:smooth do deck — o salto 'instantaneo' era animado e rebobinava. 'instant' de verdade. */
+  if(i>=n){deck.scrollTo({left:deck.scrollLeft-n*w,behavior:'instant'});i=0;}
+  else if(i<0){deck.scrollTo({left:deck.scrollLeft+n*w,behavior:'instant'});i=n-1;}
   deck.scrollTo({left:(i+1)*w,behavior:'smooth'});
   var _sr=stage.getBoundingClientRect();if(_sr.top<innerHeight*0.7&&_sr.bottom>innerHeight*0.3)centerGallery(i); /* pedido 109: botoes/setas tambem centralizam junto (se o deck ja esta visivel; pelo menu ancora, quem rola e a ancora) */}
 
