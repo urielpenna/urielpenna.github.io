@@ -1896,7 +1896,7 @@ var paths=[].slice.call(svg.querySelectorAll('path'));
 var lens=[],maxL=1;
 paths.forEach(function(p,i){var L=p.getTotalLength();lens[i]=L;if(L>maxL)maxL=L;
   p.style.fillOpacity='0';
-  if(L>60){p.style.stroke='#FFFFFF';p.style.strokeWidth='30';p.style.strokeLinejoin='round';p.style.strokeLinecap='round';p.style.strokeDasharray=L;p.style.strokeDashoffset=L;}
+  if(L>60){p.style.stroke='#FFFFFF';p.style.strokeWidth='14';p.style.strokeLinejoin='round';p.style.strokeLinecap='round';p.style.strokeDasharray=L;p.style.strokeDashoffset=L;} /* pedido 131: voltou a 14 (fino original); 30 engrossava o desenho; ponta redonda mantida */
 });
 /* pedido 116 (PREVIA atras de flag ?ca=1): aberracao cromatica — fantasmas RGB nitidos no grupo (offset grande->0) e o blur vai no SVG pai, assim as franjas coloridas ficam visiveis alem do desfoque; zera ao assentar */
 var _ca=/[?&]ca=1/.test(location.search);
