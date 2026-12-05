@@ -2653,7 +2653,7 @@ var cenRaf=0;
 function cenVis(){var sr=stage.getBoundingClientRect();return sr.top<innerHeight*0.7&&sr.bottom>innerHeight*0.3}
 function cenLoop(){
   cenRaf=0;
-  if(cenAnim||!cenVis()||_held){cenVel=0;return}
+  if(cenAnim||!cenVis()||_held||_vlock){cenVel=0;return}
   var now=performance.now();
   if(now-_cenTT>100){_cenTT=now;_cenT=cenTarget(cur)} /* pedido 123: alvo recalculado no maximo a cada 100ms */
   var t=_cenT;if(t===null||t===undefined){cenVel=0;return}
@@ -2674,11 +2674,19 @@ function cenLoop(){
 var _cenT=null,_cenTT=0;
 /* pedido 124 (PREVIA ?vend=1): centralizacao vertical so assenta ~180ms depois que o carrossel para de rolar. pedido 125 (PREVIA ?vend=2): a vertical comeca no SOLTAR do dedo (nao espera o momentum acabar) e o assentamento usa mola (acelera e chega com leve sobressalto). Sem flag: acompanha o arraste (pedido 118) */
 var _vend=/[?&]vend=1/.test(location.search),_vend2=/[?&]vend=2/.test(location.search),cenVel=0;
+/* pedido 130: scroll vertical do usuario SEMPRE vence. Roda/toque vertical/teclado param o loop de centralizacao e travam (_vlock) ate o usuario mexer na galeria na horizontal (scrollLeft muda >8px). */
+var _vlock=false,_vlockSL=0,_tx=0,_ty=0;
+function userV(){_vlock=true;_vlockSL=deck.scrollLeft;clearTimeout(cenT);cancelCen();if(cenRaf){cancelAnimationFrame(cenRaf);cenRaf=0}cenVel=0}
+addEventListener('wheel',userV,{passive:true});
+addEventListener('keydown',function(e){if(/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key))userV()},{passive:true});
+addEventListener('touchstart',function(e){var t=e.touches[0];if(t){_tx=t.clientX;_ty=t.clientY}},{passive:true});
+addEventListener('touchmove',function(e){var t=e.touches[0];if(!t)return;var dx=Math.abs(t.clientX-_tx),dy=Math.abs(t.clientY-_ty);if(dy>8&&dy>dx)userV()},{passive:true});
 function cenStart(){if(!cenRaf&&!cenAnim){cenVel=0;cenRaf=requestAnimationFrame(cenLoop)}}
 var _held=false; /* pedido 127: dedo na galeria = vertical congelada, mesmo parando no meio do arrasto (antes os 180ms sem scroll com o dedo parado disparavam o ajuste) */
 if(_vend||_vend2){deck.addEventListener('touchstart',function(){_held=true;clearTimeout(cenT);cenVel=0},{passive:true});
 ['touchend','touchcancel'].forEach(function(t){deck.addEventListener(t,function(){_held=false;clearTimeout(cenT);cenT=setTimeout(cenStart,_vend2?60:180)},{passive:true})})}
 deck.addEventListener('scroll',function(){
+  if(_vlock){if(Math.abs(deck.scrollLeft-_vlockSL)>8)_vlock=false;else return}
   if(_held){clearTimeout(cenT);return}
   if(_vend||_vend2){clearTimeout(cenT);cenT=setTimeout(function(){cenStart()},180);}
   else{cenStart()}
