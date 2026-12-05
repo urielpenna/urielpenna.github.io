@@ -2573,29 +2573,17 @@ tag.style.setProperty('transform','none','important');}catch(e){}}
 if(img.complete&&img.naturalWidth)align();else img.addEventListener('load',align);
 addEventListener('resize',align);})()</script>
 <script id="proto-expand-js">
-/* regra: pequenos sempre em pares lado a lado; quem sobraria sozinho na linha fica grande (solo = largura total) */
+/* regra: pequenos sempre em pares lado a lado; quem sobra sozinho na linha fica PEQUENO (pedido 78: nunca mais de 1 grande por sessao com 3+ videos) */
 function xpLayout(){
   document.querySelectorAll('#cdeck .videos').forEach(box=>box.querySelectorAll('.video').forEach(v=>v.classList.remove('solo','lead')));
   document.querySelectorAll('#cdeck section.work').forEach(sec=>{
     const all=[...sec.querySelectorAll('.videos .video')];if(!all.length)return;
     if(all.length<=2){all.forEach(v=>v.classList.add('solo'));return}  /* 2 videos: os dois grandes (sessao nao fica vazia) */
-    /* regra: sempre 1 video grande em destaque por sessao (o que toca, na sua posicao; senao o 1o, ou o 3o na danca comprida); o resto em pares; viuva fica grande */
+    /* regra: sempre 1 video grande em destaque por sessao (o que toca, na sua posicao; senao o 1o, ou o 3o na danca comprida); o resto em pares; viuva fica PEQUENA sozinha na linha */
     const dan=sec.classList.contains('danca5');
     let lead=all.find(v=>v.classList.contains('xp'));
-    const hasXp=!!lead;
     if(!lead)lead=(dan&&all.length>=5)?all[2]:all[0];
-    if(!hasXp)lead.classList.add('lead','solo');
-    if(hasXp){ /* o que toca cresce NA posicao original; os grupos antes e depois dele se organizam em pares (viuva grande) */
-      sec.querySelectorAll('.videos').forEach(box=>{
-        let seg=[];const flush=()=>{if(seg.length%2===1)seg[seg.length-1].classList.add('solo');seg=[]};
-        [...box.querySelectorAll('.video')].forEach(v=>{if(v===lead)flush();else seg.push(v)});flush();
-      });return;
-    }
-    sec.querySelectorAll('.videos').forEach(box=>{
-      let seg=[];
-      [...box.querySelectorAll('.video')].forEach(v=>{if(v!==lead)seg.push(v)});
-      if(seg.length%2===1)seg[seg.length-1].classList.add('solo');
-    });
+    if(!lead.classList.contains('xp'))lead.classList.add('lead','solo');
   });
 }
 document.addEventListener('DOMContentLoaded',xpLayout);xpLayout();
@@ -2723,7 +2711,7 @@ function down(e){
   an=el.animate(hf?[{scale:'1'},{scale:String(sc)}]:[{scale:'1',filter:'brightness(1)'},{scale:String(sc),filter:'brightness(1.14)'}],{duration:110,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
   /* glow: escala reduzida => glow laranja maior (soma uma camada ao glow existente); ao soltar volta ao anterior */
   var bs=getComputedStyle(el).boxShadow,bb=bs==='none'?'':bs+',';el._g0=bb+(el.matches('.avail')?'0 0 0 0 rgba(76,175,125,0)':'0 0 0 0 rgba(232,120,60,0)');el._g1=bb+(el.matches('.avail')?'0 0 38px 9px rgba(76,175,125,.2)':'0 0 30px 6px rgba(232,120,60,.16)');
-  el._gl=(el.matches('.avail')&&/glow[AB]/.test(document.documentElement.className))?null:el.animate([{boxShadow:el._g0},{boxShadow:el._g1}],{duration:110,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'}); /* previas ?glow=a/b: glow do botao verde via CSS */
+  el._gl=el.matches('.avail')?null:el.animate([{boxShadow:el._g0},{boxShadow:el._g1}],{duration:110,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'}); /* botao verde: glow do press via CSS (#avail-press) */
 }
 function up(){
   if(!cur)return;var el=cur,a=an;cur=an=null;el.classList.remove('pressing');
@@ -2816,16 +2804,12 @@ html.ncD .nav-links a.nav-cta:hover{background:rgba(232,120,60,.24);box-shadow:0
 <style id="lfx-css">html.lf2 [data-i18n],html.lf2 [data-i18n-html]{opacity:.4;transition:opacity .11s ease-out}html:not(.lf2) [data-i18n],html:not(.lf2) [data-i18n-html]{transition:opacity .24s ease-in}</style>
 <script id="mb-ok-js">(function(){var d=document.documentElement,done=false;function ok(){if(done)return;done=true;d.classList.add("mb-ok")}function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){if(d.classList.contains("hdr-ready"))ok();else setTimeout(ok,300)})})}if(document.readyState==="complete")go();else addEventListener("load",go);setTimeout(ok,2500)})()</script>
 <style id="nc-soft">html.ncD .nav-links a.nav-cta{border-color:rgba(232,120,60,.42);background:linear-gradient(180deg,rgba(17,13,10,.9),rgba(17,13,10,.84)),linear-gradient(180deg,rgba(232,120,60,.2),rgba(232,120,60,.05));font-weight:500;box-shadow:0 0 12px rgba(232,120,60,.1)}html.ncD .nav-links a.nav-cta:hover{border-color:rgba(232,120,60,.8);background:linear-gradient(180deg,rgba(17,13,10,.86),rgba(17,13,10,.8)),linear-gradient(180deg,rgba(232,120,60,.28),rgba(232,120,60,.08));box-shadow:0 0 16px rgba(232,120,60,.2)}</style>
-<style id="glow-prev">
-html.glowA .avail,html.glowB .avail{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,border-color .4s ease}
-html.glowA .avail.pressing,html.glowB .avail.pressing{transition:box-shadow .11s ease-out,border-color .11s ease-out,transform .7s cubic-bezier(.2,.7,.2,1);border-color:rgba(120,235,170,.8)}
-/* A: duas camadas: halo largo e fraco + nucleo curto e mais claro, mais luz por dentro da borda */
-html.glowA .avail.pressing{box-shadow:inset 0 0 16px rgba(110,235,165,.2),0 0 12px 1px rgba(120,240,175,.5),0 0 48px 12px rgba(76,175,125,.16)}
-/* B: "luz acesa": o ponto verde acende, o texto clareia, nucleo curto e halo medio */
-html.glowB .avail.pressing{color:#EFFFF6;box-shadow:inset 0 0 10px rgba(110,235,165,.14),0 0 18px 3px rgba(110,235,165,.32),0 0 36px 6px rgba(76,175,125,.14)}
-html.glowB .avail.pressing i{background:#8DF5BC;box-shadow:0 0 22px 4px rgba(140,245,190,.95)}
+<style id="avail-press">
+/* press do botao verde, padrao (pedido 79, combinacao A+B aprovada por delegacao): borda verde clara + halo largo e fraco + nucleo curto (A) e bolinha acesa + texto clareado (B) */
+.avail{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,border-color .4s ease}
+.avail.pressing{transition:box-shadow .11s ease-out,border-color .11s ease-out,transform .7s cubic-bezier(.2,.7,.2,1);border-color:rgba(120,235,170,.8);color:#EFFFF6;box-shadow:inset 0 0 16px rgba(110,235,165,.2),0 0 12px 1px rgba(120,240,175,.5),0 0 48px 12px rgba(76,175,125,.16)}
+.avail.pressing i{background:#8DF5BC;box-shadow:0 0 22px 4px rgba(140,245,190,.95)}
 </style>
-<script>(function(){var m=/[?&]glow=([ab])/i.exec(location.search);if(m)document.documentElement.classList.add('glow'+m[1].toUpperCase())})()</script>
 <script id="faq-close">document.querySelectorAll('.faq details').forEach(function(d){d.addEventListener('click',function(e){if(!d.open||e.target.closest('summary')||e.target.closest('a,button,input,textarea,select'))return;var sel=window.getSelection&&String(window.getSelection());if(sel&&sel.length)return;d.open=false})})</script>
 <style id="nc-align2">@media(max-width:720px){html.ncD .nav-links a.nav-cta{padding:.62rem 1.1rem .62rem .8rem;margin:16px 0 0 -4px}html.ncD .nav-links{padding-bottom:16px}html.ncD .nav-links a:not(.nav-cta){padding-left:var(--cx,.2rem)}}</style>
 <script id="nc-align2-js">(function(){var p=document.getElementById('menuPanel');if(!p)return;function al(){if(innerWidth>720){p.style.removeProperty('--cx');return}var as=p.querySelectorAll('a'),c=p.querySelector('.nav-cta'),f=as[0];if(!c||!f)return;p.style.removeProperty('--cx');var n=[].find.call(c.childNodes,function(x){return x.nodeType==3&&x.textContent.trim()});if(!n)return;var r=document.createRange();r.selectNodeContents(n);var x=r.getBoundingClientRect().left-f.getBoundingClientRect().left;if(x>0)p.style.setProperty('--cx',x.toFixed(1)+'px')}
