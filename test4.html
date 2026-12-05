@@ -2585,8 +2585,9 @@ deck.addEventListener('scroll',function(){
   requestAnimationFrame(function(){
     var sl=deck.scrollLeft,w=W(),guard=performance.now()-wrapT<700;
     if(!guard){
-      if(sl>=(n+1)*w-2){deck.style.scrollSnapType='none';deck.scrollLeft=sl-n*w;void deck.offsetWidth;deck.style.scrollSnapType='';sl=deck.scrollLeft;}
-      else if(sl<=2){deck.style.scrollSnapType='none';deck.scrollLeft=sl+n*w;void deck.offsetWidth;deck.style.scrollSnapType='';sl=deck.scrollLeft;}
+      /* pedido 128: o CSS do deck tem scroll-behavior:smooth, entao atribuir scrollLeft ANIMAVA o salto do clone pro original (rebobinava as 7 sessoes). Salto instantaneo agora. */
+      if(sl>=(n+1)*w-2){deck.style.scrollSnapType='none';deck.style.scrollBehavior='auto';deck.scrollLeft=sl-n*w;void deck.offsetWidth;deck.style.scrollSnapType='';deck.style.scrollBehavior='';sl=deck.scrollLeft;}
+      else if(sl<=2){deck.style.scrollSnapType='none';deck.style.scrollBehavior='auto';deck.scrollLeft=sl+n*w;void deck.offsetWidth;deck.style.scrollSnapType='';deck.style.scrollBehavior='';sl=deck.scrollLeft;}
     }
     var tw=_tlWid();var px=7+posToFrac(sl/w-1)*(tw-14);
     ph.style.transform='translateX('+px.toFixed(1)+'px) translateX(-50%)';
