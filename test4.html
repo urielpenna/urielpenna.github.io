@@ -2611,7 +2611,7 @@ deck.appendChild(fc);deck.insertBefore(lc,deck.firstChild);
   cv.forEach(function(v){io2.observe(v)});
 })();
 var UX2=/[?&]ux=2/.test(location.search),PKW=16;
-var PKD=/[?&]pkdim(?:=(\d{1,2}))?/.exec(location.search);PKD=PKD?(PKD[1]?Math.min(90,+PKD[1]):55)/100:0; /* pedido 166: intensidade do veu das vizinhas (0=desligado) */
+var PKD=/[?&]pkdim(?:=(\d{1,2}))?/.exec(location.search);PKD=PKD?(PKD[1]?Math.min(90,+PKD[1]):68)/100:(UX2?0.68:0); /* pedido 166: intensidade do veu das vizinhas (0=desligado); APROVADO pelo Uriel (02:09): padrao 68 dentro do ux=2, param ?pkdim=NN continua regulando 0-90 */
 if(PKD)document.documentElement.classList.add('pkdim');
 /* pedido 155: peek REAL (so ?ux=2): passo entre cenas = largura - 2*PKW; vizinhas aparecem de verdade nas laterais */
 var W=function(){return deck.clientWidth-(UX2?2*PKW:0)};
