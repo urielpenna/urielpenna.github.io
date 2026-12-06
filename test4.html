@@ -142,6 +142,7 @@ section.work>.wrap,section.about>.wrap{position:relative;z-index:1}
 @media(max-width:720px){.sec-head{grid-template-columns:1fr}
 .sec-desc{grid-column:1}}
 .videos{display:grid;gap:2rem;grid-template-columns:1fr 1fr}
+.mbr{display:none}
 .videos .wide{grid-column:1/-1}
 .videos.trio{grid-template-columns:repeat(3,1fr)}
 @media(max-width:820px){.videos,.videos.trio{grid-template-columns:1fr}
@@ -1033,7 +1034,7 @@ button,a,summary,[role=button],.frame,.play,.btn,.tclip,#tlbar *,.langs button,.
             <img src="swing-era-thumb.jpg" alt="Swing Era — That Swing Dance Company" loading="lazy">
             <div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
           </div>
-          <figcaption><span class="t"><span class="g"><b>That Swing Dance Company</b></span></span></figcaption>
+          <figcaption><span class="t"><span class="g"><b>That Swing<br class="mbr"> Dance Company</b></span></span></figcaption>
         </figure>
       </div>
     </div>
@@ -2372,6 +2373,7 @@ upd();
   html.ux1 #tlbar .tclip.on{opacity:.8;filter:brightness(1.1)}
   html.ux1 #tlbar .tlhint .tlh-t{font-size:.76rem;letter-spacing:.18em;color:#F2EFE8}
   html.ux1 #tlbar .tlhint .tlh-a{font-size:1.15rem;width:14px}
+  #cdeck .mbr{display:inline} /* pedido 153: quebra manual 'That Swing / Dance Company' no mobile */
   .galonly{display:none!important}html.gal1 .galonly{display:block!important} /* pedido 145/146 */
   html.gal1 #cdeck section.galx .videos .video.solo:not(.lead).solo.solo{grid-column:1/-1!important;width:calc(50% - .35rem)!important;justify-self:center!important}
   #tlbar.on ~ .wa-float, .wa-float.wa-hide-carousel{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px)}
