@@ -2362,7 +2362,14 @@ upd();
   html.ux1 #cstage{min-height:100svh}
   html.ux1 .tlstrip .ts-i{padding:10px 20px;font-size:.78rem;letter-spacing:.14em;border-color:rgba(242,239,232,.22)}
   html.ux1 .tlstrip .ts-i .ts-t2{left:20px;top:10px}
-  html.ux1 #carw button{width:44px;height:44px;font-size:22px}
+  html.ux1 #carw button{width:46px;height:46px;font-size:24px;color:#F2EFE8;background:rgba(11,9,9,.78);border:1.5px solid rgba(242,239,232,.5);box-shadow:0 2px 14px rgba(0,0,0,.55),0 0 0 1px rgba(232,120,60,.25)} /* pedido 152: setas mais visiveis */
+  html.ux1 #carw button:disabled{opacity:.3}
+  /* pedido 152: timeline discreta (complemento, nao foco): numeros bem fracos, regua um pouco mais fraca, blocos mais transparentes; agulha segue como cursor */
+  html.ux1 #tlbar .rnum{opacity:.4}
+  html.ux1 #tlbar .rtk{background:rgba(242,239,232,.25)}
+  html.ux1 #tlbar .track::before{background:rgba(242,239,232,.025);border-top-color:rgba(242,239,232,.06);border-bottom-color:rgba(242,239,232,.06)}
+  html.ux1 #tlbar .tclip{opacity:.3}
+  html.ux1 #tlbar .tclip.on{opacity:.8;filter:brightness(1.1)}
   html.ux1 #tlbar .tlhint .tlh-t{font-size:.76rem;letter-spacing:.18em;color:#F2EFE8}
   html.ux1 #tlbar .tlhint .tlh-a{font-size:1.15rem;width:14px}
   .galonly{display:none!important}html.gal1 .galonly{display:block!important} /* pedido 145/146 */
