@@ -2829,7 +2829,9 @@ if(_loop2){(function(){
         if(k<1)requestAnimationFrame(st);else{pos=p0;render();emit();window.__nudgeskip=false;inFlight=false}})(performance.now());
     }
     function stop(){stopped=true;if(window.__tlHintDismiss)window.__tlHintDismiss() /* pedido 173: a acao dele desativa a tremida E a dica juntas */}
-    deck.addEventListener('pointerdown',stop,{passive:true});
+    /* pedido 184: so interacao REAL com o carrossel desativa — arrasto horizontal (mudanca do scrollLeft do deck), agulha ou seta. Um simples pointerdown no deck NAO conta mais: no celular o toque pra rolar a PAGINA na vertical caia em cima do carrossel e matava o convite antes dos 2 puxoes */
+    var baseSL=null;
+    deck.addEventListener('scroll',function(){if(window.__nudgeskip)return;if(baseSL===null){baseSL=deck.scrollLeft;return}if(Math.abs(deck.scrollLeft-baseSL)>6)stop()},{passive:true});
     if(track)track.addEventListener('pointerdown',stop,{passive:true});
     document.querySelectorAll('#carw button').forEach(function(bt){bt.addEventListener('click',stop)});
     if(NV===5){
@@ -2838,6 +2840,7 @@ if(_loop2){(function(){
       var fire5=function(){if(stopped||inFlight)return;
         var r3=stage.getBoundingClientRect();
         if(r3.bottom<0||r3.top>innerHeight){setTimeout(fire5,3000);return}
+        if(pid!==null||dragging||document.hidden){setTimeout(fire5,2000);return} /* pedido 184: se ele estiver com o dedo na tela na hora do pulso, ESPERA em vez de gastar o puxao */
         if(fires>=2)return;
         fires++;once();
         if(fires<2)setTimeout(fire5,12000)};
