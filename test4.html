@@ -2540,17 +2540,7 @@ track.appendChild(ph);
     placeHint();syncPulse();
   }
   setInterval(clr,150);addEventListener('scroll',clr,{passive:true});deck.addEventListener('scroll',clr,{passive:true});addEventListener('resize',placeHint,{passive:true});clr();
-  /* pedido 94: se a timeline recolher e voltar, a dica rearma (frase + seta + pulso) na posicao atual da agulha, mesmo apos interacao */
-  var wasOn=bar.classList.contains('on');
-  new MutationObserver(function(){
-    var on=bar.classList.contains('on');
-    if(on&&!wasOn&&done){
-      done=false;hint.classList.remove('gone');bar.classList.remove('touched');syncPulse();
-      ph.getAnimations({subtree:true}).forEach(function(a){if(!a.animationName)a.cancel()});
-      ph.style.animation='none';ar.style.animation='none';void ph.offsetWidth;ph.style.animation='';ar.style.animation='';
-    }
-    wasOn=on;
-  }).observe(bar,{attributes:true,attributeFilter:['class']});
+  /* pedido 164 (ANULA o rearm do pedido 94): depois de dispensada (arraste/toque), a dica NUNCA volta nesta carga. Antes ela rearmava quando a barra recolhia e voltava (classe .on): como a altura da galeria muda por cena (gal/ux), a barra piscava off/on ao trocar de cena e a dica reaparecia na cena 1 e "engasgava" nas 3/4. */
   if(done){hint.classList.add('gone')}syncPulse(); /* pedido 103: o pulso so existe com a dica visivel */
   function smoothStop(){ /* pedido 88: o glow nao corta seco; transiciona do valor corrente ao minimo em 420ms */
     var phEl=bar.querySelector('.ph'),arr=bar.querySelector('.tlh-a'),D=420,E='cubic-bezier(.2,.7,.2,1)';
@@ -2630,10 +2620,9 @@ function go(i){var w=W();wrapT=performance.now();
 if(/[?&]ux=[12]/.test(location.search))document.documentElement.classList.add('ux1');if(/[?&]ux=2/.test(location.search))document.documentElement.classList.add('ux2'); /* pedido 147 */
 if(/[?&]gal=1/.test(location.search)){document.documentElement.classList.add('gal1');[].forEach.call(deck.querySelectorAll('section.work'),function(sc){if(sc.querySelectorAll('.videos .video').length>2)sc.classList.add('galx')})} /* pedido 143 */
 var _warmed=new Set();
-function warm(ai){
-  var kids=deck.children;
-  for(var k=ai-1;k<=ai+1;k++){
-    var sec=kids[((k%kids.length)+kids.length)%kids.length];
+function warm(s){ /* pedido 165: aquece por INDICE DE CENA REAL (0-based, lista sem clones). Antes usava deck.children com indice 1-based: na fila circular (padrao) a janela ficava deslocada (atual+prox1+prox2) e a vizinha da ESQUERDA nunca era aquecida — era ela que vazava PRETA no peek. Agora: anterior+atual+proxima, sempre. */
+  for(var k=s-1;k<=s+1;k++){
+    var sec=secs[((k%n)+n)%n];
     if(!sec||_warmed.has(sec))continue;_warmed.add(sec);
     sec.querySelectorAll('img[loading="lazy"]').forEach(function(im){im.loading='eager'});
     sec.querySelectorAll('video.loop').forEach(function(v){
@@ -2644,7 +2633,7 @@ function warm(ai){
     });
   }
 }
-setTimeout(function(){warm(1)},1200);
+setTimeout(function(){warm(0)},1200);
 var scn=document.getElementById('tlscn');
 function setActive(pos){
   var i=((pos-1)%n+n)%n;
@@ -2672,7 +2661,8 @@ deck.addEventListener('scroll',function(){
     var px=7+_fr*(tw-14);
     ph.style.transform='translateX('+px.toFixed(1)+'px) translateX(-50%)';
     var ai=Math.round(sl/w);
-    if(ai!==_lastAi){_lastAi=ai;setActive(ai);warm(ai)}
+    if(ai!==_lastAi){_lastAi=ai;setActive(ai)}
+    warm(Math.floor(_pp));warm(Math.ceil(_pp)); /* pedido 165: durante o arrasto, ja aquece a cena que esta ENTRANDO (nao espera o indice fechar), pra thumb nunca vir preta no peek */
   });
 },{passive:true});
 requestAnimationFrame(function(){deck.scrollTo({left:W(),behavior:'auto'})});
