@@ -2341,6 +2341,8 @@ upd();
   #cdeck .reveal{opacity:1!important;transform:none!important}
   #cdeck .video.wide{grid-column:auto!important}
   #cdeck .videos .video.lead{order:-1!important}
+  /* pedido 143 (PREVIA ?gal=1): galerias com mais de 2 videos tem so UM tile grande (o lead); os demais 'solo' viram pequenos e CENTRALIZADOS embaixo. Cenas com 2 videos (Imobiliario) mantem os dois grandes. */
+  html.gal1 #cdeck section.galx .videos .video.solo:not(.lead).solo.solo{grid-column:1/-1!important;width:calc(50% - .35rem)!important;justify-self:center!important}
   #tlbar.on ~ .wa-float, .wa-float.wa-hide-carousel{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px)}
   #cdeck .play span{width:32px;height:32px}
   #cdeck .play svg{width:16px;height:16px;margin-left:2px}
@@ -2581,6 +2583,7 @@ function go(i){var w=W();wrapT=performance.now();
   var _sr=stage.getBoundingClientRect();if(_sr.top<innerHeight*0.7&&_sr.bottom>innerHeight*0.3)centerGallery(i); /* pedido 109: botoes/setas tambem centralizam junto (se o deck ja esta visivel; pelo menu ancora, quem rola e a ancora) */}
 
 /* pedido 129: pre-aquece as cenas vizinhas (atual +-1, inclusive clones) ANTES de entrarem na tela: videos dos tiles saem de preload=none pra auto (dados + 1o frame ja decodificados) e as thumbs saem de lazy pra eager. Sem custo durante o arrasto: so troca atributos quando o indice muda. */
+if(/[?&]gal=1/.test(location.search)){document.documentElement.classList.add('gal1');[].forEach.call(deck.querySelectorAll('section.work'),function(sc){if(sc.querySelectorAll('.videos .video').length>2)sc.classList.add('galx')})} /* pedido 143 */
 var _warmed=new Set();
 function warm(ai){
   var kids=deck.children;
