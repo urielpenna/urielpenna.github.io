@@ -2835,16 +2835,18 @@ if(_loop2){(function(){
     if('IntersectionObserver' in window){var ioN=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(once,1300);ioN.disconnect()}})},{threshold:0.5});ioN.observe(stage)}
   })()}
 })()}
-/* pedido 168 (PREVIA ?arr=2): setas na altura exata do centro do video grande da cena ativa, medido por JS (cenas de alturas diferentes ficam corretas) */
+/* pedido 180 (PREVIA ?arr=2, decisao do Uriel — substitui 168/174): altura FIXA unica da seta = meio vertical da galeria MAIS COMPRIDA; igual em todas as cenas, sem adaptacao por cena, sem oscilar; mede uma vez no load e so repete no resize */
 if(/[?&]arr=2/.test(location.search)){(function(){
   document.documentElement.classList.add('arr2');
   var btns=[].slice.call(document.querySelectorAll('#carw button'));
-  function placeA(){var s=secs[cur];if(!s)return;var vs=s.querySelectorAll('.video');if(!vs.length)return; /* pedido 174: altura da seta = centro da GALERIA INTEIRA da cena (do topo do 1o tile ao pe do ultimo), nao so do video grande */
-    var sr=stage.getBoundingClientRect(),r0=vs[0].getBoundingClientRect(),r1=vs[vs.length-1].getBoundingClientRect();
-    var y=Math.round((r0.top-sr.top+r1.bottom-sr.top)/2);if(y<40||y>sr.height-20)return;
+  function placeA(){var sr=stage.getBoundingClientRect(),best=-1,y=0;
+    for(var i=0;i<secs.length;i++){var vs=secs[i].querySelectorAll('.video');if(!vs.length)continue;
+      var r0=vs[0].getBoundingClientRect(),r1=vs[vs.length-1].getBoundingClientRect(),hh=r1.bottom-r0.top;
+      if(hh>best){best=hh;y=Math.round((r0.top-sr.top+r1.bottom-sr.top)/2)}}
+    if(y<40||y>sr.height-20)return;
     btns.forEach(function(b){b.style.top=y+'px'})}
   addEventListener('resize',placeA,{passive:true});addEventListener('load',placeA);
-  setInterval(placeA,700);placeA();
+  setTimeout(placeA,600);placeA();
 })()}
 var waf=document.querySelector('.wa-float');
 var barTk=false;
