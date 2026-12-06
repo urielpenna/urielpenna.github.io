@@ -2377,6 +2377,9 @@ upd();
   html.ux1 #peek{position:absolute;right:0;width:14px;border-radius:12px 0 0 12px;background:#2a1a1a center/cover no-repeat;border:1px solid rgba(242,239,232,.28);border-right:0;box-shadow:-3px 0 14px rgba(0,0,0,.5);pointer-events:none;z-index:6;opacity:0;transition:opacity .45s ease,top .3s ease,height .3s ease}
   html.ux1 #peek::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(11,9,9,0),rgba(11,9,9,.32))}
   html.ux1 #tlbar.on ~ * #peek,html.ux1 #peek.show{opacity:.95}
+  html.ux2 #cdeck{padding-left:26px;box-sizing:border-box}
+  html.ux2 #cdeck>section.work{flex:0 0 var(--pw,calc(100vw - 52px))!important;width:var(--pw,calc(100vw - 52px))!important;max-width:none!important;padding-left:.45rem!important;padding-right:.45rem!important}
+  html.ux2 #cdeck>section.work>.wrap{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;width:100%!important;max-width:none!important}
   .galonly{display:none!important}html.gal1 .galonly{display:block!important} /* pedido 145/146 */
   html.gal1 #cdeck section.galx .videos .video.solo:not(.lead).solo.solo{grid-column:1/-1!important;width:calc(50% - .35rem)!important;justify-self:center!important}
   #tlbar.on ~ .wa-float, .wa-float.wa-hide-carousel{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px)}
@@ -2608,7 +2611,9 @@ deck.appendChild(fc);deck.insertBefore(lc,deck.firstChild);
   var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p&&p.catch)p.catch(function(){})}else e.target.pause()})},{threshold:0,rootMargin:'10px'});
   cv.forEach(function(v){io2.observe(v)});
 })();
-var W=function(){return deck.clientWidth};
+var UX2=/[?&]ux=2/.test(location.search),PKW=26; /* pedido 155: peek REAL (so ?ux=2): passo entre cenas = largura - 2*PKW; vizinhas aparecem de verdade nas laterais */
+var W=function(){return deck.clientWidth-(UX2?2*PKW:0)};
+if(UX2){var _setPw=function(){deck.style.setProperty('--pw',W()+'px')};_setPw();addEventListener('resize',_setPw)}
 var wrapT=0;
 window.__cgo=function(i){go(i)};
 function go(i){var w=W();wrapT=performance.now();
@@ -2619,7 +2624,7 @@ function go(i){var w=W();wrapT=performance.now();
   var _sr=stage.getBoundingClientRect();if(_sr.top<innerHeight*0.7&&_sr.bottom>innerHeight*0.3)centerGallery(i); /* pedido 109: botoes/setas tambem centralizam junto (se o deck ja esta visivel; pelo menu ancora, quem rola e a ancora) */}
 
 /* pedido 129: pre-aquece as cenas vizinhas (atual +-1, inclusive clones) ANTES de entrarem na tela: videos dos tiles saem de preload=none pra auto (dados + 1o frame ja decodificados) e as thumbs saem de lazy pra eager. Sem custo durante o arrasto: so troca atributos quando o indice muda. */
-if(/[?&]ux=1/.test(location.search))document.documentElement.classList.add('ux1'); /* pedido 147 */
+if(/[?&]ux=[12]/.test(location.search))document.documentElement.classList.add('ux1');if(/[?&]ux=2/.test(location.search))document.documentElement.classList.add('ux2'); /* pedido 147 */
 if(/[?&]gal=1/.test(location.search)){document.documentElement.classList.add('gal1');[].forEach.call(deck.querySelectorAll('section.work'),function(sc){if(sc.querySelectorAll('.videos .video').length>2)sc.classList.add('galx')})} /* pedido 143 */
 var _warmed=new Set();
 function warm(ai){
