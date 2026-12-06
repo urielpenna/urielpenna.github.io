@@ -2384,7 +2384,7 @@ upd();
   html.ux2 #carw button{top:29%}
   /* pedido 170 (PREVIA ?pkdim=NN, 0-90, padrao 55): em vez do veu solido do 166 (ele reprovou), o ESCURECIMENTO vai na propria cena via filter — sem camada por cima, logo ZERO conflito com o clique/expansao do video. Brightness+saturate caem conforme a cena sai do centro (--dim). */
   html.pkdim #cdeck>section.work{filter:brightness(calc(1 - var(--dim,0)*.85)) saturate(calc(1 - var(--dim,0)*.4))}
-  html.arr2 #carw button{transform:translateY(-50%)}
+  html.arr2 #carw button{position:fixed;top:49vh;transform:translateY(-50%)} /* pedido 183: setas PRESAS NO VIEWPORT (49vh ~ meio da galeria mais comprida em repouso) — na troca de cena e no reajuste vertical elas nao se movem 1px; #cstage nao tem transform/filter, entao o fixed e relativo a janela */
   html.arr2 #carw button{opacity:0;pointer-events:none;transition:opacity .4s ease} /* pedido 181: setas entram/saem em FADE — some no instante do scroll vertical e volta ~350ms depois dele parar, so com a galeria em tela; assim o reajuste de altura nunca mostra elas se mexendo; pointer-events desligado enquanto invisivel pra nao bloquear toque nos tiles */
   html.arr2 #carw button.arron{opacity:1;pointer-events:auto}
   html.ux2 #cdeck>section.work figcaption{opacity:var(--tio,1)} /* pedido 176: titulo da cena vizinha NUNCA vaza na lateral — opacidade amarrada a distancia do centro (--tio), fade acompanha o dedo no slide */ /* pedido 168 (PREVIA ?arr=2): setas centralizadas na vertical do video grande da cena ativa (medido por JS, serve pra cena de qualquer altura) */
@@ -2852,25 +2852,13 @@ if(_loop2){(function(){
     }
   })()}
 })()}
-/* pedido 180 (PREVIA ?arr=2, decisao do Uriel — substitui 168/174): altura FIXA unica da seta = meio vertical da galeria MAIS COMPRIDA; igual em todas as cenas, sem adaptacao por cena, sem oscilar; mede uma vez no load e so repete no resize */
+/* pedidos 180+181+183 (PREVIA ?arr=2): setas com posicao FIXA no viewport (CSS puro, 49vh) — nao se movem na troca de cena nem no reajuste de scroll; fade so na ENTRADA/SAIDA da galeria da tela (IntersectionObserver no palco, ratio .35), nunca na troca de cena nem no scroll */
 if(/[?&]arr=2/.test(location.search)){(function(){
   document.documentElement.classList.add('arr2');
-  var btns=[].slice.call(document.querySelectorAll('#carw button'));
-  function placeA(){var sr=stage.getBoundingClientRect(),best=-1,y=0;
-    for(var i=0;i<secs.length;i++){var vs=secs[i].querySelectorAll('.video');if(!vs.length)continue;
-      var r0=vs[0].getBoundingClientRect(),r1=vs[vs.length-1].getBoundingClientRect(),hh=r1.bottom-r0.top;
-      if(hh>best){best=hh;y=Math.round((r0.top-sr.top+r1.bottom-sr.top)/2)}}
-    if(y<40||y>sr.height-20)return;
-    btns.forEach(function(b){b.style.top=y+'px'})}
-  addEventListener('resize',placeA,{passive:true});addEventListener('load',placeA);
-  setTimeout(placeA,600);placeA();
-  /* pedido 181: visibilidade por fade — esconde no 1o scroll vertical, mostra ~350ms apos o repouso se a barra estiver on (galeria em tela); tambem reage a troca de .on da barra */
-  var visA=false,arrT=null;
+  var btns=[].slice.call(document.querySelectorAll('#carw button')),visA=false;
   function arrShow(){if(visA)return;visA=true;btns.forEach(function(b){b.classList.add('arron')})}
   function arrHide(){if(!visA)return;visA=false;btns.forEach(function(b){b.classList.remove('arron')})}
-  var lastScrT=0;addEventListener('scroll',function(){lastScrT=performance.now();arrHide()},{passive:true});
-  setInterval(function(){if(bar.classList.contains('on')&&performance.now()-lastScrT>350)arrShow();else if(!bar.classList.contains('on'))arrHide()},300);
-  setTimeout(function(){if(bar.classList.contains('on'))arrShow()},900);
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.35)arrShow();else arrHide()})},{threshold:[0,.35,.7]}).observe(stage)}else{arrShow()}
 })()}
 var waf=document.querySelector('.wa-float');
 var barTk=false;
