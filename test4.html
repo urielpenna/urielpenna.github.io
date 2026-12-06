@@ -2356,6 +2356,15 @@ upd();
   #cdeck .video.wide{grid-column:auto!important}
   #cdeck .videos .video.lead{order:-1!important}
   /* pedido 143 (PREVIA ?gal=1): galerias com mais de 2 videos tem so UM tile grande (o lead); os demais 'solo' viram pequenos e CENTRALIZADOS embaixo. Cenas com 2 videos (Imobiliario) mantem os dois grandes. */
+  /* pedido 147 (PREVIA ?ux=1, so mobile): (c) some titulo+descricao da cena; (b) pilula da cena maior; setas 44px; dica "arraste" maior e mais clara. Timeline intacta. */
+  html.ux1 #chead .sec-head{visibility:hidden!important;opacity:0!important}
+  html.ux1 #chead{min-height:5.4rem!important}
+  html.ux1 #cstage{min-height:100svh}
+  html.ux1 .tlstrip .ts-i{padding:10px 20px;font-size:.78rem;letter-spacing:.14em;border-color:rgba(242,239,232,.22)}
+  html.ux1 .tlstrip .ts-i .ts-t2{left:20px;top:10px}
+  html.ux1 #carw button{width:44px;height:44px;font-size:22px}
+  html.ux1 #tlbar .tlhint .tlh-t{font-size:.76rem;letter-spacing:.18em;color:#F2EFE8}
+  html.ux1 #tlbar .tlhint .tlh-a{font-size:1.15rem;width:14px}
   .galonly{display:none!important}html.gal1 .galonly{display:block!important} /* pedido 145/146 */
   html.gal1 #cdeck section.galx .videos .video.solo:not(.lead).solo.solo{grid-column:1/-1!important;width:calc(50% - .35rem)!important;justify-self:center!important}
   #tlbar.on ~ .wa-float, .wa-float.wa-hide-carousel{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px)}
@@ -2598,6 +2607,7 @@ function go(i){var w=W();wrapT=performance.now();
   var _sr=stage.getBoundingClientRect();if(_sr.top<innerHeight*0.7&&_sr.bottom>innerHeight*0.3)centerGallery(i); /* pedido 109: botoes/setas tambem centralizam junto (se o deck ja esta visivel; pelo menu ancora, quem rola e a ancora) */}
 
 /* pedido 129: pre-aquece as cenas vizinhas (atual +-1, inclusive clones) ANTES de entrarem na tela: videos dos tiles saem de preload=none pra auto (dados + 1o frame ja decodificados) e as thumbs saem de lazy pra eager. Sem custo durante o arrasto: so troca atributos quando o indice muda. */
+if(/[?&]ux=1/.test(location.search))document.documentElement.classList.add('ux1'); /* pedido 147 */
 if(/[?&]gal=1/.test(location.search)){document.documentElement.classList.add('gal1');[].forEach.call(deck.querySelectorAll('section.work'),function(sc){if(sc.querySelectorAll('.videos .video').length>2)sc.classList.add('galx')})} /* pedido 143 */
 var _warmed=new Set();
 function warm(ai){
