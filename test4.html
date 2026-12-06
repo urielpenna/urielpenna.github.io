@@ -937,6 +937,13 @@ button,a,summary,[role=button],.frame,.play,.btn,.tclip,#tlbar *,.langs button,.
           </div>
           <figcaption><span class="t"><span class="g"><b>Colégio Batista</b></span></span> <span class="m" data-i18n="s2.m">motion &amp; animação</span></figcaption>
         </figure>
+        <figure class="video reveal galonly">
+          <div class="frame" data-vimeo="202034803">
+            <img src="https://i.vimeocdn.com/video/625085770-5960058c6bf4b8536ba85f9d9426473ee7f701836b36350f238db88ff9217957-d_640?region=us" alt="Sushi Rão" loading="lazy">
+            <div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
+          </div>
+          <figcaption><span class="t"><span class="g"><b>Sushi Rão</b></span></span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -1020,6 +1027,13 @@ button,a,summary,[role=button],.frame,.play,.btn,.tclip,#tlbar *,.langs button,.
             <div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
           </div>
           <figcaption><span class="t"><span class="g">Semente</span> <span class="g"><span class=tri>▸</span> <b>BICHO</b></span></span> <span class="m" data-i18n="s3.m">direção &amp; edição</span></figcaption>
+        </figure>
+        <figure class="video reveal galonly">
+          <div class="frame" data-yt="dgFS2tGVHtU">
+            <img src="https://i.ytimg.com/vi/dgFS2tGVHtU/hqdefault.jpg" alt="Swing Era — That Swing Dance Company" loading="lazy">
+            <div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
+          </div>
+          <figcaption><span class="t"><span class="g"><b>Swing Era</b></span> <span class="g"><span class=tri>▸</span> That Swing Dance Company</span></span></figcaption>
         </figure>
       </div>
     </div>
@@ -2342,6 +2356,7 @@ upd();
   #cdeck .video.wide{grid-column:auto!important}
   #cdeck .videos .video.lead{order:-1!important}
   /* pedido 143 (PREVIA ?gal=1): galerias com mais de 2 videos tem so UM tile grande (o lead); os demais 'solo' viram pequenos e CENTRALIZADOS embaixo. Cenas com 2 videos (Imobiliario) mantem os dois grandes. */
+  .galonly{display:none!important}html.gal1 .galonly{display:block!important} /* pedido 145/146 */
   html.gal1 #cdeck section.galx .videos .video.solo:not(.lead).solo.solo{grid-column:1/-1!important;width:calc(50% - .35rem)!important;justify-self:center!important}
   #tlbar.on ~ .wa-float, .wa-float.wa-hide-carousel{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px)}
   #cdeck .play span{width:32px;height:32px}
@@ -2821,7 +2836,7 @@ addEventListener('resize',align);})()</script>
 function xpLayout(){
   document.querySelectorAll('#cdeck .videos').forEach(box=>box.querySelectorAll('.video').forEach(v=>v.classList.remove('solo','lead')));
   document.querySelectorAll('#cdeck section.work').forEach(sec=>{
-    const all=[...sec.querySelectorAll('.videos .video')];if(!all.length)return;
+    const g1=document.documentElement.classList.contains('gal1');const all=[...sec.querySelectorAll('.videos .video')].filter(v=>g1||!v.classList.contains('galonly'));if(!all.length)return;
     /* regra GLOBAL (pedido 84), vale para qualquer sessao e quantidade: o que toca e SEMPRE grande na posicao (sem ativo, o 1o); TODOS os demais tentam pares pequenos (grade densa pareia ate em volta do grande e entre grupos); so fica grande quem nao consegue par (pequenos impares => o ultimo vira grande). 2 videos caem naturalmente: destaque + impar = 2 grandes */
     let lead=all.find(v=>v.classList.contains('xp'));
     if(!lead)lead=all[0];
