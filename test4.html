@@ -2382,6 +2382,8 @@ upd();
   html.ux2 #carw .prv{left:6px} /* pedido 163: peek sutil (16px); setas sobem pra altura do video grande e encostam na borda, sem cobrir os tiles */
   html.ux2 #carw .nxt{right:6px}
   html.ux2 #carw button{top:29%}
+  html.pkdim #cdeck>section.work{position:relative} /* pedido 166 (PREVIA ?pkdim=NN, 0-90, padrao 55): veu escuro nas cenas vizinhas do peek, proporcional a distancia do centro — a cena do meio manda, as laterais so sugerem. E o proprio elemento real, sem clone/overlay de conteudo. */
+  html.pkdim #cdeck>section.work::after{content:"";position:absolute;inset:0;background:#070505;opacity:var(--dim,0);pointer-events:none;z-index:5}
   html.ux2 #cdeck>section.work>.wrap{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;width:100%!important;max-width:none!important}
   .galonly{display:none!important}html.gal1 .galonly{display:block!important} /* pedido 145/146 */
   html.gal1 #cdeck section.galx .videos .video.solo:not(.lead).solo.solo{grid-column:1/-1!important;width:calc(50% - .35rem)!important;justify-self:center!important}
@@ -2604,7 +2606,10 @@ deck.appendChild(fc);deck.insertBefore(lc,deck.firstChild);
   var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p&&p.catch)p.catch(function(){})}else e.target.pause()})},{threshold:0,rootMargin:'10px'});
   cv.forEach(function(v){io2.observe(v)});
 })();
-var UX2=/[?&]ux=2/.test(location.search),PKW=16; /* pedido 155: peek REAL (so ?ux=2): passo entre cenas = largura - 2*PKW; vizinhas aparecem de verdade nas laterais */
+var UX2=/[?&]ux=2/.test(location.search),PKW=16;
+var PKD=/[?&]pkdim(?:=(\d{1,2}))?/.exec(location.search);PKD=PKD?(PKD[1]?Math.min(90,+PKD[1]):55)/100:0; /* pedido 166: intensidade do veu das vizinhas (0=desligado) */
+if(PKD)document.documentElement.classList.add('pkdim');
+/* pedido 155: peek REAL (so ?ux=2): passo entre cenas = largura - 2*PKW; vizinhas aparecem de verdade nas laterais */
 var W=function(){return deck.clientWidth-(UX2?2*PKW:0)};
 if(UX2){var _setPw=function(){deck.style.setProperty('--pw',W()+'px')};_setPw();addEventListener('resize',_setPw)}
 var wrapT=0;
@@ -2772,7 +2777,7 @@ if(_loop2){(function(){
   deck.style.scrollSnapType='none';deck.style.scrollBehavior='auto';deck.style.touchAction='pan-y';
   var pos=0,ar=0,pid=null,sx=0,sy=0,lx=0,lt=0,v=0,dragging=false,startIdx=0,sup=false;
   function md(a){return((a%n)+n)%n}
-  function render(){var w=W();for(var k=0;k<n;k++){var d=k-pos;d-=n*Math.round(d/n);L[k].style.transform='translateX('+(d*w-k*w).toFixed(1)+'px)'}} /* pedido 140: sem translate3d/will-change/visibility — no POCO o palco ficava em branco ao voltar (sessoes 4-6); 7 camadas compostas pesadas + visibility sao os suspeitos */
+  function render(){var w=W();for(var k=0;k<n;k++){var d=k-pos;d-=n*Math.round(d/n);L[k].style.transform='translateX('+(d*w-k*w).toFixed(1)+'px)';if(PKD){var dd=Math.abs(d);L[k].style.setProperty('--dim',(Math.min(1,Math.max(0,(dd-0.3)/0.7))*PKD).toFixed(2))}}} /* pedido 166: --dim cresce com a distancia do centro (0 na cena atual, PKD nas vizinhas) */ /* pedido 140: sem translate3d/will-change/visibility — no POCO o palco ficava em branco ao voltar (sessoes 4-6); 7 camadas compostas pesadas + visibility sao os suspeitos */
   function emit(){deck.dispatchEvent(new Event('scroll'));clearTimeout(heal);heal=setTimeout(function(){fixNative();render()},260)} /* re-assenta os transforms 260ms depois do ultimo movimento (autocura se o navegador perdeu um repaint) */
   var _nsl=Object.getOwnPropertyDescriptor(Element.prototype,'scrollLeft').get;
   function fixNative(){if(_nsl.call(deck)!==0)Element.prototype.scrollTo.call(deck,{left:0,behavior:'instant'})}
