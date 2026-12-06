@@ -3206,7 +3206,7 @@ if(v==='a'){barEl.classList.add('tl-a')}
 if(v==='b'){el=document.createElement('div');el.className='tltag';track.appendChild(el)}
 if(v==='c'){el=document.createElement('div');el.className='tlbig';document.body.appendChild(el)}
 if(v==='d'){strip=document.createElement('div');strip.className='tlstrip';strip.innerHTML='<span class="ts-i"><span class="ts-t"></span></span>';document.body.appendChild(strip);el=strip.firstChild;el._txt=el.firstChild;
-  var hintEl=null,deckEl=document.getElementById('cdeck'),curBot=null;
+  var hintEl=null,deckEl=document.getElementById('cdeck'),curBot=null,fixDist=null;
   /* pedido 110: REGRA GLOBAL UNICA — a faixa fica SEMPRE na posicao base (84px do rodape) e sobe apenas acima da dica quando ela aparece; nao desvia mais de legendas/textos (a regra especial fazia a faixa subir demais em algumas cenas, ex.: Fashion Film). As legendas ficam protegidas porque a galeria repousa fora da zona da faixa (centerGallery, pedido 110). */
   var layoutStrip=function(){if(!hintEl)hintEl=barEl.querySelector('.tlhint');
     var on=barEl.classList.contains('on');
@@ -3215,11 +3215,12 @@ if(v==='d'){strip=document.createElement('div');strip.className='tlstrip';strip.
     var vh=innerHeight,h=strip.offsetHeight||34;
     var hintV=hintEl&&hintEl.classList.contains('clear')&&!hintEl.classList.contains('gone');
     var hintTop=hintV?hintEl.getBoundingClientRect().top:barEl.getBoundingClientRect().top-6;
-    /* pedido 177/178 (plano A): a faixa senta no MEIO do vao entre o fim real dos titulos da cena ativa e o topo da agulha/dica — em cena comprida ela desce alguns px e afasta dos titulos; presa entre a base (84px) e no max 124px do rodape pra nunca ficar perdida; recalcula so em repouso (105), transicao .45s */
-    var gb=0,dk=deckEl&&deckEl.getBoundingClientRect();
-    if(dk){var cx=dk.left+dk.width/2,ss=deckEl.querySelectorAll('section.work');for(var si=0;si<ss.length;si++){var sr2=ss[si].getBoundingClientRect();if(sr2.width>0&&cx>=sr2.left&&cx<=sr2.right){var vv=ss[si].querySelectorAll('.video');for(var vi=0;vi<vv.length;vi++){var vr=vv[vi].getBoundingClientRect();if(vr.height>0&&vr.bottom>gb)gb=vr.bottom}break}}}
+    /* pedido 179 (decisao do Uriel: plano B com a medida do plano A): mede UMA vez a folga entre o topo da agulha e o fim dos titulos da cena MAIS COMPRIDA, centra a faixa nessa folga e fixa essa distancia da agulha pra TODAS as cenas — nao recalcula por cena nem durante scroll; recalcula so em repouso (105) e no resize; transicao .45s */
+    if(fixDist===null&&deckEl&&on){var gb=0,ss=deckEl.querySelectorAll('section.work:not(.clone)');for(var si=0;si<ss.length;si++){var vv=ss[si].querySelectorAll('.video');for(var vi=0;vi<vv.length;vi++){var vr=vv[vi].getBoundingClientRect();if(vr.height>0&&vr.bottom>gb)gb=vr.bottom}}
+      var nt=track.getBoundingClientRect().top;
+      if(gb>0&&nt<vh&&nt>gb)fixDist=Math.max(12,Math.round((nt-gb-h)/2))}
     var top=vh-84-h;
-    if(gb>0&&hintTop>gb){var midTop=(gb+hintTop)/2-h/2;top=Math.min(Math.max(midTop,vh-124-h),top)}
+    if(fixDist!==null)top=Math.min(top,track.getBoundingClientRect().top-fixDist-h)
     if(hintV)top=Math.min(top,hintTop-8-h);
     top=Math.max(top,70);
     var nb=Math.max(8,vh-top-h);
@@ -3229,7 +3230,7 @@ if(v==='d'){strip=document.createElement('div');strip.className='tlstrip';strip.
   var lastScr=-1e9,stripT=null; /* pedido 105: durante o scroll a faixa NAO se move; so reposiciona 240ms depois do scroll parar (um degrau claro por vez, sem tremer no eixo Y) */
   function layoutSoon(){lastScr=performance.now();clearTimeout(stripT);stripT=setTimeout(layoutStrip,240)}
   setInterval(function(){if(performance.now()-lastScr>240)layoutStrip()},900);
-  addEventListener('scroll',layoutSoon,{passive:true});if(deckEl)deckEl.addEventListener('scroll',layoutSoon,{passive:true});addEventListener('resize',layoutStrip,{passive:true});
+  addEventListener('scroll',layoutSoon,{passive:true});if(deckEl)deckEl.addEventListener('scroll',layoutSoon,{passive:true});addEventListener('resize',function(){fixDist=null;layoutStrip()},{passive:true});
   layoutStrip();}
 function parts(){var t=scn.textContent||'';var i=t.indexOf('\u25b8');return i<0?['',t]:[t.slice(0,i).trim(),t.slice(i+1).trim()]}
 var fadeT=null,hideT=null,fadeT2=null;
