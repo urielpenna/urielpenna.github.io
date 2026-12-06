@@ -561,7 +561,7 @@ figcaption .m{font-size:.94rem}
 .gate-tag,.hero .hero-name{font-weight:700;text-shadow:0 0 10px rgba(232,190,140,.11),0 0 2px rgba(232,190,140,.15)}</style>
 <style id="how-pad">@media(max-width:900px){section.how{padding-top:max(48px,calc(50svh - 244px));padding-bottom:max(6rem,12svh)}
 .avail{margin-top:calc(2.2rem + 50px)}
-section.how::after{content:"";position:absolute;top:100%;left:0;right:0;height:var(--skirt,0px);background:var(--bg);pointer-events:none}}</style>
+section.how::after{content:"";position:absolute;top:100%;left:0;right:0;height:0;background:var(--bg);pointer-events:none}}</style>
 <style id="about-curtain">.curtain-about>section.about{background:var(--bg)}
 @media(max-width:900px) and (prefers-reduced-motion:no-preference){.curtain-about{position:relative;z-index:4;margin-top:-12svh}
 .curtain-about>section.about{position:sticky;top:0;z-index:4;overflow:clip}}</style>
@@ -1815,15 +1815,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
     if(!sq)return;
     var r=sq.getBoundingClientRect(),vh=window.innerHeight;
     if(r.top>vh){sq._t0=null;sq.style.setProperty('--sqp','0');for(var ri=0;ri<sqSteps.length;ri++){sqSteps[ri].classList.remove('on','lit');tcGo(sqSteps[ri],false)}return}
-    var LEAD=20,Y0=.5*vh+LEAD,tcs=sqSteps.map(function(st){var n=st.querySelector('b.n'),p=st.querySelector('p');return st.offsetTop+(n.offsetTop+p.offsetTop+p.offsetHeight)/2}),head;
-    if(sq._vert){
-      var d=0;for(var k=0;k<tcs.length;k++)d+=tcs[k]-sqOff[k];d/=tcs.length;
-      head=Y0-d-r.top;
-    }else{
-      var tc=tcs[tcs.length-1],endTop=Y0-tc,pr=(vh-r.top)/Math.max(1,vh-endTop),lastOff=Math.max(1,sqOff[sqOff.length-1]);
-      head=pr*lastOff-(sq._vert?0:0);
-    }
-    var now=performance.now(),C=0.5*vh+60,lit0=(C-r.top-sqOff[0])>=0;
+    var now=performance.now(),C=0.5*vh+60,lit0=(C-r.top-sqOff[0])>=0; /* (auditoria 185: var head removida — era calculada e nunca usada) */
     if(lit0){if(sq._t0==null)sq._t0=now}else sq._t0=null;
     var gate=lit0?Math.min(1,Math.max(0,(now-sq._t0-400)/200)):0;
     if(lit0&&gate<1&&!sq._raf){sq._raf=requestAnimationFrame(function(){sq._raf=0;updateSq()})}
@@ -2172,14 +2164,7 @@ addEventListener('resize',go);addEventListener('load',go);if(document.fonts&&doc
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-lang]'))setTimeout(fit,250)});
 new MutationObserver(go).observe(document.getElementById('servicos'),{attributes:true,attributeFilter:['class']});go();})();</script>
 <script id="cm-pin">(function(){var w=document.querySelector('section.work.curtain-base');if(!w)return;function f(){w.style.setProperty('--wh',w.offsetHeight+'px');var t=w.querySelector('.sec-title');if(t){var o=0,e=t;while(e&&e!==w){o+=e.offsetTop;e=e.offsetParent}w.style.setProperty('--pt',Math.min(0,Math.round(90-o-39))+'px');w._to=o;var pt=Math.min(0,Math.round(90-o-39));w.style.setProperty('--cmx',Math.round(innerHeight*1.12-(pt+w.offsetHeight))+'px')}}f();if(window.ResizeObserver)new ResizeObserver(f).observe(w);addEventListener('resize',f);addEventListener('load',f)})();</script>
-<script id="how-lift">(function(){var how=document.querySelector('section.how');if(!how)return;var cw=document.querySelector('.curtain-about');var mq=matchMedia('(max-width:900px)'),rm=matchMedia('(prefers-reduced-motion: reduce)'),t=false;
-function tp(el){var y=0,n=el;while(n){y+=n.offsetTop;n=n.offsetParent}return y}
-function u(){t=false;if(!mq.matches||rm.matches){how.style.transform='';how.style.setProperty('--skirt','0px');return}var vh=innerHeight,ht=tp(how),eh=ht+how.offsetHeight,sy=scrollY;
-var s2=ht-vh,E=0;
-var L=E;
-how.style.transform=L>0?('translateY('+(-L).toFixed(1)+'px)'):'';
-how.style.setProperty('--skirt',(E>0&&sy<tp(cw))?E.toFixed(1)+'px':'0px')}
-addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',u);addEventListener('load',u);u()})()</script>
+<!-- auditoria 185: how-lift removido (experimento desativado: E=0 fixo, --skirt sempre 0px) -->
 <script id="hn-gate-js">(function(){var d=document.documentElement,t=false;function u(){t=false;var r=window.__gateRange||Math.max(1,innerHeight-82);d.classList.toggle('hn-vis',scrollY>r*0.55)}addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',u);addEventListener('load',u);u()})()</script>
 <style id="statsfx-css">.stats .intro h2 .sfw{opacity:.14;will-change:opacity}</style>
 <script id="statsfx-js">(function(){
@@ -3099,14 +3084,14 @@ setTimeout(fix,6500);setTimeout(fix,10000);
 </script>
 <style id="nav-cta">.nav-links a.nav-cta{color:#E8783C;border:1px solid rgba(232,120,60,.75);border-radius:999px;padding:.45rem 1.05rem;font-weight:600}.nav-links a.nav-cta:hover{background:rgba(232,120,60,.12);color:#F2EFE8}@media(max-width:720px){.nav-links a.nav-cta{display:block;width:max-content;margin:.85rem 0 .1rem;padding:.7rem 1.3rem}}</style>
 <style id="nav-cta-prev">
-/* estilo do item Contato — variante D, escolhida por ele */
-@media(max-width:720px){@media(max-width:720px){/* C: botao cheio vinho (igual ao "Orcar projeto"), pequeno, borda laranja fina */
-@media(max-width:720px){/* D: contorno laranja nitido com fundo levemente tingido e triangulo */
+/* estilo do item Contato — variante D, escolhida por ele (so mobile; auditoria 185: media aninhada triplicada desfeita) */
+@media(max-width:720px){
 html.ncD .nav-links a.nav-cta{color:#F2EFE8;background:rgba(232,120,60,.12);border:1px solid #E8783C;border-radius:999px;padding:.5rem 1.1rem;font-weight:600;font-size:.74rem;letter-spacing:.12em}
 html.ncD .nav-links a.nav-cta::before{content:"\25B8";color:#E8783C;margin-right:.5em}
 html.ncD .nav-links a.nav-cta{box-shadow:0 0 10px rgba(232,120,60,.30),0 0 22px rgba(232,120,60,.12)}
 html.ncD .nav-links a.nav-cta:hover{background:rgba(232,120,60,.24);box-shadow:0 0 12px rgba(232,120,60,.42),0 0 26px rgba(232,120,60,.18)}
-@media(max-width:720px){html.ncD .nav-links a.nav-cta{display:block;width:max-content;margin:.8rem 0 .1rem;padding:.62rem 1.25rem}}
+html.ncD .nav-links a.nav-cta{display:block;width:max-content;margin:.8rem 0 .1rem;padding:.62rem 1.25rem}
+}
 </style>
 <script>document.documentElement.classList.add('ncD')</script> <!-- estilo D do botao Contato, escolhido por ele; variantes A-C removidas na auditoria 185 -->
 <style id="menu-seal">@media(max-width:720px){header:has(.nav-links.open){background:#0B0909!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.v3 .nav-links.open{box-shadow:0 -28px 0 #0B0909}}</style>
