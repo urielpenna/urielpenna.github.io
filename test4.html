@@ -2677,7 +2677,6 @@ requestAnimationFrame(function(){deck.scrollTo({left:W(),behavior:'auto'})});
 addEventListener('resize',function(){deck.scrollTo({left:(cur+1)*W(),behavior:'auto'})});
 /* pedido 104: ao TROCAR de sessao (agulha solta ou arrasto do carrossel), a pagina rola suave pra galeria da sessao ficar no meio da tela; galeria maior que a area util alinha o topo logo abaixo do menu, com o trilho da timeline visivel; mesma curva do botao ancora; cancela se ele rolar manual; nunca rola enquanto o dedo arrasta (dispara 220ms depois do ultimo movimento do deck) */
 var cenAnim=0,lastCen=cur,cenT=0;
-function cenEase(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
 function cancelCen(){if(cenAnim){cancelAnimationFrame(cenAnim);cenAnim=0}}
 addEventListener('wheel',cancelCen,{passive:true});
 addEventListener('keydown',cancelCen,{passive:true});
@@ -2704,54 +2703,38 @@ function centerGallery(ti,durK,ezK){ /* pedido 109: alvo explicito (a cena de de
   var start=window.scrollY||window.pageYOffset;
   var dist=target-start;
   if(Math.abs(dist)<4)return;
-  if(_vend3){window.scrollTo({top:target,behavior:'smooth'});return} /* pedido 135 (PREVIA ?vend=3): scroll nativo suave (roda no compositor, nao depende da main thread do POCO) em vez de scrollTo por frame */
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){window.scrollTo({top:target,behavior:'instant'});return}
-  var dur=durK||Math.min(1000,Math.max(350,Math.abs(dist)*0.45)),t0=0;
-  var ez=ezK||cenEase;
-  (function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/dur);window.scrollTo({top:start+dist*ez(k),behavior:'instant'});if(k<1)cenAnim=requestAnimationFrame(step);else cenAnim=0})(performance.now());
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){window.scrollTo({top:target,behavior:'instant'});return} /* auditoria 185: reduced-motion agora e respeitado (antes o vend=3 ignorava) */
+  window.scrollTo({top:target,behavior:'smooth'});return; /* pedido 135/137 (PADRAO aprovado no POCO): scroll nativo suave; modos antigos vend=0/1/2 removidos na auditoria 185 */
 }
 /* pedido 112+118: acompanhamento vertical durante o arrasto do carrossel. ANTES: cada evento de scroll do deck saltava 22% — no POCO (eventos esparsos) viravam solavancos ('desce tremendo'). AGORA (118): um UNICO loop de requestAnimationFrame avanca ~22% da distancia restante POR FRAME (60fps = aproximacao exponencial continua), lendo o alvo vivo da cena no centro. O evento de scroll so religa o loop; ele mesmo termina quando chega (<1.5px), quando a animacao do go() (pedido 109) assume, ou quando a galeria sai da zona visivel. Sem passos por evento, sem disputar com o arraste. */
 var cenRaf=0;
 function cenVis(){var sr=stage.getBoundingClientRect();return sr.top<innerHeight*0.7&&sr.bottom>innerHeight*0.3}
 function cenLoop(){
   cenRaf=0;
-  if(cenAnim||!cenVis()||_held||_vlock){cenVel=0;return}
+  if(cenAnim||!cenVis()||_held||_vlock){return}
   var now=performance.now();
   if(now-_cenTT>100){_cenTT=now;_cenT=cenTarget(cur)} /* pedido 123: alvo recalculado no maximo a cada 100ms */
-  var t=_cenT;if(t===null||t===undefined){cenVel=0;return}
+  var t=_cenT;if(t===null||t===undefined){return}
   var y=window.scrollY||window.pageYOffset,d=t-y;
-  if(_vend3){ /* pedido 135: UM scrollTo smooth nativo por alvo; o loop so reconfere a cada 120ms (re-emite se o alvo mudou >4px) */
-    if(Math.abs(d)<2){cenVel=0;_v3t=null;return}
-    if(_v3t===null||Math.abs(t-_v3t)>4){_v3t=t;lastCen=cur;window.scrollTo({top:t,behavior:'smooth'})}
-    cenRaf=setTimeout(cenLoop,120);return;
-  }
-  if(_vend2){ /* pedido 125+126: mola mais amortecida e deslocamento mais rapido (era 0.86/0.045 com passo 18 — ele achou que esticava demais) */
-    cenVel=cenVel*0.70+d*0.11;
-    if(cenVel>22)cenVel=22;else if(cenVel<-22)cenVel=-22;
-    if(Math.abs(d)<1.5&&Math.abs(cenVel)<0.6){cenVel=0;return}
-    d=cenVel;
-  }else{
-    if(Math.abs(d)<1.5)return;
-    if(d>14)d=14;else if(d<-14)d=-14;
-  }
-  lastCen=cur;
-  window.scrollTo({top:y+d,behavior:'instant'});
-  cenRaf=requestAnimationFrame(cenLoop);
+  /* pedido 135: UM scrollTo smooth nativo por alvo; o loop so reconfere a cada 120ms (re-emite se o alvo mudou >4px) */
+  if(Math.abs(d)<2){_v3t=null;return}
+  if(_v3t===null||Math.abs(t-_v3t)>4){_v3t=t;lastCen=cur;window.scrollTo({top:t,behavior:'smooth'})}
+  cenRaf=setTimeout(cenLoop,120);
 }
 var _cenT=null,_cenTT=0;var _v3t=null;
 /* pedido 124 (PREVIA ?vend=1): centralizacao vertical so assenta ~180ms depois que o carrossel para de rolar. pedido 125 (PREVIA ?vend=2): a vertical comeca no SOLTAR do dedo (nao espera o momentum acabar) e o assentamento usa mola (acelera e chega com leve sobressalto). Sem flag: acompanha o arraste (pedido 118) */
-var _vm=(location.search.match(/[?&]vend=(\d)/)||[0,'3'])[1],_vend=_vm==='1',_vend2=_vm==='2'||_vm==='3',_vend3=_vm==='3',cenVel=0;/* pedido 137: vend=3 virou PADRAO (aprovado no POCO). ?vend=0/1/2 voltam aos modos antigos. */
+/* pedido 137: vend=3 (scroll nativo) virou PADRAO, aprovado no POCO; modos antigos vend=0/1/2 removidos na auditoria 185 */
 /* pedido 130: scroll vertical do usuario SEMPRE vence. Roda/toque vertical/teclado param o loop de centralizacao e travam (_vlock) ate o usuario mexer na galeria na horizontal (scrollLeft muda >8px). */
 var _vlock=false,_vlockSL=0,_tx=0,_ty=0;
-function userV(){_vlock=true;_vlockSL=deck.scrollLeft;clearTimeout(cenT);cancelCen();if(cenRaf){cancelAnimationFrame(cenRaf);clearTimeout(cenRaf);cenRaf=0}_v3t=null;cenVel=0}
+function userV(){_vlock=true;_vlockSL=deck.scrollLeft;clearTimeout(cenT);cancelCen();if(cenRaf){cancelAnimationFrame(cenRaf);clearTimeout(cenRaf);cenRaf=0}_v3t=null}
 addEventListener('wheel',userV,{passive:true});
 addEventListener('keydown',function(e){if(/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key))userV()},{passive:true});
 addEventListener('touchstart',function(e){var t=e.touches[0];if(t){_tx=t.clientX;_ty=t.clientY}},{passive:true});
 addEventListener('touchmove',function(e){var t=e.touches[0];if(!t)return;var dx=Math.abs(t.clientX-_tx),dy=Math.abs(t.clientY-_ty);if(dy>8&&dy>dx)userV()},{passive:true});
-function cenStart(){if(!cenRaf&&!cenAnim){cenVel=0;_v3t=null;cenRaf=requestAnimationFrame(cenLoop)}}
+function cenStart(){if(!cenRaf&&!cenAnim){_v3t=null;cenRaf=requestAnimationFrame(cenLoop)}}
 var _held=false; /* pedido 127: dedo na galeria = vertical congelada, mesmo parando no meio do arrasto (antes os 180ms sem scroll com o dedo parado disparavam o ajuste) */
-if(_vend||_vend2){deck.addEventListener('touchstart',function(){_held=true;clearTimeout(cenT);cenVel=0},{passive:true});
-['touchend','touchcancel'].forEach(function(t){deck.addEventListener(t,function(){_held=false;clearTimeout(cenT);cenT=setTimeout(cenStart,_vend2?60:180)},{passive:true})})}
+deck.addEventListener('touchstart',function(){_held=true;clearTimeout(cenT)},{passive:true});
+['touchend','touchcancel'].forEach(function(t){deck.addEventListener(t,function(){_held=false;clearTimeout(cenT);cenT=setTimeout(cenStart,60)},{passive:true})})
 /* pedido 133: salto clone->original ROBUSTO. O salto antigo exigia sl>=(n+1)*w-2 num evento de scroll; no Android (w fracionario, snap) o repouso cai fora dessa tolerancia e ficava preso no clone. Agora: 140ms sem scroll e sem dedo na tela, se o repouso esta mais perto de um clone (pos 0 ou n+1) que de um original, salta pelo mesmo offset. */
 var _touchD=false,_fixT=0;
 deck.addEventListener('touchstart',function(){_touchD=true},{passive:true});
@@ -2768,8 +2751,7 @@ deck.addEventListener('scroll',function(){
   clearTimeout(_fixT);_fixT=setTimeout(fixWrap,140);
   if(_vlock){if(Math.abs(deck.scrollLeft-_vlockSL)>8)_vlock=false;else return}
   if(_held){clearTimeout(cenT);return}
-  if(_vend||_vend2){clearTimeout(cenT);cenT=setTimeout(function(){cenStart()},180);}
-  else{cenStart()}
+  clearTimeout(cenT);cenT=setTimeout(function(){cenStart()},180);
 },{passive:true});
  /* no soltar: comeca quase ja (60ms so pra ignorar micro-tremor do dedo) */
 /* pedido 136 (PREVIA ?loop=2): fila circular de verdade. Sem clones e sem scroll nativo no deck: cada sessao e posicionada por transform (modulo n), a que sai por um lado reaparece no outro. deck.scrollLeft/scrollTo viram um adaptador (pos continua em unidades de sessao), entao agulha, setas, timeline, vend e warm seguem funcionando. */
