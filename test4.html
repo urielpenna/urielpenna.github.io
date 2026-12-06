@@ -3215,7 +3215,11 @@ if(v==='d'){strip=document.createElement('div');strip.className='tlstrip';strip.
     var vh=innerHeight,h=strip.offsetHeight||34;
     var hintV=hintEl&&hintEl.classList.contains('clear')&&!hintEl.classList.contains('gone');
     var hintTop=hintV?hintEl.getBoundingClientRect().top:barEl.getBoundingClientRect().top-6;
+    /* pedido 177/178 (plano A): a faixa senta no MEIO do vao entre o fim real dos titulos da cena ativa e o topo da agulha/dica — em cena comprida ela desce alguns px e afasta dos titulos; presa entre a base (84px) e no max 124px do rodape pra nunca ficar perdida; recalcula so em repouso (105), transicao .45s */
+    var gb=0,dk=deckEl&&deckEl.getBoundingClientRect();
+    if(dk){var cx=dk.left+dk.width/2,ss=deckEl.querySelectorAll('section.work');for(var si=0;si<ss.length;si++){var sr2=ss[si].getBoundingClientRect();if(sr2.width>0&&cx>=sr2.left&&cx<=sr2.right){var vv=ss[si].querySelectorAll('.video');for(var vi=0;vi<vv.length;vi++){var vr=vv[vi].getBoundingClientRect();if(vr.height>0&&vr.bottom>gb)gb=vr.bottom}break}}}
     var top=vh-84-h;
+    if(gb>0&&hintTop>gb){var midTop=(gb+hintTop)/2-h/2;top=Math.min(Math.max(midTop,vh-124-h),top)}
     if(hintV)top=Math.min(top,hintTop-8-h);
     top=Math.max(top,70);
     var nb=Math.max(8,vh-top-h);
